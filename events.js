@@ -21,17 +21,17 @@ const EVENTS = [
     date: "2027-02-27",
     time: "10:00-15:30",
     place:  { ja: "スイス", en: "Switzerland" },
-    venue:  { ja: "スイス公文高等学校 (KLAS)", en: "Kumon Leysin Academy of Switzerland (KLAS)" },
+    venue:  { ja: "スイス公文学園高等部 (KLAS)", en: "Kumon Leysin Academy of Switzerland (KLAS)" },
     venueUrl: "https://maps.app.goo.gl/wrHj8niuWkZbZ8gb9",
     title:  { ja: "第1回 とびらぼフェスティバル", en: "The 1st To be.Lab Festival" },
-    desc:   { ja: "派遣留学生による最先端の研究や探究活動の発信。学生の美術展示やグラフィック作品を通じてのそれぞれの世界の表現。食文化やオリジナル企画を通じた、違いを楽しむ交流ラウンジ。日本に興味のある現地の方（主に大学生）との交流会も。", en: "Presentation of cutting-edge research and inquiry activities by exchange students. Expressing diverse worlds through students' art exhibitions and graphic works. A cross-cultural exchange lounge celebrating differences through food culture and original projects. Also featuring an exchange event with locals (mainly university students) interested in Japan." },
+    desc:   { ja: "派遣留学生による最先端の研究や探究活動の発信。学生の美術展示やグラフィック作品を通じてのそれぞれの世界の表現。食文化やオリジナル企画を通じた、違いを楽しむ交流ラウンジ。日本に興味のある現地の方（主に大学生）との交流会も。（参加費：無料／使用言語：英語が基本／開催形式：対面のみ）", en: "Presentation of cutting-edge research and inquiry activities by exchange students. Expressing diverse worlds through students' art exhibitions and graphic works. A cross-cultural exchange lounge celebrating differences through food culture and original projects. Also featuring an exchange event with locals (mainly university students) interested in Japan. (Admission: Free / Primary language: English / Format: In-person only)" },
     capacity: { ja: "80名規模", en: "~80 attendees" },
     program: [],
     photos: [{ src:"assets/images/workshop.jpg", caption:{ja:"ワークショップのイメージ", en:"Concept image of the workshop"}},
             { src:"assets/images/art.jpg", caption:{ja:"アート展示のイメージ", en:"Art exhibition view"}}],
     links: [
-      { url: "https://forms.gle/7872DcL3t4HiaU3a9", label: { ja: "参加を申し込む", en: "Register to attend" } },
-      { url: "https://docs.google.com/forms/d/e/1FAIpQLScRMOkElalKmX-Q_XJAtxg5etq4BY5h0UNT8KvVvFKk2d-CEw/viewform?usp=header", label: { ja: "運営・登壇に応募する", en: "Apply to present / organize" } }
+      { url: "https://forms.gle/7872DcL3t4HiaU3a9", label: { ja: "参加を申し込む（12/11締切）", en: "Register to attend (Due Dec 11)" } },
+      { url: "https://docs.google.com/forms/d/e/1FAIpQLScRMOkElalKmX-Q_XJAtxg5etq4BY5h0UNT8KvVvFKk2d-CEw/viewform?usp=header", label: { ja: "運営・登壇に応募する（12/11締切）", en: "Apply to present / organize (Due Dec 11)" } }
     ]
   },
   {
@@ -41,7 +41,7 @@ const EVENTS = [
     place:  { ja: "ドイツ", en: "Germany" },
     venue:  { ja: "会場調整中", en: "Venue TBA" },
     venueUrl: "",
-    title:  { ja: "第2回 とびらぼフェスティバル", en: "The 2st To be.Lab Festival" },
+    title:  { ja: "第2回 とびらぼフェスティバル", en: "The 2nd To be.Lab Festival" },
     desc:   { ja: "各回で内容を変えて開催する第2回。テーマと登壇者は準備が整い次第お知らせします。", en: "The second edition, with fresh content each time. Themes and speakers will be announced as plans are confirmed." },
     capacity: { ja: "70名規模", en: "~70 attendees" },
     program: [],
@@ -58,10 +58,10 @@ const EVENTS = [
    ============================================================ */
 const DEADLINES = [
   {
-    id: "dl-submit", type: "deadline", tbd: true, sort: "2026-10",
-    title: { ja: "応募締切（発表・ワークショップ）", en: "Submission deadline (presentations & workshops)" },
+    id: "dl-submit", type: "deadline", sort: "2026-12-11", date: "2026-12-11",
+    title: { ja: "応募・事前登録締切（参加者・発表者・スタッフ）", en: "Application & registration deadline (visitors, presenters & staff)" },
     place: { ja: "オンライン", en: "Online" },
-    desc:  { ja: "第1回（スイス開催）の発表・ワークショップの応募締切です。", en: "Deadline for presentations and workshops at the 1st edition (Switzerland)." },
+    desc:  { ja: "第1回 とびらぼフェスティバル（スイス開催）の参加者事前登録・発表者・スタッフ応募の締切です。", en: "Deadline for visitor registration, presenter applications, and staff applications for the 1st To be.Lab Festival (Switzerland)." },
     related: "switzerland-2026"
   }
 ];
