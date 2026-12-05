@@ -22,14 +22,24 @@
   const MB = (typeof MEMBERS !== 'undefined') ? MEMBERS : [];
   const TAGS = (typeof NEWS_TAGS !== 'undefined') ? NEWS_TAGS : {};
   const TYPE = {
-    symposium: { ja: 'シンポジウム', en: 'Symposium' },
-    deadline:  { ja: '締切・予定',   en: 'Deadline' },
-    workshop:  { ja: 'ワークショップ', en: 'Workshop' }
+    symposium: { ja: 'フェスティバル',   en: 'Festival' },
+    online:    { ja: 'オンライン交流会', en: 'Online Meetup' },
+    deadline:  { ja: '締切・予定',       en: 'Deadline' }
   };
+
+  // 複数リンク（links配列）と従来の単一リンク（link）の両方に対応する関数
+  function getLinks(e){
+    if (Array.isArray(e.links) && e.links.length) return e.links.filter(l => l && l.url);
+    if (e.link) return [{ url: e.link, label: e.linkLabel || { ja: '申し込む', en: 'Register' } }];
+    return [];
+  }
 
   // ---------- イベント・締切（カレンダー） ----------
   const key = e => String(e.sort || e.date || '');
-  const cal = [...EV.map(e => Object.assign({ type: 'symposium' }, e)), ...DL].sort((a, b2) => key(a).localeCompare(key(b2)));
+  const cal = [
+    ...EV.map(e => Object.assign({ type: 'symposium', _isEvent: true }, e)),
+    ...DL
+  ].sort((a, b2) => key(a).localeCompare(key(b2)));
   const isPast = e => !e.tbd && e.date && new Date(e.date) < today;
   const upcoming = cal.filter(e => !isPast(e));
   const pastEv = cal.filter(isPast).reverse();
@@ -41,14 +51,17 @@
     return `<div class="ev-date"><span class="ev-mon">${x.toLocaleString('en',{month:'short'})}</span><span class="ev-day">${x.getDate()}</span><span class="ev-year">${x.getFullYear()}</span></div>`;
   }
   const whenText = e => e.date ? (fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '')) : (e.season ? t(e.season) : b('未定','TBA'));
-  const typeChip = e => `<span class="type-chip tc-${esc(e.type || 'symposium')}">${t(TYPE[e.type || 'symposium'])}</span>`;
+  const typeChip = e => {
+    const tp = e.type || 'symposium';
+    return `<span class="type-chip tc-${esc(tp)}">${t(TYPE[tp] || { ja: tp, en: tp })}</span>`;
+  };
 
   function calRow(e){
     const past = isPast(e);
-    const more = e.type === 'symposium'
+    const more = e._isEvent
       ? `<a class="ev-link" href="activities.html#${esc(e.id)}">${b('詳細・写真 →','Details & photos →')}</a>`
       : (e.related ? `<a class="ev-link" href="activities.html#${esc(e.related)}">${b('関連イベント →','Related event →')}</a>` : '');
-    const reg = e.link ? `<a class="ev-link" href="${esc(e.link)}" target="_blank" rel="noopener">${t(e.linkLabel)} →</a>` : '';
+    const reg = getLinks(e).map(l => `<a class="ev-link" href="${esc(l.url)}" target="_blank" rel="noopener">${t(l.label)} →</a>`).join('');
     return `<article class="ev-card cal-row${past ? ' is-past' : ''}" data-type="${esc(e.type || 'symposium')}" data-text="${esc(((e.title||{}).ja||'') + ' ' + ((e.title||{}).en||'') + ' ' + ((e.place||{}).ja||'') + ' ' + ((e.place||{}).en||''))}">
       ${dateBlock(e)}
       <div class="ev-body">
@@ -241,7 +254,7 @@
         ['場所','Place',    t(e.place)],
         ['会場','Venue',    has(e.venue) ? (e.venueUrl ? `<a class="txt-link" href="${esc(e.venueUrl)}" target="_blank" rel="noopener">${t(e.venue)} ↗</a>` : t(e.venue)) : na],
         ['規模','Scale',    has(e.capacity) ? t(e.capacity) : na],
-        ['申込・詳細','Registration', e.link ? `<a class="txt-link" href="${esc(e.link)}" target="_blank" rel="noopener">${t(e.linkLabel)} ↗</a>` : '<span class="na" data-ja="準備中" data-en="Coming soon">準備中</span>']
+        ['申込・詳細','Registration', getLinks(e).length ? getLinks(e).map(l => `<a class="txt-link" href="${esc(l.url)}" target="_blank" rel="noopener">${t(l.label)} ↗</a>`).join('<br>') : '<span class="na" data-ja="準備中" data-en="Coming soon">準備中</span>']
       ].map(r => `<tr><th scope="row" data-ja="${r[0]}" data-en="${r[1]}">${r[0]}</th><td>${r[2]}</td></tr>`).join('');
       const photos = (e.photos && e.photos.length)
         ? e.photos.map(p => `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.caption ? p.caption.ja : '')}" loading="lazy">${p.caption ? `<figcaption>${t(p.caption)}</figcaption>` : ''}</figure>`).join('')

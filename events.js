@@ -1,24 +1,15 @@
 /* ============================================================
    イベント情報（トップの「イベント」欄 と 活動記録ページ の両方に反映されます）
 
-   1件のかたち（使う項目だけでOK）:
-   {
-     id:      "switzerland-2026",     // ページ内リンク用の名前（英数字とハイフン）
-     tbd:     true,                   // 日程未定なら true。決まったら消して date を入れる
-     sort:    "2026-11",              // 並び順のキー（日程未定のとき）
-     date:    "2026-11-21",           // 開催日（YYYY-MM-DD）
-     time:    "10:00–18:00",          // 時間（任意）
-     season:  { ja:"…", en:"…" },     // 日程未定のときの目安表示
-     place:   { ja:"スイス", en:"Switzerland" },      // 国・都市
-     venue:   { ja:"○○大学 △△ホール", en:"…" },       // 会場名（任意）
-     venueUrl:"https://maps.google.com/…",            // 地図リンク（任意）
-     title:   { ja:"…", en:"…" },
-     desc:    { ja:"…", en:"…" },
-     capacity:{ ja:"70名規模", en:"~70 attendees" },   // 任意
-     program: [ { time:"10:00", title:{ja:"…",en:"…"}, speaker:{ja:"…",en:"…"} } ],  // 任意
-     photos:  [ { src:"assets/images/events/swiss-01.jpg", caption:{ja:"…",en:"…"} } ], // 写真（任意）
-     link:    "", linkLabel: { ja:"…", en:"…" }        // 申込URL（空なら非表示）
-   }
+   type の種類:
+     "symposium" = フェスティバル
+     "online"    = オンライン交流会
+
+   複数フォームを設定する場合:
+     links: [
+       { url: "https://...", label: { ja: "参加を申し込む", en: "Register" } },
+       { url: "https://...", label: { ja: "登壇に応募する", en: "Apply" } }
+     ]
 
    ※ 日付が今日以降 →「開催予定」、過去 → 自動で「これまでのイベント」へ。
    ※ 文中に半角のダブルクオート " は使わないでください（「」を推奨）。
@@ -30,15 +21,18 @@ const EVENTS = [
     date: "2027-02-27",
     time: "10:00-15:30",
     place:  { ja: "スイス", en: "Switzerland" },
-    venue:  { ja: "スイス公文高等学校 (KLAS)", en: "Kumon Leysin Academy of Switzerland (KLAS)" },
+    venue:  { ja: "スイス公文学園高等部 (KLAS)", en: "Kumon Leysin Academy of Switzerland (KLAS)" },
     venueUrl: "https://maps.app.goo.gl/wrHj8niuWkZbZ8gb9",
-    title:  { ja: "第1回 とびらぼフェスティバル", en: "The 1st To be. Lab Festival" },
-    desc:   { ja: "派遣留学生による最先端の研究や探究活動の発信。学生の美術展示やグラフィック作品を通じてのそれぞれの世界の表現。食文化やオリジナル企画を通じた、違いを楽しむ交流ラウンジ。日本に興味のある現地の方（主に大学生）との交流会も。", en: "Presentation of cutting-edge research and inquiry activities by exchange students. Expressing diverse worlds through students' art exhibitions and graphic works. A cross-cultural exchange lounge celebrating differences through food culture and original projects. Also featuring an exchange event with locals (mainly university students) interested in Japan." },
+    title:  { ja: "第1回 とびらぼフェスティバル", en: "The 1st To be.Lab Festival" },
+    desc:   { ja: "派遣留学生による最先端の研究や探究活動の発信。学生の美術展示やグラフィック作品を通じてのそれぞれの世界の表現。食文化やオリジナル企画を通じた、違いを楽しむ交流ラウンジ。日本に興味のある現地の方（主に大学生）との交流会も。（参加費：無料／使用言語：英語が基本／開催形式：対面のみ）", en: "Presentation of cutting-edge research and inquiry activities by exchange students. Expressing diverse worlds through students' art exhibitions and graphic works. A cross-cultural exchange lounge celebrating differences through food culture and original projects. Also featuring an exchange event with locals (mainly university students) interested in Japan. (Admission: Free / Primary language: English / Format: In-person only)" },
     capacity: { ja: "80名規模", en: "~80 attendees" },
     program: [],
     photos: [{ src:"assets/images/workshop.jpg", caption:{ja:"ワークショップのイメージ", en:"Concept image of the workshop"}},
             { src:"assets/images/art.jpg", caption:{ja:"アート展示のイメージ", en:"Art exhibition view"}}],
-    link: "", linkLabel: { ja: "詳細はお問い合わせを", en: "Contact us for details" }
+    links: [
+      { url: "https://forms.gle/7872DcL3t4HiaU3a9", label: { ja: "参加を申し込む（12/11締切）", en: "Register to attend (Due Dec 11)" } },
+      { url: "https://docs.google.com/forms/d/e/1FAIpQLScRMOkElalKmX-Q_XJAtxg5etq4BY5h0UNT8KvVvFKk2d-CEw/viewform?usp=header", label: { ja: "運営・登壇に応募する（12/11締切）", en: "Apply to present / organize (Due Dec 11)" } }
+    ]
   },
   {
     id: "germany-2027", type: "symposium",
@@ -47,12 +41,12 @@ const EVENTS = [
     place:  { ja: "ドイツ", en: "Germany" },
     venue:  { ja: "会場調整中", en: "Venue TBA" },
     venueUrl: "",
-    title:  { ja: "第2回 とびらぼフェスティバル", en: "The 2nd To be. Lab Festival" },
+    title:  { ja: "第2回 とびらぼフェスティバル", en: "The 2nd To be.Lab Festival" },
     desc:   { ja: "各回で内容を変えて開催する第2回。テーマと登壇者は準備が整い次第お知らせします。", en: "The second edition, with fresh content each time. Themes and speakers will be announced as plans are confirmed." },
     capacity: { ja: "70名規模", en: "~70 attendees" },
     program: [],
     photos: [],
-    link: "", linkLabel: { ja: "詳細はお問い合わせを", en: "Contact us for details" }
+    links: []
   }
 ];
 
@@ -60,21 +54,14 @@ const EVENTS = [
    締切・予定（カレンダーに「Deadline」として並びます）
    日程が決まったら tbd: true を消し、date: "YYYY-MM-DD" を入れてください。
    sort は日程未定のときの並び順の目安（実際の日付ではありません）。
-   type は "deadline"（締切）または "workshop"（ワークショップ関連）。
+   type は "deadline"（締切）にしてください。
    ============================================================ */
 const DEADLINES = [
   {
-    id: "dl-open", type: "deadline", tbd: true, sort: "2026-09",
-    title: { ja: "応募受付の開始", en: "Call opens" },
+    id: "dl-submit", type: "deadline", sort: "2026-12-11", date: "2026-12-11",
+    title: { ja: "応募・事前登録締切（参加者・発表者・スタッフ）", en: "Application & registration deadline (visitors, presenters & staff)" },
     place: { ja: "オンライン", en: "Online" },
-    desc:  { ja: "発表・ワークショップの募集を開始し、応募フォームを公開します。", en: "The application forms for presentations and workshops will open." },
-    related: "switzerland-2026"
-  },
-  {
-    id: "dl-submit", type: "deadline", tbd: true, sort: "2026-10",
-    title: { ja: "応募締切（発表・ワークショップ）", en: "Submission deadline (presentations & workshops)" },
-    place: { ja: "オンライン", en: "Online" },
-    desc:  { ja: "第1回（スイス開催）の発表・ワークショップの応募締切です。", en: "Deadline for presentations and workshops at the 1st edition (Switzerland)." },
+    desc:  { ja: "第1回 とびらぼフェスティバル（スイス開催）の参加者事前登録・発表者・スタッフ応募の締切です。", en: "Deadline for visitor registration, presenter applications, and staff applications for the 1st To be.Lab Festival (Switzerland)." },
     related: "switzerland-2026"
   }
 ];
