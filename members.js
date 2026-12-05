@@ -156,7 +156,7 @@ const MEMBERS = [
     name: { ja: "田中 大也", en: "Hitoya Tanaka" },
     role: { ja: "渉外", en: "External Relations" }, field: { ja: "地域社会学", en: "Community Sociology" },
     country: { ja: "フィンランド", en: "Finland" }, inst: { ja: "ユヴァスキュラ応用科学大学", en: "Jyväskylä University of Applied Sciences (Jamk)" },
-    photo: "assets/images/members/Tanaka.jpg",
+    photo: "assets/images/members/Tanaka.jpeg",
     contact: { instagram: "https://www.instagram.com/hiroya.111?knvt=MWYzNW5lcnVncjk0bQ%3D%3D&utm_source=qr", facebook: "", linkedin: "", email: "u240232@mail.ryukoku.ac.jp", web: "" }
   },
     {
@@ -164,7 +164,7 @@ const MEMBERS = [
     name: { ja: "眞下 怜奈", en: "Rena Mashimo" },
     role: { ja: "広報", en: "Public Relations" }, field: { ja: "獣医学", en: "Veterinary Science" },
     country: { ja: "トルコ, インド", en: "Türkiye, India" }, inst: { ja: "アンカラ大学, ICAR-CIRG, India Goat Milk Farm", en: "Ankara University, ICAR-CIRG, India Goat Milk Farm" },
-    photo: "assets/images/members/Mashimo.jpg",
+    photo: "assets/images/members/Mashimo.jpeg",
     contact: { instagram: "https://www.instagram.com/rena_mash_?hvrq=MXZiMHRkMHU4NG1rbg%3D%3D&utm_source=qr", facebook: "https://www.facebook.com/share/19f1VZtNPU/?mibextid=wwXIfr", linkedin: "", email: "mrena.flower@gmail.com", web: "" }
   },
 ];
