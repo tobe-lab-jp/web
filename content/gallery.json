@@ -1,0 +1,74 @@
+[
+  {
+    "photo": "assets/images/gallery/swiss-1.jpg",
+    "ja": "スイス・シヨン城",
+    "en": "Switzerland · Château de Chillon",
+    "home": true
+  },
+  {
+    "photo": "assets/images/gallery/swiss-2.jpg",
+    "ja": "スイス・モントルー",
+    "en": "Switzerland · Montreux",
+    "home": true
+  },
+  {
+    "photo": "assets/images/gallery/swiss-3.jpg",
+    "ja": "スイス・EPFL",
+    "en": "Switzerland · EPFL",
+    "home": true
+  },
+  {
+    "photo": "assets/images/gallery/swiss-4.jpg",
+    "ja": "スイス・ベルン",
+    "en": "Switzerland · Bern",
+    "home": false
+  },
+  {
+    "photo": "assets/images/gallery/swiss-5.jpg",
+    "ja": "スイス・レザン",
+    "en": "Switzerland · Leysin",
+    "home": false
+  },
+  {
+    "photo": "assets/images/gallery/swiss-6.jpg",
+    "ja": "スイス・EPFL（ロレックス・ラーニングセンター）",
+    "en": "Switzerland · EPFL Rolex Learning Center",
+    "home": false
+  },
+  {
+    "photo": "assets/images/gallery/swiss-7.jpg",
+    "ja": "スイス・ローザンヌ",
+    "en": "Switzerland · Lausanne",
+    "home": false
+  },
+  {
+    "photo": "assets/images/gallery/swiss-8.jpg",
+    "ja": "スイス・ローザンヌ（メトロ）",
+    "en": "Switzerland · Lausanne metro",
+    "home": false
+  },
+  {
+    "photo": "assets/images/gallery/swiss-9.jpg",
+    "ja": "スイス・ローザンヌ（オリンピック博物館）",
+    "en": "Switzerland · Lausanne, Olympic Museum",
+    "home": false
+  },
+  {
+    "photo": "",
+    "ja": "ドイツ",
+    "en": "Germany",
+    "home": true
+  },
+  {
+    "photo": "",
+    "ja": "ドイツ",
+    "en": "Germany",
+    "home": true
+  },
+  {
+    "photo": "",
+    "ja": "ドイツ",
+    "en": "Germany",
+    "home": true
+  }
+]

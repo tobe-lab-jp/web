@@ -3,15 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>お知らせ — To be. Lab</title>
-<meta name="description" content="To be. Lab のお知らせ一覧。">
+<title>お知らせ｜To be. Lab（とびらぼ）</title>
+<meta name="description" content="とびらぼ（To be. Lab）からのお知らせ。フェスティバルの募集、イベント報告など。">
+<link rel="canonical" href="https://tobe-lab-jp.github.io/web/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="To be. Lab（とびらぼ）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="お知らせ｜To be. Lab（とびらぼ）">
+<meta property="og:description" content="とびらぼ（To be. Lab）からのお知らせ。フェスティバルの募集、イベント報告など。">
+<meta property="og:url" content="https://tobe-lab-jp.github.io/web/news.html">
+<meta property="og:image" content="https://tobe-lab-jp.github.io/web/assets/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
 </head>
@@ -20,16 +31,20 @@
 <main>
 <section class="page-head">
   <div class="container">
+    <div class="head-grid">
+    <div>
     <nav class="crumbs" aria-label="breadcrumb"><a href="index.html" data-ja="ホーム" data-en="Home">ホーム</a><span>/</span><span data-ja="お知らせ" data-en="News">お知らせ</span></nav>
-    <p class="section-label">News</p>
     <h1 class="page-title" data-ja="お知らせ" data-en="News">お知らせ</h1>
-    <p class="section-intro" data-ja="募集・開催・報告など、To be. Lab の最新情報です。" data-en="Calls, events, reports and other updates from To be. Lab.">募集・開催・報告など、To be. Lab の最新情報です。</p>
+    <p class="section-intro" data-ja="募集・開催・報告など、とびらぼの最新情報です。" data-en="Calls, events, reports and other updates from To be. Lab.">募集・開催・報告など、とびらぼの最新情報です。</p>
     <div class="chips" data-filters data-target="#newsAll" data-attr="tag">
       <button class="chip is-on" data-filter="" data-ja="すべて" data-en="All">すべて</button>
       <button class="chip" data-filter="call" data-ja="募集" data-en="Call">募集</button>
       <button class="chip" data-filter="event" data-ja="開催" data-en="Event">開催</button>
       <button class="chip" data-filter="report" data-ja="報告" data-en="Report">報告</button>
       <button class="chip" data-filter="notice" data-ja="お知らせ" data-en="Notice">お知らせ</button>
+    </div>
+    </div>
+    <img class="head-art" src="assets/images/workshop.jpg" alt="">
     </div>
   </div>
 </section>

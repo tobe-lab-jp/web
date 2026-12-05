@@ -1,0 +1,242 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx,xcolor,longtable,array,booktabs,tikz,float}
+\usetikzlibrary{positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{151B24}\definecolor{ylw}{HTML}{FFD428}\definecolor{blu}{HTML}{2F80ED}\definecolor{pnk}{HTML}{F89291}
+\newcommand{\menu}[1]{\par\noindent 編集画面で選ぶ項目：\colorbox{ylw}{\textbf{\,#1\,}}\par\medskip}
+\newcommand{\shot}[3][0.42]{\begin{figure}[H]\centering\fcolorbox{black!20}{white}{\includegraphics[width=0.94\linewidth,height=#1\textheight,keepaspectratio]{img/#2.jpg}}\caption{#3}\end{figure}}
+\newenvironment{fields}{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}}\toprule 入力欄 & 必須 & 補足\\\midrule\endhead\bottomrule\endfoot}{\end{longtable}}
+\newtcolorbox{warn}{colback=pnk!12,colframe=pnk,boxrule=0.8pt,arc=1mm}
+\newtcolorbox{tip}{colback=blu!8,colframe=blu,boxrule=0.8pt,arc=1mm}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}{\LARGE\bfseries To be. Lab サイトの更新のしかた}\\[2mm]2026年11月26日版\end{center}
+\begin{warn}
+\textbf{この手順書の状態：}入力フォーム（Pages CMS）は、公開の切り替え（最後の章）が終わるまで使えません。編集画面は実際にはまだ確認していないため、画面の写真はありません。掲載している画像は、手元で生成した新しいサイトです。公開中のサイトとは異なります。入力欄の一覧は設定ファイル \texttt{.pages.yml} から作成しています。
+\end{warn}
+\tableofcontents
+\section{全体の流れ}
+\begin{center}\begin{tikzpicture}[b/.style={draw=ink,thick,rounded corners,minimum height=11mm,minimum width=30mm,align=center,font=\small},>=stealth]
+\node[b] (a) {入力フォーム\\で書く}; \node[b,right=8mm of a.east,anchor=west] (b) {保存する}; \node[b,right=8mm of b.east,anchor=west] (c) {自動で\\サイトを生成}; \node[b,fill=ylw,right=8mm of c.east,anchor=west] (d) {公開される};
+\draw[->,thick](a)--(b);\draw[->,thick](b)--(c);\draw[->,thick](c)--(d);\end{tikzpicture}\end{center}
+プログラムのファイルを開く必要はありません。反映には数分かかります。
+\section{基本の操作}
+\begin{enumerate}
+\item 招待メールのリンク、または \url{https://app.pagescms.org/} を開いて入る。
+\item 左の一覧から直したい項目（お知らせ、イベントなど）を選ぶ。
+\item 追加するときは新しい項目を足し、直すときは一覧から開く。
+\item 入力して保存する。
+\item 数分後にサイトを開き、反映を確認する。
+\end{enumerate}
+\begin{tip}
+\textbf{共通のきまり}\begin{itemize}
+\item タイトルなどは日本語が基本。English は任意。
+\item 日付が未定なら空欄にする（「未定」と表示される）。
+\item URL は \texttt{https://} から全部を入力する。
+\item 「ID」は新しい項目では空欄でよい。既存の値は変えない。
+\end{itemize}\end{tip}
+\clearpage
+\section{いまのとびらぼ}
+\menu{募集中・企画中・これまで}
+\shot[0.42]{board}{トップの「いまのとびらぼ」}
+状態を「募集中」「企画中・継続中」「これまで」から選びます。「締切日・開催日」を入れた項目は、その日を過ぎると自動で「これまで」に移ります。締切のない募集は、終わったら手で状態を変えます。Instagram の投稿は「リンク」に URL を貼ります。
+\subsection*{入力欄}
+\begin{fields}
+タイトル &  & 日本語と English \\
+状態 &  & 選択：募集中／企画中・継続中／これまで \\
+日付（投稿日・実施日） &  &  \\
+締切日・開催日 &  & この日を過ぎると自動で「これまで」に移ります \\
+短い説明 &  & 日本語と English \\
+告知画像（任意） &  & 画像をアップロード \\
+リンク &  & Instagram の投稿URLなど \\
+リンクの文字 &  & 日本語と English \\
+ID（空欄でよい） &  &  \\
+\end{fields}
+\clearpage
+\clearpage
+\section{インスタの投稿}
+\menu{インスタの投稿（トップに表示）}
+\shot[0.4]{insta}{トップの「Instagram から」}
+画像（投稿の1枚目）をアップロードし、投稿の URL を貼ります。上から順に3件がトップに表示されます。新しい投稿は一番上に動かします。Instagram からの自動取り込みはしていません。
+\subsection*{入力欄}
+\begin{fields}
+画像（投稿の1枚目） & 必須 & 画像をアップロード \\
+投稿のURL & 必須 & 上から順に表示します。トップには先頭の3件が出ます \\
+説明（短く） &  & 日本語と English \\
+\end{fields}
+\clearpage
+\section{お知らせ}
+\menu{お知らせ}
+\shot[0.42]{news}{トップページの「最新のお知らせ」}
+\subsection*{追加の例}
+日付を選ぶ → 種類を選ぶ → タイトルと本文を入力 → 必要ならリンク先を入力 → 保存。リンク先の例：\texttt{activities.html\#switzerland-2026}（フェスの詳細）。
+\subsection*{入力欄}
+\begin{fields}
+日付 & 必須 &  \\
+種類 & 必須 & 選択：募集／開催／報告／お知らせ \\
+タイトル &  & 日本語と English \\
+本文（短く） &  & 日本語と English \\
+リンク先（任意） &  & 例 events.html\#dates または https://… \\
+ID（空欄でよい） &  & ページ内リンク用の半角英数字。既存の値は変えないでください \\
+\end{fields}
+\clearpage
+\section{イベント（フェスティバル）}
+\menu{イベント}
+\shot[0.38]{calendar}{開催予定と締切の一覧}
+\shot[0.5]{event}{活動記録ページの1件分}
+\shot[0.2]{timetable}{トップのタイムテーブル（第1回の「プログラム」から作られる）}
+\subsection*{よくある作業}
+\begin{itemize}
+\item \textbf{地図：}「会場の住所」を直すと、トップの地図も変わる。
+\item \textbf{タイムテーブルの変更：}第1回を開き、「プログラム」の時刻と内容を直す。
+\item \textbf{申込フォームの公開：}「申込フォームのURL」に入力する。
+\item \textbf{開催後の写真：}「写真」に追加する。
+\end{itemize}
+\begin{warn}
+\textbf{フェスの日付・会場・件数を変えるとき：}トップページ冒頭、募集の欄、「開催概要」の表、3つの扉の説明は、この画面からは変わりません。\texttt{index.html} の修正も必要です。
+\end{warn}
+\subsection*{入力欄}
+\begin{fields}
+タイトル &  & 日本語と English \\
+種類 &  & 選択：フェスティバル \\
+日付 &  & 未定なら空欄（「未定」と表示されます） \\
+時間 &  &  \\
+日程の目安（未定のとき） &  & 日本語と English \\
+並び順（未定のとき。例 2027-05） &  &  \\
+国・都市 &  & 日本語と English \\
+会場 &  & 日本語と English \\
+会場の住所（地図に使う） &  & 例 Vermont 6, 1854 Leysin, Switzerland \\
+地図のURL &  &  \\
+説明 &  & 日本語と English \\
+規模 &  & 日本語と English \\
+申込フォームのURL &  &  \\
+申込ボタンの文字 &  & 日本語と English \\
+写真 &  & 中の欄：写真、説明（複数追加できる） \\
+プログラム &  & 中の欄：時刻、内容、担当（複数追加できる） \\
+ID（空欄でよい） &  & ページ内リンク用の半角英数字。既存の値は変えないでください \\
+\end{fields}
+\clearpage
+\section{締切}
+\menu{締切}
+\shot[0.38]{calendar}{締切は開催予定と同じ一覧に表示される}
+日付が決まったら「日付」を入力するだけで、「未定」の表示が変わります。
+\subsection*{入力欄}
+\begin{fields}
+タイトル &  & 日本語と English \\
+種類 &  & 選択：締切／ワークショップ \\
+日付 &  &  \\
+並び順（未定のとき。例 2026-10） &  &  \\
+場所 &  & 日本語と English \\
+説明 &  & 日本語と English \\
+関連イベントのID &  &  \\
+ID（空欄でよい） &  & ページ内リンク用の半角英数字。既存の値は変えないでください \\
+\end{fields}
+\clearpage
+\section{メンバー}
+\menu{メンバー}
+\shot[0.42]{members}{運営メンバー}
+連絡先は、本人が掲載を了承したものだけを入力します。「コアメンバー」のオン／オフで表示される枠が変わります。枠の中は上から順に表示されます。
+\subsection*{入力欄}
+\begin{fields}
+氏名 &  & 日本語と English \\
+コアメンバー &  & オン／オフ \\
+役職 &  & 日本語と English \\
+専門 &  & 日本語と English \\
+留学先の国 &  & 日本語と English \\
+留学機関 &  & 日本語と English \\
+顔写真 &  & 画像をアップロード \\
+連絡先（載せるものだけ） &  & 中の欄：Instagram URL、Facebook URL、LinkedIn URL、メールアドレス、Webサイト URL \\
+\end{fields}
+\clearpage
+\section{協力・協賛}
+\menu{協力・協賛}
+\shot[0.45]{sponsors}{協力・協賛の欄}
+ロゴは、掲載の許可を得たものだけをアップロードします。並びは上から順です（貢献の大きい順）。URL が空欄なら、ロゴはリンクになりません。
+\subsection*{入力欄}
+\begin{fields}
+名称 &  & 日本語と English \\
+区分 & 必須 & 選択：協力／協賛 \\
+内容（例 会場提供） &  & 日本語と English \\
+URL &  &  \\
+ロゴ & 必須 & 画像をアップロード \\
+ID（空欄でよい） &  & ページ内リンク用の半角英数字。既存の値は変えないでください \\
+\end{fields}
+\clearpage
+\section{写真}
+\menu{写真（スイス・ドイツの様子）}
+\shot[0.42]{gallery}{活動記録ページの写真一覧}
+「トップページにも出す」をオンにした写真がトップに表示されます（先頭から6枚まで）。写っている人の了承を確認してから載せてください。
+\subsection*{入力欄}
+\begin{fields}
+写真 &  & 画像をアップロード \\
+説明（日本語） &  &  \\
+説明（English） &  &  \\
+トップページにも出す &  & オン／オフ \\
+\end{fields}
+\clearpage
+\section{構想中の企画}
+\menu{構想中の企画}
+\shot[0.42]{ideas}{構想中の企画}
+「下書き」をオンにすると、サイトに表示されません。
+\subsection*{入力欄}
+\begin{fields}
+タイトル &  & 日本語と English \\
+状態 &  & 選択：構想中／検討中／準備中 \\
+下書き（サイトに出さない） &  & オン／オフ \\
+分類 &  & 日本語と English \\
+短い説明 &  & 日本語と English \\
+背景 &  & 日本語と English \\
+目的 &  & 日本語と English \\
+内容 &  & 日本語と English \\
+進め方 &  & 日本語と English \\
+一緒に進めたいこと &  & 日本語と English \\
+ID（空欄でよい） &  & ページ内リンク用の半角英数字。既存の値は変えないでください \\
+\end{fields}
+\clearpage
+\section{リンクと応募フォーム}
+\menu{サイト設定（リンク・フォーム）}
+\shot[0.3]{forms}{募集の欄（応募ボタン）}
+Google フォームの URL を、参加登録・発表応募・スタッフ応募・メンバー参加の欄に入力します。空欄にすると、そのボタンは「近日公開」になります。ボタンの周りの見出しや説明文、回答期限は自動では変わりません。\\
+なお、トップページの「フォローする」と協賛の問い合わせ先は、各ファイルに直接書かれています。
+\subsection*{入力欄}
+\begin{fields}
+代表メール &  &  \\
+Instagram URL &  &  \\
+Facebook URL &  &  \\
+Googleフォーム &  & 中の欄：参加登録、発表応募、スタッフ応募、メンバー参加 \\
+未登録の連絡先も薄く表示 &  & オン／オフ \\
+トップに連絡先を出す &  & オン／オフ \\
+\end{fields}
+\clearpage
+\section{この画面では直せないもの}
+\begin{itemize}
+\item トップページ冒頭の日付と会場、募集の説明文と回答期限、開催概要の表、3つの扉の説明、前後の予定、フライヤー画像
+\item 画面上部の帯の文言（\texttt{layout.js}）
+\item 理念などの長い文章、各ボタンの周りの説明文
+\item メニューの項目名（\texttt{layout.js}）、デザイン（\texttt{styles.css}）
+\end{itemize}
+\section{うまく反映されないとき}
+入力に誤りがあると公開が中止され、サイトは前の状態のまま残ります。理由は GitHub のリポジトリの「Actions」タブに日本語で出ます。次は、誤った入力で手元の生成を試したときの実際の出力です。
+\begin{tcolorbox}[colback=black!4,colframe=black!25,fontupper=\small]
+入力に誤りがあるため、公開を中止しました（公開中のサイトは変わりません）:\\
+\hspace*{1em}・お知らせ 1件目: 日付「2027-2-31」が正しくありません（例 2027-02-27）\\
+\hspace*{1em}・お知らせ 2件目 タイトル: 必須項目が空です
+\end{tcolorbox}
+該当する項目を開いて直し、保存し直します。
+\section{手元で確認する（管理者向け）}
+\texttt{web} フォルダの \texttt{preview.command} をダブルクリックします。初回は確認の質問に \texttt{y} と答えると、公式の Node.js がフォルダ内に入ります。ブラウザで確認用ページが開きます。終わったらターミナルの画面を閉じます。手元で見られるのは、そのパソコンのフォルダの内容です。入力フォームで保存した内容は、取り込む（pull）まで含まれません。
+\section{公開の切り替え（管理者が最初に一回）}
+\begin{warn}順番を守ってください。2 より先に 3 を行うと、お知らせなどが表示されなくなります。切り替えが終わるまで、旧ファイルの編集は止めてもらいます。\end{warn}
+\begin{enumerate}
+\item 変更をコミットして push し、プルリクエストを作る。生成（build）の成功を確認する。
+\item GitHub の Settings → Pages → Source を「GitHub Actions」にする。
+\item プルリクエストを \texttt{main} にマージする。
+\item Actions の「サイトを公開」の成功と、公開サイトの表示を確認する。
+\item Pages CMS に GitHub でログインし、\texttt{tobe-lab-jp/web} にアプリを入れる。
+\item 各画面を開き、試しに保存して反映を確認する。
+\item 編集する人をメールで招待する。
+\end{enumerate}
+元に戻すときは、マージを取り消し、Source を「Deploy from a branch（main / root）」に戻します。
+\end{document}

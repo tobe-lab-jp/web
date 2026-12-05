@@ -3,15 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>To be. Lab</title>
-<meta name="description" content="To be. Lab — 海外で学ぶ派遣留学生が集う、あたたかな場所。日本の研究と文化を、ヨーロッパから発信します。">
+<title>To be. Lab（とびらぼ）｜日本人留学生がつくる交流の場・スイスのフェスティバル2027</title>
+<meta name="description" content="とびらぼ（To be. Lab）は、日本人留学生がつくる交流の場です。2027年2月27日、スイス・レザンで研究・アート・文化の「とびらぼフェスティバル」を開催（参加費無料）。参加者・発表者・スタッフ募集中。">
+<link rel="canonical" href="https://tobe-lab-jp.github.io/web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="To be. Lab（とびらぼ）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="To be. Lab（とびらぼ）｜日本人留学生がつくる交流の場・スイスのフェスティバル2027">
+<meta property="og:description" content="とびらぼ（To be. Lab）は、日本人留学生がつくる交流の場です。2027年2月27日、スイス・レザンで研究・アート・文化の「とびらぼフェスティバル」を開催（参加費無料）。参加者・発表者・スタッフ募集中。">
+<meta property="og:url" content="https://tobe-lab-jp.github.io/web/">
+<meta property="og:image" content="https://tobe-lab-jp.github.io/web/assets/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
 </head>
@@ -19,86 +30,122 @@
 <script src="layout.js" data-part="header"></script>
 
 <main>
-<!-- ============ HERO（配色・タイトルは前バージョンのまま） ============ -->
+<!-- ============ HERO（フライヤーの意匠） ============ -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="eyelabel">To be. Lab ／ とびらぼ</p>
-    <h1 class="hero-title">To&nbsp;be.<span class="hero-dot"></span></h1>
-    <div class="brandbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <!-- 4行表示が標準。2行にしたいときは class に is-two を足す（または URL に ?concept=2 を付けて確認） -->
-    <p class="hero-concept" aria-label="Turn the key, Open the door, cross the Boundaries, and Empower the future.">
-      <span class="cl"><span class="acr acr-y">T</span>urn the key,</span>
-      <span class="cl"><span class="acr acr-p">O</span>pen the door,</span>
-      <span class="cl">cross the <span class="acr acr-b">B</span>oundaries, and</span>
-      <span class="cl"><span class="acr acr-g">E</span>mpower the future.</span>
-    </p>
-    <p class="hero-lead" data-ja="海外で学ぶ派遣留学生が集う、あたたかな場所。&lt;br&gt;それぞれの専門と経験を活かし、日本の研究と文化を発信します。" data-en="A warm place where Japanese exchange students studying abroad gather.&lt;br&gt;Drawing on our own fields and experiences, we share Japanese research and culture.">海外で学ぶ派遣留学生が集う、あたたかな場所。<br>それぞれの専門と経験を活かし、日本の研究と文化を発信します。</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#get-involved" data-ja="発表・ワークショップの募集について" data-en="About the calls for presenters &amp; workshops">発表・ワークショップの募集について</a>
-      <a class="btn btn-ghost" href="#about" data-ja="理念を読む" data-en="Our philosophy">理念を読む</a>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#stats" aria-label="Scroll">Scroll</a>
-</section>
-
-<!-- ============ 数字で見る To be. Lab ============ -->
-<section class="stats" id="stats" aria-label="To be. Lab in numbers">
-  <div class="stats-inner">
-    <div class="stat"><span class="stat-num"><span data-count="70">70</span></span><span class="stat-label" data-ja="名規模（トビタテ！シンポジウム）" data-en="attendees per Symposium">名規模（トビタテ！シンポジウム）</span></div>
-    <div class="stat"><span class="stat-num"><span data-count="22">22</span></span><span class="stat-label" data-ja="発表・体験セッション" data-en="presentations &amp; workshops">発表・体験セッション</span></div>
-    <div class="stat"><span class="stat-num"><span data-count="2">2</span></span><span class="stat-label" data-ja="回／年（スイス・ドイツ）" data-en="editions a year (Switzerland · Germany)">回／年（スイス・ドイツ）</span></div>
-    <div class="stat"><span class="stat-num"><span data-count="members">6</span></span><span class="stat-label" data-ja="運営メンバー" data-en="organizing members">運営メンバー</span></div>
-  </div>
-</section>
-
-<!-- ============ あなたに合った入り口 ============ -->
-<section class="tiles-band" aria-label="Find your path">
-  <div class="container">
-    <p class="band-label" data-ja="あなたに合った入り口" data-en="Find your way in">あなたに合った入り口</p>
-    <div class="tiles">
-      <a class="tile t-y" href="#get-involved">
-        <span class="tile-en">For presenters</span>
-        <h3 data-ja="発表したい留学生" data-en="Exchange students">発表したい留学生</h3>
-        <p data-ja="日本の文化や研究を、留学先から発信する。" data-en="Share Japanese culture and research from where you study.">日本の文化や研究を、留学先から発信する。</p>
-      </a>
-      <a class="tile t-p" href="#get-involved">
-        <span class="tile-en">For workshop leaders</span>
-        <h3 data-ja="体験を届けたい方" data-en="Workshop leaders">体験を届けたい方</h3>
-        <p data-ja="書道・折り紙など、日本文化を手で伝える。" data-en="Share culture by hand — calligraphy, origami and more.">書道・折り紙など、日本文化を手で伝える。</p>
-      </a>
-      <a class="tile t-b" href="events.html">
-        <span class="tile-en">For visitors</span>
-        <h3 data-ja="参加したい方" data-en="Visitors">参加したい方</h3>
-        <p data-ja="開催予定と締切のカレンダーを見る。" data-en="See upcoming events and deadlines.">開催予定と締切のカレンダーを見る。</p>
-      </a>
-      <a class="tile t-g" href="#sponsors">
-        <span class="tile-en">For supporters</span>
-        <h3 data-ja="協賛・パートナー" data-en="Sponsors &amp; partners">協賛・パートナー</h3>
-        <p data-ja="志を共にする企業・団体・個人の方へ。" data-en="For companies, organizations and individuals who share our vision.">志を共にする企業・団体・個人の方へ。</p>
-      </a>
-      <a class="tile t-k" href="members.html">
-        <span class="tile-en">For the curious</span>
-        <h3 data-ja="運営メンバー" data-en="Meet the committee">運営メンバー</h3>
-        <p data-ja="運営メンバーの専門と留学先を見る。" data-en="See the members' fields and host institutions.">運営メンバーの専門と留学先を見る。</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT / 理念 ============ -->
-<section class="section reveal in" id="about">
-  <div class="container">
-    <p class="section-label">01 — Philosophy</p>
-    <h2 class="section-title" data-ja="理念" data-en="Philosophy">理念</h2>
-    <div class="about-grid">
-      <div class="about-lead">
-        <p class="lede" data-ja="日本と世界で、&lt;br&gt;&lt;em&gt;出会いの場&lt;/em&gt;を開く。" data-en="In Japan and around the world,&lt;br&gt;we open a &lt;em&gt;place of encounter&lt;/em&gt;.">日本と世界で、<br><em>出会いの場</em>を開く。</p>
-        <p class="lede-en" data-ja="A welcoming hub for Japanese students abroad." data-en="海外で学ぶ日本の留学生が集う、あたたかな場所。">A welcoming hub for Japanese students abroad.</p>
+    <div class="hero-text">
+      <h1 class="hero-title">To be. Lab Festival</h1>
+      <p class="hero-tagline">~ Open a Door, Discover a World. ~</p>
+      <p class="hero-lead" data-ja="スイスを舞台に、欧州の高校生や大学生が集う国際交流フェスティバル" data-en="An international exchange festival in Switzerland for high school and university students across Europe">スイスを舞台に、欧州の高校生や大学生が集う国際交流フェスティバル</p>
+      <p class="hero-meta"><span data-ja="2027年2月27日（土）10:00〜15:30" data-en="Saturday, 27 February 2027, 10:00–15:30">2027年2月27日（土）10:00〜15:30</span><span data-ja="会場：スイス公文学園高等部（KLAS）" data-en="Kumon Leysin Academy of Switzerland (KLAS)">会場：スイス公文学園高等部（KLAS）</span><span data-ja="参加費無料" data-en="Free admission">参加費無料</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#get-involved" data-ja="参加する・発表する・支える" data-en="Join, present or support">参加する・発表する・支える</a>
+        <a class="btn btn-ghost" href="#research" data-ja="どんなイベント？" data-en="What happens there?">どんなイベント？</a>
       </div>
-      <div class="about-body">
-        <p data-ja="To be. Lab は、海外で学ぶ派遣留学生が中心となり、それぞれの専門性と経験を活かして、日本の研究や文化を発信するコミュニティです。ヨーロッパを拠点に、プレゼンテーションとワークショップを通じてイベントを開催しています。" data-en="To be. Lab is a community led by Japanese exchange students abroad, who draw on their own expertise and experience to share Japanese research and culture. Based in Europe, we host events through presentations and workshops.">To be. Lab は、海外で学ぶ派遣留学生が中心となり、それぞれの専門性と経験を活かして、日本の研究や文化を発信するコミュニティです。ヨーロッパを拠点に、プレゼンテーションとワークショップを通じてイベントを開催しています。</p>
+    </div>
+    <img class="hero-art" src="assets/images/festival/door.png" alt="" width="960" height="760">
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="container">
+    <h2 class="section-title serif" lang="en">Three Doors to New Worlds</h2>
+    <div class="doors">
+      <article class="door door-y" id="poster">
+        <img src="assets/images/activities/poster.jpg" alt="" loading="lazy">
+        <h3 data-ja="研究紹介" data-en="Symposium">研究紹介</h3>
+        <p data-ja="最先端の研究を知り、問いの先を一緒に考える。" data-en="Share cutting-edge research and think beyond the questions.">最先端の研究を知り、問いの先を一緒に考える。</p>
+      </article>
+      <article class="door door-p" id="art">
+        <img src="assets/images/art.jpg" alt="" loading="lazy">
+        <h3 data-ja="アート展" data-en="Art">アート展</h3>
+        <p data-ja="学生の作品から、それぞれの世界に出会う。" data-en="Meet different worlds through student works.">学生の作品から、それぞれの世界に出会う。</p>
+      </article>
+      <article class="door door-b" id="workshop">
+        <img src="assets/images/workshop.jpg" alt="" loading="lazy">
+        <h3 data-ja="ワークショップ" data-en="Workshop">ワークショップ</h3>
+        <p data-ja="食や文化をきっかけに、違いを楽しむ。" data-en="Enjoy differences through food and culture.">食や文化をきっかけに、違いを楽しむ。</p>
+      </article>
+    </div>
+    <p class="art-note" data-ja="※ イラストはイメージです。" data-en="Illustrations are for reference only.">※ イラストはイメージです。</p>
+  </div>
+</section>
+
+<section class="section" id="festival">
+  <div class="container" id="symposium">
+    <h2 class="section-title" data-ja="開催概要" data-en="About the festival">開催概要</h2>
+    <ul class="stats-row">
+      <li><span class="stat-big">2.27</span><span data-ja="2027年（土）10:00〜15:30" data-en="Saturday 2027, 10:00–15:30">2027年（土）10:00〜15:30</span></li>
+      <li><span class="stat-big">Leysin</span><span data-ja="スイス公文学園高等部" data-en="Kumon Leysin Academy of Switzerland">スイス公文学園高等部</span></li>
+      <li><span class="stat-big">80</span><span data-ja="約80名の高校生・大学生など" data-en="About 80 people">約80名の高校生・大学生など</span></li>
+      <li><span class="stat-big">0<small>CHF</small></span><span data-ja="参加費は無料" data-en="Free admission">参加費は無料</span></li>
+    </ul>
+    <p class="fest-sub"><span data-ja="対面のみの開催です。使用言語は英語が基本です。" data-en="In person only. Mainly in English.">対面のみの開催です。使用言語は英語が基本です。</span><a class="txt-link" href="assets/images/festival/flyer.jpg" target="_blank" rel="noopener" data-ja="フライヤーを見る ↗" data-en="View the flyer ↗">フライヤーを見る ↗</a></p>
+    <div class="fest-grid">
+      <div>
+        <h3 class="sub-h" data-ja="当日のタイムテーブル（予定）" data-en="Timetable (planned)">当日のタイムテーブル（予定）</h3>
+        <div id="festTimetable"></div>
+      </div>
+      <div>
+        <h3 class="sub-h" data-ja="前後の予定（調整中）" data-en="Around the festival (being arranged)">前後の予定（調整中）</h3>
+        <dl class="around">
+          <div><dt>2.26 FRI</dt><dd data-ja="トビタテ事務局のご協力のもと、スイスで study day trip を開催します。" data-en="A study day trip in Switzerland, with the cooperation of the Tobitate office.">トビタテ事務局のご協力のもと、スイスで study day trip を開催します。</dd></div>
+          <div><dt>2.28 SUN</dt><dd data-ja="スイス観光を検討中です。" data-en="Sightseeing in Switzerland is under consideration.">スイス観光を検討中です。</dd></div>
+        </dl>
+        <p class="around-note" data-ja="内容・時間は確定次第お知らせします。" data-en="Details and times will be announced once confirmed.">内容・時間は確定次第お知らせします。</p>
+      </div>
+    </div>
+    <div class="venue" id="venueMap"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="get-involved">
+  <div class="container">
+    <h2 class="section-title" data-ja="参加する" data-en="Take part">参加する</h2>
+    <p class="roles-due" data-ja="回答期限：2026年12月11日（金）" data-en="Please reply by Friday 11 December 2026">回答期限：2026年12月11日（金）</p>
+    <div class="roles">
+        <article class="role role-b">
+          <h3 data-ja="来る：参加者" data-en="Come: visitors">来る：参加者</h3>
+          <p class="role-short" data-ja="聴く・体験する。当日の飛び入りも歓迎。" data-en="Listen and try things. Walk-ins welcome.">聴く・体験する。当日の飛び入りも歓迎。</p>
+          <a class="btn btn-primary btn-sm" data-form="participant" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="参加登録する（Googleフォーム）" data-en="Register (Google Form)">参加登録する（Googleフォーム）</a>
+          <details class="more"><summary data-ja="くわしく" data-en="Details">くわしく</summary><p data-ja="研究・アート・日本文化に関心のある高校生・大学生のみなさま、どなたでもお越しください。参加費無料です。事前登録は運営の助けになりますが、当日の飛び入りも歓迎です。" data-en="All high school and university students interested in research, art or Japanese culture are welcome. Admission is free. Registering helps us plan, and walk-ins are welcome too.">研究・アート・日本文化に関心のある高校生・大学生のみなさま、どなたでもお越しください。参加費無料です。事前登録は運営の助けになりますが、当日の飛び入りも歓迎です。</p></details>
+        </article>
+        <article class="role role-p">
+          <h3 data-ja="出す：発表者" data-en="Present">出す：発表者</h3>
+          <p class="role-short" data-ja="研究紹介か、アート展示で参加する。" data-en="Present research or exhibit art.">研究紹介か、アート展示で参加する。</p>
+          <a class="btn btn-primary btn-sm" data-form="presentation" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="発表に応募する（Googleフォーム）" data-en="Apply to present (Google Form)">発表に応募する（Googleフォーム）</a>
+          <details class="more"><summary data-ja="くわしく" data-en="Details">くわしく</summary><p data-ja="研究紹介、またはアート展示をしてくださる方。2月27日に会場へお越しいただける方が対象です。" data-en="Present your research or exhibit your art. You need to be at the venue on 27 February.">研究紹介、またはアート展示をしてくださる方。2月27日に会場へお越しいただける方が対象です。</p></details>
+        </article>
+        <article class="role role-y">
+          <h3 data-ja="支える：当日スタッフ・事前運営" data-en="Support: staff and planning">支える：当日スタッフ・事前運営</h3>
+          <p class="role-short" data-ja="当日の運営や、事前の準備を手伝う。" data-en="Help on the day or with planning.">当日の運営や、事前の準備を手伝う。</p>
+          <a class="btn btn-primary btn-sm" data-form="staff" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="スタッフに応募する（Googleフォーム）" data-en="Apply as staff (Google Form)">スタッフに応募する（Googleフォーム）</a>
+          <details class="more"><summary data-ja="くわしく" data-en="Details">くわしく</summary><p data-ja="当日スタッフ（受付、会場設営、進行サポートなど）と、事前運営（広報・渉外・総務・財務・コンテンツ・クラファンなど）。関われる範囲と頻度で大丈夫です。活動は主にオンライン（週次のZoom、Discord、Notion）で、ヨーロッパ以外にお住まいの方も歓迎します。" data-en="Help on the day (reception, set-up, running the program) or with planning (PR, outreach, admin, finance, content, crowdfunding), as much as you can. We mostly work online (weekly Zoom, Discord, Notion), so people outside Europe are welcome.">当日スタッフ（受付、会場設営、進行サポートなど）と、事前運営（広報・渉外・総務・財務・コンテンツ・クラファンなど）。関われる範囲と頻度で大丈夫です。活動は主にオンライン（週次のZoom、Discord、Notion）で、ヨーロッパ以外にお住まいの方も歓迎します。</p></details>
+        </article>
+    </div>
+    <p class="roles-contact"><span data-ja="お問い合わせ：" data-en="Contact: ">お問い合わせ：</span><a class="txt-link" href="mailto:tobe.lab.jp@gmail.com">tobe.lab.jp@gmail.com</a></p>
+  </div>
+</section>
+
+<section class="section" id="now">
+  <div class="container">
+    <h2 class="section-title" data-ja="いまのとびらぼ" data-en="What’s on">いまのとびらぼ</h2>
+    <div class="board" id="activityBoard"></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-split">
+      <img class="about-art" src="assets/images/activities/workshop.jpg" alt="" loading="lazy">
+      <div>
+        <h2 class="section-title" data-ja="理念" data-en="Philosophy">理念</h2>
+        <p class="lede" data-ja="日本と世界で、&lt;br&gt;出会いの場を開く。" data-en="In Japan and around the world,&lt;br&gt;we open a place of encounter.">日本と世界で、<br>出会いの場を開く。</p>
+        <p class="lede-sub" data-ja="海外で学ぶ日本の留学生が集う、あたたかな場所。" data-en="A welcoming hub for Japanese students abroad.">海外で学ぶ日本の留学生が集う、あたたかな場所。</p>
+        <details class="more"><summary data-ja="くわしく読む" data-en="Read more">くわしく読む</summary>
+        <p data-ja="とびらぼは、海外で学ぶ派遣留学生が中心となり、それぞれの専門性と経験を活かして、日本の研究・アート・文化を発信するコミュニティです。ヨーロッパを拠点に、ポスター発表、アート展示、ワークショップを通じたイベントを開催しています。" data-en="To be. Lab is a community led by Japanese exchange students abroad, who draw on their own expertise and experience to share Japanese research, art and culture. Based in Europe, we host events through poster presentations, art exhibitions and workshops.">とびらぼは、海外で学ぶ派遣留学生が中心となり、それぞれの専門性と経験を活かして、日本の研究・アート・文化を発信するコミュニティです。ヨーロッパを拠点に、ポスター発表、アート展示、ワークショップを通じたイベントを開催しています。</p>
         <p data-ja="専門・立場・国境の境界を越えて、人と知が出会う場をつくること。それがわたしたちの願いです。「どう在るか（to be）」を起点に、扉をひらき、次の一歩を後押しします。" data-en="Our wish is to create places where people and knowledge meet, across the boundaries of field, position, and nation. Starting from the question of how to be, we open doors and support the next step.">専門・立場・国境の境界を越えて、人と知が出会う場をつくること。それがわたしたちの願いです。「どう在るか（to be）」を起点に、扉をひらき、次の一歩を後押しします。</p>
+        </details>
       </div>
     </div>
     <div class="values" id="values">
@@ -130,45 +177,24 @@
   </div>
 </section>
 
-<!-- ============ ACTIVITIES / 活動 ============ -->
-<section class="section section-alt reveal in" id="research">
+<section class="section" id="scenes">
   <div class="container">
-    <p class="section-label">02 — Activities</p>
-    <h2 class="section-title" data-ja="活動" data-en="Activities">活動</h2>
-    <div class="research-grid research-grid-2">
-      <article class="research-card reveal in" id="poster">
-        <!-- 写真を入れるには data-photo="assets/images/activities/poster.jpg" のようにパスを書く -->
-        <div class="research-thumb photo-slot" style="--i:1" data-photo="assets/images/activities/poster.jpg"><span class="ph-label">Photo</span></div>
-        <div class="research-meta"><span class="tag">Oral + Poster</span><span class="date" data-ja="発表・交流" data-en="Talks &amp; exchange">発表・交流</span></div>
-        <h3 data-ja="口頭＋ポスター発表" data-en="Oral + Poster presentations">口頭＋ポスター発表</h3>
-        <p data-ja="派遣留学生が、日本の文化や研究を1分の口頭紹介とポスターで発信。来場者と直接語り合い、体験しながら交流します。" data-en="Exchange students share Japanese culture and research through a one-minute talk and a poster, then meet visitors face to face for hands-on exchange.">派遣留学生が、日本の文化や研究を1分の口頭紹介とポスターで発信。来場者と直接語り合い、体験しながら交流します。</p>
-        <ul class="research-eg">
-          <li data-ja="日本の災害と支援活動" data-en="Disasters and relief in Japan">日本の災害と支援活動</li>
-          <li data-ja="美術館の「対話型鑑賞」" data-en="Dialogue-based art viewing">美術館の「対話型鑑賞」</li>
-          <li data-ja="日本の鳥型ロボット" data-en="Japan's bird-like robots">日本の鳥型ロボット</li>
-          <li data-ja="過疎の地でなにをしていくか" data-en="Life in depopulated regions">過疎の地でなにをしていくか</li>
-        </ul>
-      </article>
-      <article class="research-card reveal in" id="workshop">
-        <div class="research-thumb photo-slot" style="--i:2" data-photo="assets/images/activities/workshop.jpg"><span class="ph-label">Photo</span></div>
-        <div class="research-meta"><span class="tag">Workshops</span><span class="date" data-ja="文化体験" data-en="Hands-on">文化体験</span></div>
-        <h3 data-ja="ワークショップ" data-en="Workshops">ワークショップ</h3>
-        <p data-ja="2組に分かれて、日本の文化を手を動かして体験。書道・水墨画や折り紙など、その場で一緒につくる時間です。" data-en="In two groups, visitors experience Japanese culture hands-on — calligraphy, ink painting, origami, and more, made together on the spot.">2組に分かれて、日本の文化を手を動かして体験。書道・水墨画や折り紙など、その場で一緒につくる時間です。</p>
-        <ul class="research-eg">
-          <li data-ja="書道・水墨画" data-en="Calligraphy &amp; ink painting">書道・水墨画</li>
-          <li data-ja="折り紙" data-en="Origami">折り紙</li>
-        </ul>
-      </article>
+    <div class="block" id="instagram">
+      <div class="block-head">
+        <h2 class="section-title" data-ja="Instagram から" data-en="From Instagram">Instagram から</h2>
+        <a class="more-link" href="https://www.instagram.com/tobe__lab/" target="_blank" rel="noopener">@tobe__lab ↗</a>
+      </div>
+      <ul class="insta-grid" id="instaGrid"></ul>
     </div>
 
-    <div class="community">
+    <div class="community block">
       <div class="community-head">
         <h3 class="sub-h" data-ja="スイス・ドイツの様子" data-en="Scenes from Switzerland and Germany">スイス・ドイツの様子</h3>
         <a class="more-link" href="activities.html" data-ja="活動記録をすべて見る →" data-en="Open the full archive →">活動記録をすべて見る →</a>
       </div>
       <div class="gallery" id="gallery"></div>
       <div class="follow">
-        <span class="follow-h">Follow us</span>
+        <span class="follow-h" data-ja="フォローする" data-en="Follow us">フォローする</span>
         <a href="https://www.instagram.com/tobe__lab/" target="_blank" rel="noopener">Instagram @tobe__lab</a>
         <a href="https://www.facebook.com/TobeLab.jp/" target="_blank" rel="noopener">Facebook TobeLab.jp</a>
       </div>
@@ -176,103 +202,27 @@
   </div>
 </section>
 
-<!-- ============ EVENTS & NEWS / イベント・お知らせ ============ -->
-<section class="section reveal in" id="events">
+<section class="section" id="events">
   <div class="container">
-    <p class="section-label">03 — Events &amp; News</p>
-    <h2 class="section-title" data-ja="イベント・お知らせ" data-en="Events &amp; News">イベント・お知らせ</h2>
-
-    <!-- Latest News -->
     <div class="block" id="news">
       <div class="block-head">
-        <h3 class="sub-h" data-ja="最新のお知らせ" data-en="Latest news">最新のお知らせ</h3>
+        <h2 class="section-title" data-ja="お知らせ" data-en="News">お知らせ</h2>
         <a class="more-link" href="news.html" data-ja="お知らせ一覧 →" data-en="All news →">お知らせ一覧 →</a>
       </div>
       <div class="news" id="newsHome"></div>
-    </div>
-
-    <!-- 主催のメインイベント -->
-    <article class="feature block" id="symposium">
-      <div class="feature-body">
-        <span class="feature-eyebrow" data-ja="主催イベント" data-en="Our flagship event">主催イベント</span>
-        <h3 class="feature-title" data-ja="第1回 とびらぼフェスティバル" data-en="The 1st To be.Lab Festival">第1回 とびらぼフェスティバル</h3>
-        <p class="feature-lead" data-ja="派遣留学生が日本の文化や研究を発信し、現地の方（主に大学生）と出会う、一日がかりの交流イベント。口頭＋ポスター発表と、文化体験ワークショップ、懇親会で構成されます。" data-en="A full-day gathering where exchange students share Japanese culture and research and meet locals — mainly university students. It brings together oral and poster presentations, hands-on cultural workshops, and a reception.">派遣留学生が日本の文化や研究を発信し、現地の方（主に大学生）と出会う、一日がかりの交流イベント。口頭＋ポスター発表と、文化体験ワークショップ、懇親会で構成されます。</p>
-        <div class="feature-rounds">
-          <a class="fround" href="activities.html#switzerland-2026"><span class="fround-tag">A</span><span data-ja="スイス ・ 2–3月" data-en="Switzerland · Feb–Mar">スイス ・ 2–3月</span></a>
-          <a class="fround" href="activities.html#germany-2027"><span class="fround-tag">B</span><span data-ja="ドイツ ・ 5–6月" data-en="Germany · May–Jun">ドイツ ・ 5–6月</span></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Upcoming Events and Deadlines -->
-    <div class="block" id="calendar">
-      <div class="block-head">
-        <h3 class="sub-h" data-ja="開催予定と締切" data-en="Upcoming events and deadlines">開催予定と締切</h3>
-        <a class="more-link" href="events.html" data-ja="すべての予定 →" data-en="All events →">すべての予定 →</a>
-      </div>
-      <div class="chips" data-filters data-target="#calHome" data-attr="type">
-        <button class="chip is-on" data-filter="" data-ja="すべて" data-en="All">すべて</button>
-        <button class="chip" data-filter="symposium" data-ja="シンポジウム" data-en="Symposium">シンポジウム</button>
-        <button class="chip" data-filter="deadline" data-ja="締切・予定" data-en="Deadlines">締切・予定</button>
-      </div>
-      <div class="events-list" id="calHome"></div>
-      <p class="ev-empty filter-empty" hidden data-ja="該当する予定はありません。" data-en="Nothing to show.">該当する予定はありません。</p>
-    </div>
-
-    <!-- 構想中の企画 -->
-    <div class="block" id="ideas">
-      <div class="block-head">
-        <h3 class="sub-h" data-ja="構想中の企画" data-en="Ideas in the works">構想中の企画</h3>
-        <a class="more-link" href="ideas.html" data-ja="企画の詳細 →" data-en="All ideas →">企画の詳細 →</a>
-      </div>
-      <p class="block-lead" data-ja="やってみたい企画はたくさんありますが、今は人手が足りていません。形にしていく仲間を募集しています。" data-en="We have many ideas we'd love to try, but we are short of hands. We are looking for people to join us in bringing them to life.">やってみたい企画はたくさんありますが、今は人手が足りていません。形にしていく仲間を募集しています。</p>
-      <div class="ideas-grid" id="ideasHome"></div>
-      <p class="strip-cta"><a class="btn btn-primary btn-sm" href="members.html#join" data-ja="メンバー募集へ →" data-en="Join as a member →">メンバー募集へ →</a></p>
-    </div>
-
-    <!-- Get involved -->
-    <div class="block" id="get-involved">
-      <div class="block-head">
-        <h3 class="sub-h" data-ja="参加する" data-en="Get involved">参加する</h3>
-        <a class="more-link" href="events.html#dates" data-ja="Important Dates →" data-en="Important Dates →">Important Dates →</a>
-      </div>
-      <div class="cta-grid">
-        <article class="cta-card cta-y">
-          <span class="cta-en">Call for Presentations</span>
-          <h3 data-ja="発表者を募集します（近日開始）" data-en="Call for presenters (opening soon)">発表者を募集します（近日開始）</h3>
-          <p data-ja="日本の文化や研究について発信したい派遣留学生のみなさん。口頭＋ポスター発表の登壇者の募集を、近日開始します。" data-en="For exchange students who want to share Japanese culture or research — the call for oral and poster presenters will open soon.">日本の文化や研究について発信したい派遣留学生のみなさん。口頭＋ポスター発表の登壇者の募集を、近日開始します。</p>
-          <!-- Google フォームの URL は config.js の forms.presentation に貼ってください -->
-          <a class="btn btn-primary btn-sm" data-form="presentation" data-pending-ja="応募フォームは近日公開" data-pending-en="Application form coming soon" data-ja="発表に応募する（Googleフォーム）" data-en="Apply to present (Google Form)">発表に応募する（Googleフォーム）</a>
-        </article>
-        <article class="cta-card cta-p">
-          <span class="cta-en">Call for Workshops</span>
-          <h3 data-ja="ワークショップ担当者を募集します（近日開始）" data-en="Call for workshop leaders (opening soon)">ワークショップ担当者を募集します（近日開始）</h3>
-          <p data-ja="書道・折り紙など、日本文化を体験として届けたい方へ。ワークショップ担当者の募集を、近日開始します。" data-en="For those who'd like to share Japanese culture as an experience — calligraphy, origami and more. The call for workshop leaders will open soon.">書道・折り紙など、日本文化を体験として届けたい方へ。ワークショップ担当者の募集を、近日開始します。</p>
-          <!-- Google フォームの URL は config.js の forms.workshop に貼ってください -->
-          <a class="btn btn-primary btn-sm" data-form="workshop" data-pending-ja="応募フォームは近日公開" data-pending-en="Application form coming soon" data-ja="ワークショップに応募する（Googleフォーム）" data-en="Apply to lead (Google Form)">ワークショップに応募する（Googleフォーム）</a>
-        </article>
-        <article class="cta-card cta-g">
-          <span class="cta-en">Sponsors &amp; Partners</span>
-          <h3 data-ja="協賛・パートナーとして" data-en="Support us">協賛・パートナーとして</h3>
-          <p data-ja="イベントの運営を共に担う団体、物品などで支えてくださる団体を募集しています。" data-en="We welcome organizations that help run our events, and those that support us with goods and services.">イベントの運営を共に担う団体、物品などで支えてくださる団体を募集しています。</p>
-          <a class="btn btn-ghost btn-sm" href="#sponsors" data-ja="協賛・パートナーについて →" data-en="About sponsors &amp; partners →">協賛・パートナーについて →</a>
-        </article>
-      </div>
+      <p class="follow"><a href="events.html" data-ja="開催予定と締切 →" data-en="Events and deadlines →">開催予定と締切 →</a><a href="ideas.html" data-ja="構想中の企画 →" data-en="Ideas in the works →">構想中の企画 →</a></p>
     </div>
   </div>
 </section>
 
-<!-- ============ ORGANIZING COMMITTEE / 運営メンバー ============ -->
-<section class="section section-alt reveal in" id="members">
+<section class="section" id="members">
   <div class="container">
-    <p class="section-label">04 — Organizing Committee</p>
     <h2 class="section-title" data-ja="運営メンバー" data-en="Organizing Committee">運営メンバー</h2>
     <p class="section-intro" data-ja="海外で学ぶ派遣留学生を中心に、多様な専門分野の仲間が集まっています。" data-en="Led by Japanese exchange students abroad, with members from a wide range of fields.">海外で学ぶ派遣留学生を中心に、多様な専門分野の仲間が集まっています。</p>
     <div id="memberStrip"></div>
 
     <div class="join-box" id="join">
       <div>
-        <p class="cta-en">Join the team</p>
         <h3 data-ja="メンバーを募集しています" data-en="We are looking for members">メンバーを募集しています</h3>
         <p data-ja="イベントや企画を一緒に進めてくれる仲間を募集しています。参加はフォームからお願いします。参加してくださった方は、上の「メンバー」の枠に掲載します。" data-en="We are looking for people to help run our events and projects. Please join through the form; new members will appear in the &quot;Members&quot; frame above.">イベントや企画を一緒に進めてくれる仲間を募集しています。参加はフォームからお願いします。参加してくださった方は、上の「メンバー」の枠に掲載します。</p>
       </div>
@@ -282,29 +232,27 @@
   </div>
 </section>
 
-<!-- ============ SPONSORS / 協賛 ============ -->
-<section class="section section-dark reveal in" id="sponsors">
+<section class="section section-alt" id="sponsors">
   <div class="container">
-    <p class="section-label">05 — Support &amp; Sponsorship</p>
     <h2 class="section-title" data-ja="協力・協賛" data-en="Support &amp; Sponsorship">協力・協賛</h2>
-    <p class="section-intro light" data-ja="To be. Lab の活動は、志を共にする皆さまに支えられています。" data-en="The activities of To be. Lab are supported by those who share our vision.">To be. Lab の活動は、志を共にする皆さまに支えられています。</p>
+    <p class="section-intro" data-ja="とびらぼの活動は、志を共にする皆さまに支えられています。" data-en="The activities of To be. Lab are supported by those who share our vision.">とびらぼの活動は、志を共にする皆さまに支えられています。</p>
 
     <!-- 協力枠 -->
     <div class="sponsor-tier reveal in">
       <p class="tier-label" data-ja="協力" data-en="Support">協力</p>
       <!-- ここに sponsors.js から自動でデータが入ります -->
-      <div class="sponsor-grid sponsor-grid-lg" id="sponsor-list-support"></div>
+      <div class="sponsor-grid" id="sponsor-list-support"></div>
     </div>
 
     <!-- 協賛枠 -->
     <div class="sponsor-tier reveal in">
       <p class="tier-label" data-ja="協賛" data-en="Sponsorship">協賛</p>
       <!-- ここに sponsors.js から自動でデータが入ります -->
-      <div class="sponsor-grid sponsor-grid-lg" id="sponsor-list-sponsorship"></div>
+      <div class="sponsor-grid" id="sponsor-list-sponsorship"></div>
     </div>
 
     <div class="sponsor-cta">
-      <p data-ja="To be. Lab を応援してくださる企業・団体・個人を募集しています。" data-en="We welcome companies, organizations, and individuals who wish to support To be. Lab.">To be. Lab を応援してくださる企業・団体・個人を募集しています。</p>
+      <p data-ja="とびらぼを応援してくださる企業・団体・個人を募集しています。" data-en="We welcome companies, organizations, and individuals who wish to support To be. Lab.">とびらぼを応援してくださる企業・団体・個人を募集しています。</p>
       <a class="btn btn-primary" href="mailto:tobe.lab.jp@gmail.com?subject=..." data-ja="協賛について問い合わせる" data-en="Ask about sponsorship">協賛について問い合わせる</a>
     </div>
   </div>
@@ -315,6 +263,7 @@
 <script src="members.js"></script>
 <script src="news.js"></script>
 <script src="ideas.js"></script>
+<script src="activity.js"></script>
 <script src="layout.js" data-part="footer"></script>
 <script src="site.js"></script>
 <script src="sponsors.js"></script>

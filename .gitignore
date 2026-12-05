@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+_to_delete/
+.node/
+docs/manual/*.aux
+docs/manual/*.log
+docs/manual/*.out
+docs/manual/*.toc
+_pending/
+# 手元の比較画面（公開しない）
+compare/
+compare.command

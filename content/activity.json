@@ -1,0 +1,162 @@
+[
+  {
+    "id": "act-fes-recruit",
+    "state": "open",
+    "date": "2026-11-26",
+    "until": "2026-12-11",
+    "title": {
+      "ja": "フェスティバルの参加者・発表者・スタッフ",
+      "en": "Festival: visitors, presenters and staff"
+    },
+    "summary": {
+      "ja": "2027年2月27日にスイスで開催する第1回フェスティバルの募集です。参加は当日の飛び入りも歓迎します。",
+      "en": "For the 1st festival in Switzerland on 27 February 2027. Walk-in visitors are welcome."
+    },
+    "link": "index.html#get-involved",
+    "linkLabel": {
+      "ja": "募集内容を見る",
+      "en": "See how to take part"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-team",
+    "state": "open",
+    "date": "2026-11-21",
+    "until": "",
+    "title": {
+      "ja": "とびらぼ運営メンバー",
+      "en": "To be. Lab organizing members"
+    },
+    "summary": {
+      "ja": "広報、コンテンツ、フェスティバル（座談会・食品）、技術（Web更新・Discord管理）、イベント（オンライン中間報告会）。詳しくは Instagram の DM へ。",
+      "en": "PR, content, festival (discussion session and food), tech (website and Discord) and events (online interim report session). Send us a DM on Instagram."
+    },
+    "link": "https://www.instagram.com/tobe__lab/p/DgAaAVRiFJz/",
+    "linkLabel": {
+      "ja": "Instagram の投稿を見る",
+      "en": "See the Instagram post"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-rf-join",
+    "state": "open",
+    "date": "2026-10-28",
+    "until": "",
+    "title": {
+      "ja": "Research File に登場するトビタテ生（18期）",
+      "en": "Tobitate students (18th cohort) for Research File"
+    },
+    "summary": {
+      "ja": "留学先の生活や研究、好きなことを紹介するプロフィール投稿です。Instagram の DM へ。",
+      "en": "Profile posts about life abroad, research and interests. Send us a DM on Instagram."
+    },
+    "link": "https://www.instagram.com/tobe__lab/p/DfDq1zqAs7X/",
+    "linkLabel": {
+      "ja": "Instagram の投稿を見る",
+      "en": "See the Instagram post"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-fes",
+    "state": "ongoing",
+    "date": "2027-02-27",
+    "until": "2027-02-27",
+    "title": {
+      "ja": "第1回 To be. Lab Festival を準備中",
+      "en": "Preparing the 1st To be. Lab Festival"
+    },
+    "summary": {
+      "ja": "研究紹介・アート展示・ワークショップ。スイス・レザン、参加費無料。",
+      "en": "Research, art and workshops in Leysin, Switzerland. Free admission."
+    },
+    "link": "index.html#festival",
+    "linkLabel": {
+      "ja": "開催概要を見る",
+      "en": "About the festival"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-rf",
+    "state": "ongoing",
+    "date": "2026-10-28",
+    "until": "",
+    "title": {
+      "ja": "To be. Lab Research File",
+      "en": "To be. Lab Research File"
+    },
+    "summary": {
+      "ja": "世界各地で挑戦するトビタテ生を紹介する Instagram の連載です。Vol.6 まで公開しています。",
+      "en": "An Instagram series introducing Tobitate students around the world. Six volumes so far."
+    },
+    "link": "https://www.instagram.com/tobe__lab/",
+    "linkLabel": {
+      "ja": "Instagram で読む",
+      "en": "Read on Instagram"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-online-1123",
+    "state": "done",
+    "date": "2026-11-23",
+    "until": "",
+    "title": {
+      "ja": "オンライン交流会「ホンネ・トークルーレット」",
+      "en": "Online meetup: talk roulette"
+    },
+    "summary": {
+      "ja": "ルーレットで決まるお題を語り合う、トビタテ生向けの交流会（Zoom）。",
+      "en": "A Zoom meetup for Tobitate students, with topics picked by roulette."
+    },
+    "link": "https://www.instagram.com/tobe__lab/p/Df-p2gqxxLp/",
+    "linkLabel": {
+      "ja": "Instagram の投稿を見る",
+      "en": "See the Instagram post"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-online-1122",
+    "state": "done",
+    "date": "2026-11-22",
+    "until": "",
+    "title": {
+      "ja": "オンライン交流会（日本時間午後編）",
+      "en": "Online meetup (Japan afternoon)"
+    },
+    "summary": {
+      "ja": "近況や留学先のコツを持ち寄る、トビタテ18期生向けの交流会（Zoom）。",
+      "en": "A Zoom meetup for the 18th cohort to share updates and tips."
+    },
+    "link": "https://www.instagram.com/tobe__lab/p/Df7cA4mqadf/",
+    "linkLabel": {
+      "ja": "Instagram の投稿を見る",
+      "en": "See the Instagram post"
+    },
+    "image": ""
+  },
+  {
+    "id": "act-online-1109",
+    "state": "done",
+    "date": "2026-11-09",
+    "until": "",
+    "title": {
+      "ja": "まったりオンライン交流会",
+      "en": "Relaxed online meetup"
+    },
+    "summary": {
+      "ja": "冬旅やクリスマスマーケットの計画、留学生活の雑談（Zoom）。",
+      "en": "Winter trips, Christmas markets and everyday life abroad (Zoom)."
+    },
+    "link": "https://www.instagram.com/tobe__lab/p/DfXf1sLxwAr/",
+    "linkLabel": {
+      "ja": "Instagram の投稿を見る",
+      "en": "See the Instagram post"
+    },
+    "image": ""
+  }
+]

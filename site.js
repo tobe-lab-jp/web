@@ -22,7 +22,7 @@
   const MB = (typeof MEMBERS !== 'undefined') ? MEMBERS : [];
   const TAGS = (typeof NEWS_TAGS !== 'undefined') ? NEWS_TAGS : {};
   const TYPE = {
-    symposium: { ja: 'シンポジウム', en: 'Symposium' },
+    symposium: { ja: 'フェスティバル', en: 'Festival' },
     deadline:  { ja: '締切・予定',   en: 'Deadline' },
     workshop:  { ja: 'ワークショップ', en: 'Workshop' }
   };
@@ -76,7 +76,7 @@
   if (dt){
     const rows = [...DL, ...EV].sort((a, b2) => key(a).localeCompare(key(b2))).map(e => {
       const label = e.type === 'deadline' || !e.type ? e.title : { ja: e.title.ja + '（' + e.place.ja + '）', en: e.title.en + ' (' + e.place.en + ')' };
-      return `<tr><th scope="row">${t(label)}</th><td>${e.date ? fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '') : (e.season ? t(e.season) + ' <span class="na">' + '（日程調整中）</span>' : b('未定','TBA'))}</td></tr>`;
+      return `<tr><th scope="row">${t(label)}</th><td>${e.date ? fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '') : (e.season ? t(e.season) + ' <span class="na">' + b('（日程調整中）', ' (date TBA)') + '</span>' : b('未定','TBA'))}</td></tr>`;
     });
     dt.innerHTML = `<tbody>${rows.join('')}</tbody>`;
   }
@@ -237,7 +237,7 @@
     if (nav) nav.innerHTML = sortedEv.map(e => `<a href="#${esc(e.id)}">${t(e.place)} <small>${e.season ? t(e.season) : (e.date || '')}</small></a>`).join('');
     arc.innerHTML = sortedEv.map((e, idx) => {
       const rows = [
-        ['開催日','Date',   e.date ? (fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '')) : (e.season ? t(e.season) + ' <span class="na">（日程調整中）</span>' : na)],
+        ['開催日','Date',   e.date ? (fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '')) : (e.season ? t(e.season) + ' <span class="na">' + b('（日程調整中）', ' (date TBA)') + '</span>' : na)],
         ['場所','Place',    t(e.place)],
         ['会場','Venue',    has(e.venue) ? (e.venueUrl ? `<a class="txt-link" href="${esc(e.venueUrl)}" target="_blank" rel="noopener">${t(e.venue)} ↗</a>` : t(e.venue)) : na],
         ['規模','Scale',    has(e.capacity) ? t(e.capacity) : na],
@@ -260,6 +260,34 @@
           <div class="frame-photos"><p class="frame-h" data-ja="写真" data-en="Photos">写真</p><div class="ph-grid">${photos}</div></div>
         </div></article>`;
     }).join('');
+  }
+
+  // ---------- ホームのタイムテーブル（イベントの「プログラム」から作る） ----------
+  const tt = $('#festTimetable');
+  if (tt){
+    const f = EV.find(e => e.id === 'switzerland-2026');
+    if (f && f.program) tt.innerHTML = `<table class="prog"><tbody>${f.program.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  // ---------- Instagram の投稿（先頭の3件） ----------
+  const ig = $('#instaGrid');
+  if (ig){
+    const list = (typeof SITE !== 'undefined' && SITE.posts) ? SITE.posts.slice(0, 3) : [];
+    ig.innerHTML = list.map(p => `<li><a class="insta-card" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.image)}" alt="${esc(p.caption.ja)}" loading="lazy"><span>${t(p.caption)}</span></a></li>`).join('');
+    $('#instagram').hidden = !list.length;
+  }
+
+  // ---------- 会場の地図（イベントの会場・住所から作る） ----------
+  const vm = $('#venueMap');
+  if (vm){
+    const f = EV.find(e => e.id === 'switzerland-2026');
+    if (f && f.address){
+      const q = encodeURIComponent(((f.venue && f.venue.en) || '') + ', ' + f.address);
+      vm.innerHTML = `<h3 class="sub-h">${b('会場へのアクセス','Getting to the venue')}</h3>
+        <p class="venue-name">${t(f.venue)}<br><span lang="en">${esc(f.address)}</span></p>
+        <iframe class="venue-map" src="https://maps.google.com/maps?q=${q}&amp;z=15&amp;hl=ja&amp;output=embed" title="会場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        ${f.venueUrl ? `<p><a class="txt-link" href="${esc(f.venueUrl)}" target="_blank" rel="noopener">${b('Google マップで開く ↗','Open in Google Maps ↗')}</a></p>` : ''}`;
+    }
   }
 
   // ---------- ホームのギャラリー ----------
@@ -322,6 +350,30 @@
     if (scope.dataset.search){ const bx = $(scope.dataset.search); if (bx) bx.addEventListener('input', () => applyFilter(scope)); }
   });
 
+  // ---------- いまの動き（募集中・企画中・これまで） ----------
+  const board = $('#activityBoard');
+  if (board && typeof ACTIVITIES !== 'undefined'){
+    const now = new Date(), p2 = n => String(n).padStart(2, '0');
+    const ymd = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+    // 締切・終了日を過ぎたものは、自動で「これまで」に移す
+    const stateOf = a => (a.state === 'done' || (a.until && a.until < ymd)) ? 'done' : a.state;
+    const md = d => fmtDate(d);
+    const card = (a, s) => {
+      const when = s === 'done' ? (a.date ? md(a.date) : '')
+        : s === 'open' ? (a.until ? b('締切 ' + md(a.until), 'Reply by ' + md(a.until)) : '')
+        : (a.until ? b('開催 ' + md(a.until), 'On ' + md(a.until)) : '');
+      const ext = /^https?:/.test(a.link);
+      return `<li class="board-item">${when ? `<p class="board-when">${when}</p>` : ''}${a.image ? `<a class="board-img" href="${esc(a.image)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${esc(a.title.ja)}の告知画像" loading="lazy"></a>` : ''}<h4>${t(a.title)}</h4>${a.summary && a.summary.ja ? `<details class="more"><summary>${b('くわしく','Details')}</summary><p>${t(a.summary)}</p></details>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</li>`;
+    };
+    board.innerHTML = [['open','募集中','Open now','いまは募集していません。','Nothing is open right now.'],
+      ['ongoing','企画中・継続中','In progress','準備中の企画はありません。','Nothing in progress.'],
+      ['done','これまで','So far','まだありません。','Nothing yet.']].map(([s, ja, en, nja, nen]) => {
+        let list = ACTIVITIES.filter(a => stateOf(a) === s);
+        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+        return `<div class="board-col board-${s}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(a => card(a, s)).join('')}</ul>` : `<p class="board-empty">${b(nja, nen)}</p>`}</div>`;
+      }).join('');
+  }
+
   // ---------- Google フォーム／リンク ----------
   const S = (typeof SITE !== 'undefined') ? SITE : { forms: {} };
   $$('[data-form]').forEach(a => {   // ボタン
@@ -341,7 +393,7 @@
   // ---------- 写真スロット ----------
   $$('.photo-slot[data-photo]').forEach(el => {
     const src = el.dataset.photo;
-    if (src){ el.classList.add('has-photo'); el.insertAdjacentHTML('afterbegin', `<img src="${esc(src)}" alt="" loading="lazy">`); }
+    if (src && !el.querySelector('img')){ el.classList.add('has-photo'); el.insertAdjacentHTML('afterbegin', `<img src="${esc(src)}" alt="" loading="lazy">`); }
   });
 
   // ---------- ヒーローの4行/2行（?concept=2 でプレビュー） ----------

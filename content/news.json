@@ -1,0 +1,44 @@
+[
+  {
+    "id": "n-recruit-2026",
+    "date": "2026-11-26",
+    "tag": "call",
+    "title": {
+      "ja": "参加者・発表者・スタッフの募集を始めました",
+      "en": "Now open: visitors, presenters and staff"
+    },
+    "summary": {
+      "ja": "2027年2月27日のとびらぼフェスティバルに向けた募集です。回答期限は12月11日（金）。",
+      "en": "For To be. Lab Festival on 27 February 2027. Please reply by Friday 11 December."
+    },
+    "link": "index.html#get-involved"
+  },
+  {
+    "id": "n-swiss-2026",
+    "date": "2026-11-25",
+    "tag": "event",
+    "title": {
+      "ja": "To be. Lab Festival を2027年2月27日にスイスで開催します",
+      "en": "To be. Lab Festival: 27 February 2027 in Switzerland"
+    },
+    "summary": {
+      "ja": "会場はスイス公文学園高等部（KLAS）。研究紹介・アート展・文化体験を通じた国際交流フェスティバルです。",
+      "en": "Venue: Kumon Leysin Academy of Switzerland (KLAS). An international exchange festival with research talks, art and cultural experiences."
+    },
+    "link": "activities.html#switzerland-2026"
+  },
+  {
+    "id": "n-member-call-2026",
+    "date": "2026-09-23",
+    "tag": "call",
+    "title": {
+      "ja": "メンバー募集を開始しました",
+      "en": "We are now recruiting members"
+    },
+    "summary": {
+      "ja": "イベントや企画を一緒に進めてくれる仲間を募集しています。構想中の企画と参加フォームはこちらからご覧ください。",
+      "en": "We are looking for members to help run our events and projects. See the ideas we're working on and join through the form."
+    },
+    "link": "ideas.html"
+  }
+]

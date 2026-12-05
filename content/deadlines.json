@@ -1,0 +1,21 @@
+[
+  {
+    "id": "dl-apply",
+    "type": "deadline",
+    "date": "2026-12-11",
+    "sort": "2026-12",
+    "title": {
+      "ja": "回答期限：参加登録・発表者・スタッフ募集",
+      "en": "Reply by: visitors, presenters and staff"
+    },
+    "place": {
+      "ja": "オンライン",
+      "en": "Online"
+    },
+    "desc": {
+      "ja": "第1回フェスティバルの参加登録（当日の飛び入りも歓迎）、研究紹介・アート展示の発表者、当日スタッフ・事前運営の回答期限です。",
+      "en": "Reply-by date for visitor registration (walk-ins welcome), research and art presenters, and event-day and planning staff."
+    },
+    "related": "switzerland-2026"
+  }
+]

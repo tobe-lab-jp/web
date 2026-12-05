@@ -1,0 +1,712 @@
+# Pages CMS の入力画面の定義
+media:
+  input: assets/images
+  output: assets/images
+  categories:
+    - image
+content:
+  - name: activity
+    label: 募集中・企画中・これまで
+    type: file
+    path: content/activity.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title.ja}'
+    fields:
+      - name: title
+        label: タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: state
+        label: 状態
+        type: select
+        options:
+          values:
+            - name: open
+              label: 募集中
+            - name: ongoing
+              label: 企画中・継続中
+            - name: done
+              label: これまで
+      - name: date
+        label: 日付（投稿日・実施日）
+        type: date
+      - name: until
+        label: 締切日・開催日
+        type: date
+        description: この日を過ぎると自動で「これまで」に移ります
+      - name: summary
+        label: 短い説明
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: image
+        label: 告知画像（任意）
+        type: image
+        options:
+          path: assets/images/posts
+          categories:
+            - image
+      - name: link
+        label: リンク
+        type: string
+        description: Instagram の投稿URLなど
+      - name: linkLabel
+        label: リンクの文字
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+  - name: news
+    label: お知らせ
+    type: file
+    path: content/news.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.date} {fields.title.ja}'
+    fields:
+      - name: date
+        label: 日付
+        type: date
+        required: true
+      - name: tag
+        label: 種類
+        type: select
+        options:
+          values:
+            - name: call
+              label: 募集
+            - name: event
+              label: 開催
+            - name: report
+              label: 報告
+            - name: notice
+              label: お知らせ
+        required: true
+      - name: title
+        label: タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: summary
+        label: 本文（短く）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: link
+        label: リンク先（任意）
+        type: string
+        description: 例 events.html#dates または https://…
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+        description: ページ内リンク用の半角英数字。既存の値は変えないでください
+  - name: events
+    label: イベント
+    type: file
+    path: content/events.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title.ja}'
+    fields:
+      - name: title
+        label: タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: type
+        label: 種類
+        type: select
+        options:
+          values:
+            - name: symposium
+              label: フェスティバル
+      - name: date
+        label: 日付
+        type: date
+        description: 未定なら空欄（「未定」と表示されます）
+      - name: time
+        label: 時間
+        type: string
+      - name: season
+        label: 日程の目安（未定のとき）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: sort
+        label: 並び順（未定のとき。例 2027-05）
+        type: string
+      - name: place
+        label: 国・都市
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: venue
+        label: 会場
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: address
+        label: 会場の住所（地図に使う）
+        type: string
+        description: 例 Vermont 6, 1854 Leysin, Switzerland
+      - name: venueUrl
+        label: 地図のURL
+        type: string
+      - name: desc
+        label: 説明
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: capacity
+        label: 規模
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: link
+        label: 申込フォームのURL
+        type: string
+      - name: linkLabel
+        label: 申込ボタンの文字
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: photos
+        label: 写真
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 写真
+            type: image
+            options:
+              path: assets/images
+              categories:
+                - image
+          - name: caption
+            label: 説明
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+      - name: program
+        label: プログラム
+        type: object
+        list: true
+        fields:
+          - name: time
+            label: 時刻
+            type: string
+          - name: title
+            label: 内容
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: speaker
+            label: 担当
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+        description: ページ内リンク用の半角英数字。既存の値は変えないでください
+  - name: deadlines
+    label: 締切
+    type: file
+    path: content/deadlines.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title.ja}'
+    fields:
+      - name: title
+        label: タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: type
+        label: 種類
+        type: select
+        options:
+          values:
+            - name: deadline
+              label: 締切
+            - name: workshop
+              label: ワークショップ
+      - name: date
+        label: 日付
+        type: date
+      - name: sort
+        label: 並び順（未定のとき。例 2026-10）
+        type: string
+      - name: place
+        label: 場所
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: desc
+        label: 説明
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: related
+        label: 関連イベントのID
+        type: string
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+        description: ページ内リンク用の半角英数字。既存の値は変えないでください
+  - name: members
+    label: メンバー
+    type: file
+    path: content/members.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.name.ja}'
+    fields:
+      - name: name
+        label: 氏名
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: core
+        label: コアメンバー
+        type: boolean
+      - name: role
+        label: 役職
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: field
+        label: 専門
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: country
+        label: 留学先の国
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: inst
+        label: 留学機関
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: photo
+        label: 顔写真
+        type: image
+        options:
+          path: assets/images/members
+          categories:
+            - image
+      - name: contact
+        label: 連絡先（載せるものだけ）
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: facebook
+            label: Facebook URL
+            type: string
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: email
+            label: メールアドレス
+            type: string
+          - name: web
+            label: Webサイト URL
+            type: string
+  - name: instagram
+    label: インスタの投稿（トップに表示）
+    type: file
+    path: content/instagram.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.caption.ja}'
+    fields:
+      - name: image
+        label: 画像（投稿の1枚目）
+        type: image
+        options:
+          path: assets/images/posts
+          categories:
+            - image
+        required: true
+      - name: url
+        label: 投稿のURL
+        type: string
+        required: true
+        description: 上から順に表示します。トップには先頭の3件が出ます
+      - name: caption
+        label: 説明（短く）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+  - name: sponsors
+    label: 協力・協賛
+    type: file
+    path: content/sponsors.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.name.ja}'
+    fields:
+      - name: name
+        label: 名称
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: tier
+        label: 区分
+        type: select
+        options:
+          values:
+            - name: support
+              label: 協力
+            - name: sponsorship
+              label: 協賛
+        required: true
+      - name: role
+        label: 内容（例 会場提供）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: url
+        label: URL
+        type: string
+      - name: image
+        label: ロゴ
+        type: image
+        options:
+          path: assets/images/sponsors
+          categories:
+            - image
+        required: true
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+        description: ページ内リンク用の半角英数字。既存の値は変えないでください
+  - name: gallery
+    label: 写真（スイス・ドイツの様子）
+    type: file
+    path: content/gallery.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.ja}'
+    fields:
+      - name: photo
+        label: 写真
+        type: image
+        options:
+          path: assets/images/gallery
+          categories:
+            - image
+      - name: ja
+        label: 説明（日本語）
+        type: string
+      - name: en
+        label: 説明（English）
+        type: string
+      - name: home
+        label: トップページにも出す
+        type: boolean
+  - name: ideas
+    label: 構想中の企画
+    type: file
+    path: content/ideas.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title.ja}'
+    fields:
+      - name: title
+        label: タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: status
+        label: 状態
+        type: select
+        options:
+          values:
+            - name: idea
+              label: 構想中
+            - name: considering
+              label: 検討中
+            - name: planning
+              label: 準備中
+      - name: hidden
+        label: 下書き（サイトに出さない）
+        type: boolean
+      - name: tag
+        label: 分類
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: summary
+        label: 短い説明
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: background
+        label: 背景
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: purpose
+        label: 目的
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: content
+        label: 内容
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: method
+        label: 進め方
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: help
+        label: 一緒に進めたいこと
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: id
+        label: ID（空欄でよい）
+        type: string
+        description: ページ内リンク用の半角英数字。既存の値は変えないでください
+  - name: site
+    label: サイト設定（リンク・フォーム）
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: email
+        label: 代表メール
+        type: string
+      - name: instagram
+        label: Instagram URL
+        type: string
+      - name: facebook
+        label: Facebook URL
+        type: string
+      - name: forms
+        label: Googleフォーム
+        type: object
+        fields:
+          - name: participant
+            label: 参加登録
+            type: string
+          - name: presentation
+            label: 発表応募
+            type: string
+          - name: staff
+            label: スタッフ応募
+            type: string
+          - name: member
+            label: メンバー参加
+            type: string
+      - name: showEmptyContactIcons
+        label: 未登録の連絡先も薄く表示
+        type: boolean
+      - name: showContactOnHome
+        label: トップに連絡先を出す
+        type: boolean

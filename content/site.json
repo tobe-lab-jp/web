@@ -1,0 +1,13 @@
+{
+  "email": "tobe.lab.jp@gmail.com",
+  "instagram": "https://www.instagram.com/tobe__lab/",
+  "facebook": "https://www.facebook.com/TobeLab.jp/",
+  "showEmptyContactIcons": false,
+  "showContactOnHome": true,
+  "forms": {
+    "participant": "https://forms.gle/7872DcL3t4HiaU3a9",
+    "presentation": "https://forms.gle/vEmArEzqCSu2Uy4X8",
+    "staff": "https://forms.gle/vEmArEzqCSu2Uy4X8",
+    "member": "https://forms.gle/2VKhx1NhK6z27J1R8"
+  }
+}

@@ -1,0 +1,175 @@
+[
+  {
+    "id": "switzerland-2026",
+    "type": "symposium",
+    "sort": "2027-02",
+    "date": "2027-02-27",
+    "time": "10:00-15:30",
+    "place": {
+      "ja": "スイス",
+      "en": "Switzerland"
+    },
+    "venue": {
+      "ja": "スイス公文学園高等部（スイス・レザン）",
+      "en": "Kumon Leysin Academy of Switzerland (KLAS), Leysin"
+    },
+    "venueUrl": "https://maps.app.goo.gl/wrHj8niuWkZbZ8gb9",
+    "title": {
+      "ja": "第1回 To be. Lab Festival",
+      "en": "The 1st To be. Lab Festival"
+    },
+    "desc": {
+      "ja": "「研究・アート・文化」を切り口に、多世代・他分野・異文化がフラットに交差する対話の場をつくるイベントです。研究紹介、アート展示、日本文化・食文化の体験を通して、ヨーロッパ各地で学ぶ高校生・大学生が交流します。",
+      "en": "A festival where generations, fields and cultures meet on equal footing through research, art and culture. High school and university students from across Europe connect through research talks, art exhibits, and Japanese culture and food."
+    },
+    "capacity": {
+      "ja": "約80名（参加費無料）",
+      "en": "About 80 people (free admission)"
+    },
+    "program": [
+      {
+        "time": "09:45-10:00",
+        "title": {
+          "ja": "開場",
+          "en": "Doors open"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "10:00-11:00",
+        "title": {
+          "ja": "オープニング＋ブランチ",
+          "en": "Opening and brunch"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "11:00-12:00",
+        "title": {
+          "ja": "研究紹介（Aグループ）＋アート展（Aグループ）",
+          "en": "Research (group A) + Art (group A)"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "12:00-13:00",
+        "title": {
+          "ja": "研究紹介（Bグループ）＋アート展（Bグループ）",
+          "en": "Research (group B) + Art (group B)"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "13:00-13:30",
+        "title": {
+          "ja": "前半クロージング＋オリジナル企画＋小休憩",
+          "en": "Mid-day closing, special program and short break"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "13:30-15:30",
+        "title": {
+          "ja": "ワークショップ",
+          "en": "Workshops"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      },
+      {
+        "time": "15:30",
+        "title": {
+          "ja": "イベント終了",
+          "en": "Event ends"
+        },
+        "speaker": {
+          "ja": "",
+          "en": ""
+        }
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/images/activities/poster.jpg",
+        "caption": {
+          "ja": "研究紹介のイメージ",
+          "en": "Concept image: research"
+        }
+      },
+      {
+        "src": "assets/images/art.jpg",
+        "caption": {
+          "ja": "アート展のイメージ",
+          "en": "Concept image: art exhibition"
+        }
+      },
+      {
+        "src": "assets/images/workshop.jpg",
+        "caption": {
+          "ja": "文化体験のイメージ",
+          "en": "Concept image: cultural experience"
+        }
+      }
+    ],
+    "link": "https://forms.gle/7872DcL3t4HiaU3a9",
+    "linkLabel": {
+      "ja": "参加登録（Googleフォーム）",
+      "en": "Register (Google Form)"
+    },
+    "address": "Vermont 6, 1854 Leysin, Switzerland"
+  },
+  {
+    "id": "germany-2027",
+    "type": "symposium",
+    "sort": "2027-05",
+    "season": {
+      "ja": "2027年 春（5〜6月ごろ）",
+      "en": "Spring 2027 (around May–Jun)"
+    },
+    "place": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "venue": {
+      "ja": "会場調整中",
+      "en": "Venue TBA"
+    },
+    "venueUrl": "",
+    "title": {
+      "ja": "第2回 To be. Lab Festival",
+      "en": "The 2nd To be. Lab Festival"
+    },
+    "desc": {
+      "ja": "各回で内容を変えて開催する第2回。テーマと登壇者は準備が整い次第お知らせします。",
+      "en": "The second edition, with fresh content each time. Themes and speakers will be announced as plans are confirmed."
+    },
+    "capacity": {
+      "ja": "70名規模",
+      "en": "~70 attendees"
+    },
+    "program": [],
+    "photos": [],
+    "link": "",
+    "linkLabel": {
+      "ja": "詳細はお問い合わせを",
+      "en": "Contact us for details"
+    }
+  }
+]

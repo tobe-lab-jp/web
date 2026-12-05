@@ -1,0 +1,30 @@
+{
+  "memberGroups": {
+    "core": {
+      "ja": "コア",
+      "en": "Core"
+    },
+    "other": {
+      "ja": "メンバー",
+      "en": "Members"
+    }
+  },
+  "newsTags": {
+    "call": {
+      "ja": "募集",
+      "en": "Call"
+    },
+    "event": {
+      "ja": "開催",
+      "en": "Event"
+    },
+    "report": {
+      "ja": "報告",
+      "en": "Report"
+    },
+    "notice": {
+      "ja": "お知らせ",
+      "en": "Notice"
+    }
+  }
+}

@@ -29,8 +29,9 @@
     { ja:'活動', en:'Activities', href:'index.html#research', key:'activities',
       cols:[
         { h:['発表・体験','Formats'], links:[
-          ['口頭＋ポスター発表','Oral + poster presentations','index.html#poster'],
-          ['ワークショップ','Workshops','index.html#workshop'] ]},
+          ['研究紹介','Research talks','index.html#poster'],
+          ['アート展','Art exhibition','index.html#art'],
+          ['文化体験','Cultural experience','index.html#workshop'] ]},
         { h:['記録','Archive'], links:[
           ['活動記録（すべて）','All records','activities.html'],
           ['スイス（第1回）','Switzerland (1st)','activities.html#switzerland-2026'],
@@ -40,7 +41,7 @@
     { ja:'イベント・お知らせ', en:'Events & News', href:'index.html#events', key:'events',
       cols:[
         { h:['イベント','Events'], links:[
-          ['トビタテ！シンポジウム','Tobitate! Symposium','index.html#symposium'],
+          ['To be. Lab Festival','To be. Lab Festival','index.html#festival'],
           ['開催予定・締切カレンダー','Events & deadlines','events.html'],
           ['構想中の企画','Ideas in the works','ideas.html'],
           ['Important Dates','Important Dates','events.html#dates'] ]},
@@ -48,12 +49,13 @@
           ['最新のお知らせ','Latest news','index.html#news'],
           ['お知らせ一覧','All news','news.html'] ]}
       ],
-      feat:{ tag:['次回','Next'], title:['スイス ・ 2027年 2–3月ごろ','Switzerland · Feb–Mar 2027'], text:['日程・会場が決まり次第お知らせします。','Date and venue to be announced.'], href:'activities.html#switzerland-2026', c:'b' } },
+      feat:{ tag:['次回','Next'], title:['2027年2月27日 ・ スイス','27 February 2027 · Switzerland'], text:['参加費無料。会場はレザンの KLAS です。','Free admission, at KLAS in Leysin.'], href:'activities.html#switzerland-2026', c:'b' } },
     { ja:'参加する', en:'Get Involved', href:'index.html#get-involved', key:'involved',
       cols:[
         { h:['応募','Apply'], links:[
+          ['参加登録する','Register to visit','', 'participant'],
           ['発表に応募する','Apply to present','', 'presentation'],
-          ['ワークショップに応募する','Apply to lead a workshop','', 'workshop'] ]},
+          ['スタッフに応募する','Apply as staff','', 'staff'] ]},
         { h:['関わる','Join us'], links:[
           ['協賛・パートナーになる','Become a sponsor / partner','index.html#sponsors'],
           ['メンバーとして参加する','Join as a member','', 'member', 'members.html#join'],
@@ -97,7 +99,7 @@
     return `
 <div class="utility">
   <div class="utility-inner">
-    <a class="utility-call" href="index.html#get-involved"><span class="ribbon-dot" aria-hidden="true"></span>${b('Call for Presentations ・ 近日募集開始 →','Call for Presentations · Opening soon →')}</a>
+    <a class="utility-call" href="index.html#get-involved"><span class="ribbon-dot" aria-hidden="true"></span>${b('フェス募集中 ・ 12/11まで','Festival sign-ups · by 11 Dec')}</a>
     <div class="utility-right">
       <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a>
       <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>
@@ -109,13 +111,12 @@
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img class="brand-logo" src="assets/images/logo.png" alt="To be. Lab" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-      <span class="brand-wordmark" style="display:none;">To&nbsp;be.<span class="brand-lab"> Lab</span></span>
+      <span class="brand-wordmark">To&nbsp;be.<span class="brand-lab"> Lab</span></span>
     </a>
     <nav class="mnav" id="mnav" aria-label="メインナビゲーション"><ul>${items}</ul></nav>
     <div class="header-tools">
       <button class="icon-btn" id="searchBtn" aria-label="Search / 検索"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-      <a class="btn btn-primary btn-sm header-cta" href="index.html#get-involved">${b('参加する','Get involved')}</a>
+      <a class="btn btn-ghost btn-sm header-cta" href="index.html#get-involved">${b('参加する','Get involved')}</a>
       <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -131,7 +132,7 @@
       <p class="footer-tagline">${b('海外で学ぶ派遣留学生が集う、あたたかな場所。ヨーロッパで、研究と文化をひらく。','A welcoming hub for Japanese students abroad, opening research and culture in Europe.')}</p>
     </div>
     <div class="footer-links">
-      <p class="footer-h">Explore</p>
+      <p class="footer-h">${b('ページ','Pages')}</p>
       <a href="index.html#about">${b('理念','Philosophy')}</a>
       <a href="index.html#research">${b('活動','Activities')}</a>
       <a href="activities.html">${b('活動記録','Archive')}</a>
@@ -142,14 +143,15 @@
       <a href="index.html#sponsors">${b('協賛','Sponsors')}</a>
     </div>
     <div class="footer-links">
-      <p class="footer-h">Get involved</p>
+      <p class="footer-h">${b('参加する','Get involved')}</p>
+      <a href="index.html#get-involved" data-form-link="participant" data-fallback-href="index.html#get-involved">${b('参加登録する','Register to visit')}</a>
       <a href="index.html#get-involved" data-form-link="presentation" data-fallback-href="index.html#get-involved">${b('発表に応募する','Apply to present')}</a>
-      <a href="index.html#get-involved" data-form-link="workshop" data-fallback-href="index.html#get-involved">${b('ワークショップに応募する','Apply to lead a workshop')}</a>
+      <a href="index.html#get-involved" data-form-link="staff" data-fallback-href="index.html#get-involved">${b('スタッフに応募する','Apply as staff')}</a>
       <a href="members.html#join" data-form-link="member" data-fallback-href="members.html#join">${b('メンバーとして参加する','Join as a member')}</a>
       <a href="${SPONSOR_MAIL}">${b('協賛について','About sponsorship')}</a>
     </div>
     <div class="footer-links">
-      <p class="footer-h">Contact</p>
+      <p class="footer-h">${b('連絡先','Contact')}</p>
       <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
       <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram @tobe__lab</a>
       <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook TobeLab.jp</a>
@@ -186,7 +188,8 @@
 
   /* ============ ヘッダー部分 ============ */
   if (part === 'header'){
-    document.currentScript.insertAdjacentHTML('beforebegin', headerHTML());
+    // 事前生成した HTML にはすでにヘッダーがあるので、無いときだけ差し込む
+    if (!document.getElementById('mnav')) document.currentScript.insertAdjacentHTML('beforebegin', headerHTML());
 
     const nav = document.getElementById('mnav');
     const items = Array.from(nav.querySelectorAll('.mnav-item'));
@@ -220,7 +223,7 @@
 
   /* ============ フッター部分（＋検索） ============ */
   if (part === 'footer'){
-    document.currentScript.insertAdjacentHTML('beforebegin', footerHTML());
+    if (!document.getElementById('searchOverlay')) document.currentScript.insertAdjacentHTML('beforebegin', footerHTML());
 
     const ov = document.getElementById('searchOverlay');
     const input = document.getElementById('searchInput');
@@ -233,15 +236,16 @@
     // 検索の対象（ページ・イベント・お知らせ・メンバー）
     function buildIndex(){
       const idx = [
+        { g:['ページ','Pages'], ja:'いまのとびらぼ（募集中・企画中）', en:'What’s on', url:'index.html#now', k:'募集中 企画中 過去 交流会 運営メンバー research file instagram open recruit' },
         { g:['ページ','Pages'], ja:'理念', en:'Philosophy', url:'index.html#about', k:'理念 philosophy to be lab 合言葉 keywords turn the key open the door' },
-        { g:['ページ','Pages'], ja:'活動', en:'Activities', url:'index.html#research', k:'活動 口頭 ポスター ワークショップ activities poster workshop oral' },
+        { g:['ページ','Pages'], ja:'活動', en:'Activities', url:'index.html#research', k:'活動 研究紹介 アート 文化体験 ワークショップ フェスティバル activities research art workshop festival' },
         { g:['ページ','Pages'], ja:'活動記録', en:'Archive', url:'activities.html', k:'活動記録 写真 archive photos' },
         { g:['ページ','Pages'], ja:'イベント・締切カレンダー', en:'Events & deadlines', url:'events.html', k:'イベント 締切 カレンダー events deadlines calendar important dates' },
         { g:['ページ','Pages'], ja:'お知らせ', en:'News', url:'news.html', k:'お知らせ ニュース news' },
         { g:['ページ','Pages'], ja:'運営メンバー', en:'Organizing committee', url:'members.html', k:'メンバー 運営 committee members' },
         { g:['ページ','Pages'], ja:'協賛・パートナー', en:'Sponsors & Partners', url:'index.html#sponsors', k:'協賛 スポンサー パートナー sponsor partner' },
         { g:['ページ','Pages'], ja:'発表に応募する', en:'Apply to present', url:'index.html#get-involved', k:'応募 発表 フォーム call for presentations apply' },
-        { g:['ページ','Pages'], ja:'ワークショップに応募する', en:'Apply to lead a workshop', url:'index.html#get-involved', k:'応募 ワークショップ 書道 折り紙 workshop apply' },
+        { g:['ページ','Pages'], ja:'参加登録・スタッフ応募', en:'Register or apply as staff', url:'index.html#get-involved', k:'応募 参加 登録 スタッフ register visitor staff apply' },
         { g:['ページ','Pages'], ja:'お問い合わせ', en:'Contact', url:'index.html#contact', k:'連絡 問い合わせ contact mail instagram facebook' }
       ];
       if (typeof EVENTS !== 'undefined') EVENTS.forEach(e => idx.push({ g:['イベント','Events'], ja:e.title.ja, en:e.title.en, url:'activities.html#' + e.id, k:[e.place.ja,e.place.en,e.desc.ja,e.desc.en].join(' ') }));
