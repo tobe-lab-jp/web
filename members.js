@@ -88,7 +88,7 @@ const MEMBERS = [
     contact: { instagram: "https://www.instagram.com/14harinezumi/", facebook: "", linkedin: "", email: "", web: "" }
   },
     {
-    core: false,
+    core: true,
     name: { ja: "中平 広美", en: "Hiromi Nakadaira" },
     role: { ja: "総務", en: "General Affairs" }, field: { ja: "心理学", en: "Psychology" },
     country: { ja: "ドイツ", en: "Germany" }, inst: { ja: "ライプツィヒ大学", en: "Leipzig University" },
@@ -150,5 +150,21 @@ const MEMBERS = [
     country: { ja: "ベルギー", en: "Belgium" }, inst: { ja: "imec", en: "imec" },
     photo: "assets/images/members/Matsuda.jpg",
     contact: { instagram: "https://www.instagram.com/tobi_koma?obrf=Y3l6Z3VrbmhkYWd4&utm_source=qr", facebook: "", linkedin: "", email: "", web: "" }
+  },
+    {
+    core: false,
+    name: { ja: "田中 大也", en: "Hitoya Tanaka" },
+    role: { ja: "渉外", en: "External Relations" }, field: { ja: "地域社会学", en: "Community Sociology" },
+    country: { ja: "フィンランド", en: "Finland" }, inst: { ja: "ユヴァスキュラ応用科学大学", en: "Jyväskylä University of Applied Sciences (Jamk)" },
+    photo: "assets/images/members/Tanaka.jpg",
+    contact: { instagram: "https://www.instagram.com/hiroya.111?knvt=MWYzNW5lcnVncjk0bQ%3D%3D&utm_source=qr", facebook: "", linkedin: "", email: "u240232@mail.ryukoku.ac.jp", web: "" }
+  },
+    {
+    core: false,
+    name: { ja: "眞下 怜奈", en: "Rena Mashimo" },
+    role: { ja: "広報", en: "Public Relations" }, field: { ja: "獣医学", en: "Veterinary Science" },
+    country: { ja: "トルコ, インド", en: "Türkiye, India" }, inst: { ja: "アンカラ大学, ICAR-CIRG, India Goat Milk Farm", en: "Ankara University, ICAR-CIRG, India Goat Milk Farm" },
+    photo: "assets/images/members/Mashimo.jpg",
+    contact: { instagram: "https://www.instagram.com/rena_mash_?hvrq=MXZiMHRkMHU4NG1rbg%3D%3D&utm_source=qr", facebook: "https://www.facebook.com/share/19f1VZtNPU/?mibextid=wwXIfr", linkedin: "", email: "mrena.flower@gmail.com", web: "" }
   },
 ];
