@@ -164,7 +164,7 @@ const MEMBERS = [
     name: { ja: "眞下 怜奈", en: "Rena Mashimo" },
     role: { ja: "広報", en: "Public Relations" }, field: { ja: "獣医学", en: "Veterinary Science" },
     country: { ja: "トルコ, インド", en: "Türkiye, India" }, inst: { ja: "アンカラ大学, ICAR-CIRG, India Goat Milk Farm", en: "Ankara University, ICAR-CIRG, India Goat Milk Farm" },
-    photo: "assets/images/members/Mashimo.jpeg",
+    photo: "assets/images/members/Mashimo.jpg",
     contact: { instagram: "https://www.instagram.com/rena_mash_?hvrq=MXZiMHRkMHU4NG1rbg%3D%3D&utm_source=qr", facebook: "https://www.facebook.com/share/19f1VZtNPU/?mibextid=wwXIfr", linkedin: "", email: "mrena.flower@gmail.com", web: "" }
   },
 ];
