@@ -273,8 +273,14 @@
   const ig = $('#instaGrid');
   if (ig){
     const acct = (typeof SITE !== 'undefined' && SITE.instagram) ? String(SITE.instagram) : '';
-    ig.classList.add('insta-profile');
-    ig.innerHTML = acct ? `<li class="insta-note"><p>${b('最新の投稿・活動の様子は、Instagram でご覧いただけます。','Our latest posts and updates are on Instagram.')}</p><a class="btn btn-primary btn-sm" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram @tobe__lab を開く ↗','Open Instagram @tobe__lab ↗')}</a></li>` : '';
+    const list = ((typeof SITE !== 'undefined' && SITE.posts) ? SITE.posts : []).filter(p => p.image).slice(0, 6);
+    if (list.length){
+      ig.classList.remove('insta-profile');
+      ig.innerHTML = list.map(p => `<li><a class="insta-card" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.image)}" alt="${esc(p.ja)}" loading="lazy"><span>${b(p.ja, p.en || p.ja)}</span></a></li>`).join('');
+    } else {
+      ig.classList.add('insta-profile');
+      ig.innerHTML = acct ? `<li class="insta-note"><p>${b('最新の投稿・活動の様子は、Instagram でご覧いただけます。','Our latest posts and updates are on Instagram.')}</p><a class="btn btn-primary btn-sm" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram @tobe__lab を開く ↗','Open Instagram @tobe__lab ↗')}</a></li>` : '';
+    }
     $('#instagram').hidden = !acct;
   }
 
