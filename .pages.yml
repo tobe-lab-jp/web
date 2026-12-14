@@ -6,7 +6,7 @@ media:
     - image
 content:
   - name: activity
-    label: 募集中・企画中・これまで
+    label: 今のとびらぼ（トップの3つの欄）
     type: file
     path: content/activity.json
     format: json
@@ -25,8 +25,44 @@ content:
           - name: en
             label: English
             type: string
+      - name: group
+        label: どの欄に出すか
+        type: select
+        options:
+          values:
+            - name: festival
+              label: フェスティバル
+            - name: online
+              label: オンライン交流会
+            - name: media
+              label: 発信と運営
+      - name: items
+        label: 日付つきの箇条書き（任意。まとめたいときに）
+        type: object
+        list: true
+        fields:
+          - name: when
+            label: 日付
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: title
+            label: 内容
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
       - name: state
-        label: 状態
+        label: 状態（トップでは使いません）
         type: select
         options:
           values:

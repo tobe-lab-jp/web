@@ -198,7 +198,7 @@
         <a class="mstrip-main" href="members.html">
           ${avatarOf(m, 'avatar-lg')}
           <span class="mstrip-n">${t(m.name)}</span>
-          <span class="mstrip-role">${has(m.role) ? t(m.role) : na}</span>
+          ${has(m.role) ? `<span class="mstrip-role">${t(m.role)}</span>` : ''}
           <span class="mstrip-inst">${line(m)}</span>
         </a>
         ${showHomeIcons ? contactIcons(m.contact) : ''}
@@ -358,31 +358,21 @@
     if (scope.dataset.search){ const bx = $(scope.dataset.search); if (bx) bx.addEventListener('input', () => applyFilter(scope)); }
   });
 
-  // ---------- いまの動き（募集中・企画中・これまで） ----------
+  // ---------- 今のとびらぼ（フェスティバル／オンライン交流会／発信と運営） ----------
   const board = $('#activityBoard');
   if (board && typeof ACTIVITIES !== 'undefined'){
-    const now = new Date(), p2 = n => String(n).padStart(2, '0');
-    const ymd = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
-    // 締切・終了日を過ぎたものは、自動で「これまで」に移す
-    const stateOf = a => (a.state === 'done' || (a.until && a.until < ymd)) ? 'done' : a.state;
-    const md = d => fmtDate(d);
-    const card = (a, s) => {
-      const when = s === 'done' ? (a.date ? md(a.date) : '')
-        : s === 'open' ? (a.until ? b('締切 ' + md(a.until), 'Reply by ' + md(a.until)) : '')
-        : (has(a.when) ? t(a.when) : (a.until ? b('開催 ' + md(a.until), 'On ' + md(a.until)) : ''));
+    const card = a => {
       const ext = /^https?:/.test(a.link);
-      const sub = has(a.short) ? a.short : a.summary;
       const thumb = a.image || 'assets/images/festival/door.png';
-      return `<li class="board-item"><span class="board-thumb${a.image ? '' : ' is-default'}"><img src="${esc(thumb)}" alt="" loading="lazy"></span><div class="board-body">${when ? `<p class="board-when">${when}</p>` : ''}<h4>${t(a.title)}</h4>${sub && sub.ja ? `<p class="board-sum">${t(sub)}</p>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</div></li>`;
+      const lines = (a.items && a.items.length)
+        ? `<ul class="board-lines">${a.items.map(i => `<li><span class="bl-d">${t(i.when)}</span><span class="bl-t">${t(i.title)}</span></li>`).join('')}</ul>`
+        : (has(a.short) ? `<p class="board-sum">${t(a.short)}</p>` : '');
+      return `<li class="board-item"><span class="board-thumb${a.image ? '' : ' is-default'}"><img src="${esc(thumb)}" alt="" loading="lazy"></span><div class="board-body">${has(a.when) ? `<p class="board-when">${t(a.when)}</p>` : ''}<h4>${t(a.title)}</h4>${lines}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</div></li>`;
     };
-    board.innerHTML = [['open','募集中','Open now','いまは募集していません。','Nothing is open right now.'],
-      ['ongoing','企画中・継続中','In progress','準備中の企画はありません。','Nothing in progress.'],
-      ['done','これまで','So far','まだありません。','Nothing yet.']].map(([s, ja, en, nja, nen]) => {
-        let list = ACTIVITIES.filter(a => stateOf(a) === s);
-        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date)));
-        list = list.slice(0, 3);   // 1画面に収めるため、各列3件まで
-        return `<div class="board-col board-${s}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(a => card(a, s)).join('')}</ul>` : `<p class="board-empty">${b(nja, nen)}</p>`}</div>`;
-      }).join('');
+    board.innerHTML = [['festival','フェスティバル','Festival'],['online','オンライン交流会','Online meetups'],['media','発信と運営','Posts and team']].map(([g, ja, en]) => {
+      const list = ACTIVITIES.filter(a => a.group === g);
+      return `<div class="board-col board-${g}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(card).join('')}</ul>` : ''}</div>`;
+    }).join('');
   }
 
   // ---------- Google フォーム／リンク ----------

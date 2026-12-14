@@ -460,10 +460,11 @@ body.search-open{overflow:hidden}
 #newsHome .news-sum{display:none}
 #newsHome .news-feature-body,#newsHome .news-row{display:grid;grid-template-columns:12em minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:var(--s4) 0}
 #newsHome .news-meta,#newsHome h3,#newsHome h4{margin:0}
-#memberStrip .mstrips{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s3)}
+#memberStrip .mstrips{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--s3)}
 #memberStrip .mstrip{border:0;background:none;padding:0}
 #memberStrip .mstrip-main{padding:0}
-#memberStrip .mstrip-role,#memberStrip .mstrip-inst,#memberStrip .ci-row{display:none}
+#memberStrip .mstrip-inst,#memberStrip .ci-row{display:none}
+#memberStrip .mstrip-role{font-size:var(--f-xs);font-weight:400;color:var(--muted);text-align:center;line-height:1.4;margin-top:2px}
 #memberStrip .avatar-lg{width:72px;height:72px;margin-bottom:var(--s2)}
 #memberStrip .mgroup + .mgroup{margin-top:var(--s5)}
 #memberStrip .mgroup-h{margin-bottom:var(--s3)}
@@ -539,3 +540,18 @@ body[data-page="home"] main > .section > .container{width:100%}
 .board-body .ev-link{font-size:var(--f-xs)}
 
 .utility-right{margin-left:auto}
+
+/* 理念＋TOBE：開閉をやめて、常に同じ配置にする（動いても崩れない） */
+#about .about-art{width:100%;max-height:300px;object-fit:cover}
+#about .lede{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:var(--s3)}
+#about .about-text p{font-size:var(--f-s);margin-bottom:var(--s2)}
+#about .values{margin-top:var(--s5)}
+#about .value{padding-top:var(--s3)}
+#about .value-ico{font-size:1.5rem;margin-bottom:var(--s2)}
+#about .value h3{font-size:var(--f-m);margin-bottom:var(--s1)}
+#about .value p{font-size:var(--f-xs)}
+/* 今のとびらぼ：日付つきの箇条書き */
+.board-lines{list-style:none;margin:0 0 var(--s1);padding:0}
+.board-lines li{display:flex;gap:var(--s2);font-size:var(--f-xs);line-height:1.5;margin-bottom:2px}
+.board-lines .bl-d{flex:0 0 auto;color:var(--muted);white-space:nowrap}
+#about .about-split{margin-bottom:var(--s5);gap:var(--s6)}
