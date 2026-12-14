@@ -71,14 +71,7 @@
     </div>
     <div class="footer-links">
       <p class="footer-h">${b('ページ','Pages')}</p>
-      <a href="index.html#about">${b('理念','Philosophy')}</a>
-      <a href="index.html#research">${b('活動','Activities')}</a>
-      <a href="activities.html">${b('活動記録','Archive')}</a>
-      <a href="events.html">${b('イベント・締切','Events & deadlines')}</a>
-      <a href="ideas.html">${b('構想中の企画','Ideas in the works')}</a>
-      <a href="news.html">${b('お知らせ','News')}</a>
-      <a href="members.html">${b('運営メンバー','Committee')}</a>
-      <a href="index.html#sponsors">${b('協賛','Sponsors')}</a>
+      ${NAV.map(n => `<a href="${esc(n.href)}">${b(n.ja,n.en)}</a>`).join('\n      ')}
     </div>
     <div class="footer-links">
       <p class="footer-h">${b('参加する','Get involved')}</p>
