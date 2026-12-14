@@ -240,7 +240,7 @@
         ['開催日','Date',   e.date ? (fmtDate(e.date) + (e.time ? ' ・ ' + e.time : '')) : (e.season ? t(e.season) + ' <span class="na">' + b('（日程調整中）', ' (date TBA)') + '</span>' : na)],
         ['場所','Place',    t(e.place)],
         ['会場','Venue',    has(e.venue) ? (e.venueUrl ? `<a class="txt-link" href="${esc(e.venueUrl)}" target="_blank" rel="noopener">${t(e.venue)} ↗</a>` : t(e.venue)) : na],
-        ['規模','Scale',    has(e.capacity) ? t(e.capacity) : na],
+        ...(has(e.capacity) ? [['規模','Scale', t(e.capacity)]] : []),
         ['申込・詳細','Registration', e.link ? `<a class="txt-link" href="${esc(e.link)}" target="_blank" rel="noopener">${t(e.linkLabel)} ↗</a>` : '<span class="na" data-ja="準備中" data-en="Coming soon">準備中</span>']
       ].map(r => `<tr><th scope="row" data-ja="${r[0]}" data-en="${r[1]}">${r[0]}</th><td>${r[2]}</td></tr>`).join('');
       const photos = (e.photos && e.photos.length)
@@ -368,15 +368,15 @@
     const card = (a, s) => {
       const when = s === 'done' ? (a.date ? md(a.date) : '')
         : s === 'open' ? (a.until ? b('締切 ' + md(a.until), 'Reply by ' + md(a.until)) : '')
-        : (a.until ? b('開催 ' + md(a.until), 'On ' + md(a.until)) : '');
+        : (has(a.when) ? t(a.when) : (a.until ? b('開催 ' + md(a.until), 'On ' + md(a.until)) : ''));
       const ext = /^https?:/.test(a.link);
-      return `<li class="board-item">${when ? `<p class="board-when">${when}</p>` : ''}${a.image ? `<a class="board-img" href="${esc(a.image)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${esc(a.title.ja)}の告知画像" loading="lazy"></a>` : ''}<h4>${t(a.title)}</h4>${a.summary && a.summary.ja ? `<details class="more"><summary>${b('くわしく','Details')}</summary><p>${t(a.summary)}</p></details>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</li>`;
+      return `<li class="board-item">${when ? `<p class="board-when">${when}</p>` : ''}${a.image ? `<a class="board-img" href="${esc(a.image)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${esc(a.title.ja)}の告知画像" loading="lazy"></a>` : ''}<h4>${t(a.title)}</h4>${a.summary && a.summary.ja ? `<p class="board-sum">${t(a.summary)}</p>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</li>`;
     };
     board.innerHTML = [['open','募集中','Open now','いまは募集していません。','Nothing is open right now.'],
       ['ongoing','企画中・継続中','In progress','準備中の企画はありません。','Nothing in progress.'],
       ['done','これまで','So far','まだありません。','Nothing yet.']].map(([s, ja, en, nja, nen]) => {
         let list = ACTIVITIES.filter(a => stateOf(a) === s);
-        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 3);
         return `<div class="board-col board-${s}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(a => card(a, s)).join('')}</ul>` : `<p class="board-empty">${b(nja, nen)}</p>`}</div>`;
       }).join('');
   }

@@ -32,10 +32,10 @@
       "ja": "広報、コンテンツ、フェスティバル（座談会・食品）、技術（Web更新・Discord管理）、イベント（オンライン中間報告会）。詳しくは Instagram の DM へ。",
       "en": "PR, content, festival (discussion session and food), tech (website and Discord) and events (online interim report session). Send us a DM on Instagram."
     },
-    "link": "https://www.instagram.com/tobe__lab/p/DgAaAVRiFJz/",
+    "link": "https://www.instagram.com/tobe__lab/",
     "linkLabel": {
-      "ja": "Instagram の投稿を見る",
-      "en": "See the Instagram post"
+      "ja": "Instagram を見る",
+      "en": "See Instagram"
     },
     "image": ""
   },
@@ -80,6 +80,30 @@
     "image": ""
   },
   {
+    "id": "act-fes2",
+    "state": "ongoing",
+    "date": "2026-12-14",
+    "until": "",
+    "when": {
+      "ja": "2027年5月29日・30日（日程調整中）",
+      "en": "29–30 May 2027 (dates being arranged)"
+    },
+    "title": {
+      "ja": "第2回 とびらぼフェスティバルも進行中（ドイツ）",
+      "en": "The 2nd To be. Lab Festival is also in progress (Germany)"
+    },
+    "summary": {
+      "ja": "日独ベルリンセンター（ドイツ・ベルリン）での開催に向けて、準備を進めています。",
+      "en": "We are preparing to hold it at the Japanese-German Center Berlin (JDZB)."
+    },
+    "link": "activities.html#germany-2027",
+    "linkLabel": {
+      "ja": "開催概要を見る",
+      "en": "About the festival"
+    },
+    "image": ""
+  },
+  {
     "id": "act-rf",
     "state": "ongoing",
     "date": "2026-10-28",
@@ -89,8 +113,8 @@
       "en": "To be. Lab Research File"
     },
     "summary": {
-      "ja": "世界各地で挑戦するトビタテ生を紹介する Instagram の連載です。Vol.6 まで公開しています。",
-      "en": "An Instagram series introducing Tobitate students around the world. Six volumes so far."
+      "ja": "世界各地で挑戦するトビタテ生を紹介する Instagram の連載です。Vol.12 まで公開しています（2026年12月時点）。",
+      "en": "An Instagram series introducing Tobitate students around the world. Twelve volumes so far (as of December 2026)."
     },
     "link": "https://www.instagram.com/tobe__lab/",
     "linkLabel": {
@@ -112,10 +136,10 @@
       "ja": "ルーレットで決まるお題を語り合う、トビタテ生向けの交流会（Zoom）。",
       "en": "A Zoom meetup for Tobitate students, with topics picked by roulette."
     },
-    "link": "https://www.instagram.com/tobe__lab/p/Df-p2gqxxLp/",
+    "link": "https://www.instagram.com/tobe__lab/",
     "linkLabel": {
-      "ja": "Instagram の投稿を見る",
-      "en": "See the Instagram post"
+      "ja": "Instagram を見る",
+      "en": "See Instagram"
     },
     "image": ""
   },
@@ -132,10 +156,10 @@
       "ja": "近況や留学先のコツを持ち寄る、トビタテ18期生向けの交流会（Zoom）。",
       "en": "A Zoom meetup for the 18th cohort to share updates and tips."
     },
-    "link": "https://www.instagram.com/tobe__lab/p/Df7cA4mqadf/",
+    "link": "https://www.instagram.com/tobe__lab/",
     "linkLabel": {
-      "ja": "Instagram の投稿を見る",
-      "en": "See the Instagram post"
+      "ja": "Instagram を見る",
+      "en": "See Instagram"
     },
     "image": ""
   },
@@ -152,10 +176,10 @@
       "ja": "冬旅やクリスマスマーケットの計画、留学生活の雑談（Zoom）。",
       "en": "Winter trips, Christmas markets and everyday life abroad (Zoom)."
     },
-    "link": "https://www.instagram.com/tobe__lab/p/DfXf1sLxwAr/",
+    "link": "https://www.instagram.com/tobe__lab/",
     "linkLabel": {
-      "ja": "Instagram の投稿を見る",
-      "en": "See the Instagram post"
+      "ja": "Instagram を見る",
+      "en": "See Instagram"
     },
     "image": ""
   }

@@ -17,9 +17,8 @@
      link: [日本語, 英語, リンク先]   form: "presentation" のときは Google フォームへ */
   const NAV = [
     { ja:'フェスティバル', en:'Festival', href:'index.html#festival', key:'home' },
-    { ja:'活動', en:'Activities', href:'activities.html', key:'activities' },
-    { ja:'お知らせ', en:'News', href:'news.html', key:'events' },
-    { ja:'メンバー', en:'Members', href:'members.html', key:'about' },
+    { ja:'活動', en:'Activities', href:'index.html#now', key:'activities' },
+    { ja:'メンバー', en:'Members', href:'index.html#members', key:'about' },
     { ja:'協賛', en:'Sponsors', href:'index.html#sponsors', key:'sponsors' }
   ];
 
@@ -128,8 +127,15 @@
     const setChromeH = () => {
       const u = document.querySelector('.utility'), h = document.querySelector('.site-header');
       document.documentElement.style.setProperty('--chrome-h', ((u ? u.offsetHeight : 0) + (h ? h.offsetHeight : 0)) + 'px');
+      document.documentElement.style.setProperty('--header-h', (h ? h.offsetHeight : 72) + 'px');
     };
     setChromeH(); window.addEventListener('resize', setChromeH); window.addEventListener('load', setChromeH);
+    // ホームの最初の画面だけ、ヘッダーを薄くする（ロゴと「参加する」だけ）。少しスクロールすると通常に戻る
+    const hd = document.querySelector('.site-header');
+    if (hd && document.body.dataset.page === 'home'){
+      const thin = () => hd.classList.toggle('is-thin', window.scrollY < 24);
+      thin(); window.addEventListener('scroll', thin, { passive: true });
+    }
     const items = Array.from(nav.querySelectorAll('.mnav-item')).filter(i => i.querySelector('.mega'));
     const isDesktop = () => window.matchMedia('(min-width: 981px)').matches;
     let timer;

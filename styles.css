@@ -503,3 +503,19 @@ body.search-open{overflow:hidden}
 /* トップの最初の画面は「玄関」: 次のセクションが見えないよう、画面いっぱいにする */
 .hero{min-height:calc(100vh - var(--chrome-h,120px));min-height:calc(100svh - var(--chrome-h,120px));display:flex;align-items:center;padding-top:var(--s7);padding-bottom:var(--s7)}
 .hero-inner{width:100%}
+
+/* ホーム：1画面に1つの情報 */
+body[data-page="home"] main > .section{min-height:calc(100vh - var(--header-h,72px));min-height:calc(100svh - var(--header-h,72px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+body[data-page="home"] main > .section > .container{width:100%}
+html:has(body[data-page="home"]){scroll-snap-type:y proximity}
+body[data-page="home"] main > .section{scroll-snap-align:start}
+@media(prefers-reduced-motion:reduce){html:has(body[data-page="home"]){scroll-snap-type:none}}
+/* ホームの最初の画面：薄いヘッダー（メニューを隠す） */
+.site-header{transition:border-color .25s}
+.mnav{transition:opacity .25s}
+.site-header.is-thin{border-bottom-color:transparent}
+@media(min-width:981px){.site-header.is-thin .mnav{opacity:0;pointer-events:none}}
+/* 「いまのとびらぼ」の説明文は3行まで */
+.board-sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* ロゴ（扉のイラスト）は切らずに全体を見せる */
+.head-art.head-art-logo{object-fit:contain;max-height:300px}

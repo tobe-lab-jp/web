@@ -43,6 +43,17 @@ content:
         label: 締切日・開催日
         type: date
         description: この日を過ぎると自動で「これまで」に移ります
+      - name: when
+        label: 日付の表示（任意）
+        type: object
+        description: 日程が決まっていないときに、日付の代わりに表示する文字
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
       - name: summary
         label: 短い説明
         type: object
