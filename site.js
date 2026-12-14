@@ -276,8 +276,12 @@
     ig.innerHTML = list.map(p => `<li><blockquote class="instagram-media" data-instgrm-permalink="${esc(p.url)}" data-instgrm-version="14"><a href="${esc(p.url)}" target="_blank" rel="noopener">${b('Instagram で投稿を見る','View the post on Instagram')}</a></blockquote></li>`).join('');
     $('#instagram').hidden = !list.length;
     if (list.length){
-      if (window.instgrm) window.instgrm.Embeds.process();
-      else { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); }
+      // 埋め込みの部品を1回だけ読み込み、投稿を差し替えたあとに必ず処理させる
+      const SRC = 'https://www.instagram.com/embed.js';
+      const run = () => { if (window.instgrm) window.instgrm.Embeds.process(); };
+      let sc = document.querySelector('script[src="' + SRC + '"]');
+      if (sc){ if (window.instgrm) run(); else sc.addEventListener('load', run); }
+      else { sc = document.createElement('script'); sc.async = true; sc.src = SRC; sc.addEventListener('load', run); document.body.appendChild(sc); }
     }
   }
 

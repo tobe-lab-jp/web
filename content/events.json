@@ -140,16 +140,16 @@
     "type": "symposium",
     "sort": "2027-05",
     "season": {
-      "ja": "2027年 春（5〜6月ごろ）",
-      "en": "Spring 2027 (around May–Jun)"
+      "ja": "2027年5月29日（土）・30日（日）",
+      "en": "29–30 May 2027"
     },
     "place": {
       "ja": "ドイツ",
       "en": "Germany"
     },
     "venue": {
-      "ja": "会場調整中",
-      "en": "Venue TBA"
+      "ja": "日独ベルリンセンター（ドイツ・ベルリン）",
+      "en": "Japanese-German Center Berlin (JDZB), Berlin"
     },
     "venueUrl": "",
     "title": {
