@@ -22,12 +22,27 @@ node scripts/build.js || fail "サイトのビルドに失敗しました"
 echo "== 2/5 暗号化の部品を準備します"
 [ -x "$PP/node_modules/.bin/staticrypt" ] || (cd "$PP" && npm install) || fail "部品の取得に失敗しました"
 
-echo "== 3/5 パスワードを決めます（画面には表示されません）"
-echo "   16文字以上の英数字にしてください。このあと、運営コアの人に伝えるものです。"
-read -rs "PW?パスワード: "; echo
-read -rs "PW2?もう一度: "; echo
-[ "$PW" = "$PW2" ] || fail "2回の入力が違います。やり直してください。"
-[ ${#PW} -ge 16 ] || fail "短すぎます。16文字以上にしてください。"
+echo "== 3/5 パスワード"
+KC_SERVICE="tobe-lab-preview"
+PW="$(security find-generic-password -a "$USER" -s "$KC_SERVICE" -w 2>/dev/null)"
+if [ -n "$PW" ]; then
+  echo "   Mac のキーチェーンに保存したパスワードを使います。"
+  read -t 4 -k 1 "CH?   パスワードを変えたいときは、4秒以内に c を押してください（押さなければ続けます） "; echo
+  [ "$CH" = "c" ] && PW=""
+fi
+if [ -z "$PW" ]; then
+  echo "   16文字以上の英数字にしてください。画面には表示されません。運営コアの人に伝えるものです。"
+  read -rs "PW?パスワード: "; echo
+  read -rs "PW2?もう一度: "; echo
+  [ "$PW" = "$PW2" ] || fail "2回の入力が違います。やり直してください。"
+  [ ${#PW} -ge 16 ] || fail "短すぎます。16文字以上にしてください。"
+  if read -q "?このパスワードを、この Mac のキーチェーンに保存しますか？（次からは聞かれません） (y/n) "; then
+    echo
+    security add-generic-password -a "$USER" -s "$KC_SERVICE" -w "$PW" -U >/dev/null 2>&1 && echo "   保存しました。" || echo "   保存できませんでした（今回は保存せずに続けます）。"
+  else
+    echo
+  fi
+fi
 export STATICRYPT_PASSWORD="$PW"
 node "$PP/build-preview.js" "$PWD/dist" "$PP/out" || fail "暗号化に失敗しました"
 unset STATICRYPT_PASSWORD PW PW2
