@@ -678,3 +678,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #memberStrip .mg-presenter .prog-empty{padding:0;border:0}
 /* 理念の標語：英語は長いので折り返す（日本語は1行のまま） */
 body[data-lang="en"] #about .lede{white-space:normal;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5}
+/* メンバー：英語の名前は長いので、列の幅に合わせて折り返す */
+body[data-lang="en"] #memberStrip .mstrip-n{white-space:normal;font-size:.8rem;line-height:1.35;text-align:center}
+body[data-lang="en"] #memberStrip .mstrip{min-width:0;padding-left:0;padding-right:0}
+body[data-lang="en"] #memberStrip .mstrip-main{min-width:0}
