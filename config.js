@@ -4,7 +4,7 @@
 const SITE = {
   email: "tobe.lab.jp@gmail.com",
   instagram: "https://www.instagram.com/tobe__lab/",
-  facebook: "https://www.facebook.com/TobeLab.jp/",
+  facebook: "https://www.facebook.com/profile.php?id=61597106610176",
 
   // 運営メンバーの連絡先アイコン（Instagram / Facebook / LinkedIn / メール）で、未登録のものを薄く表示するか。
   // false = 登録済みのものだけ表示（おすすめ）／ true = 未登録も薄く表示。
