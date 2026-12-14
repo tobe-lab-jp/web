@@ -606,3 +606,6 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 @media(max-width:980px){.prog-cols{grid-template-columns:minmax(0,1fr)}}
 
 .hero-title{font-size:clamp(2rem,3.9vw,3.2rem);line-height:1.25}
+
+#about .about-split{margin-bottom:var(--s6)}
+#about .values{margin-top:0}
