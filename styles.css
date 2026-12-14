@@ -499,3 +499,7 @@ body.search-open{overflow:hidden}
 .insta-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
 .insta-note p{margin:0}
 .insta-profile{max-width:none}
+
+/* トップの最初の画面は「玄関」: 次のセクションが見えないよう、画面いっぱいにする */
+.hero{min-height:calc(100vh - var(--chrome-h,120px));min-height:calc(100svh - var(--chrome-h,120px));display:flex;align-items:center;padding-top:var(--s7);padding-bottom:var(--s7)}
+.hero-inner{width:100%}

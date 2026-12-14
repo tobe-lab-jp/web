@@ -50,7 +50,7 @@
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <span class="brand-wordmark">To&nbsp;be.<span class="brand-lab"> Lab</span></span>
+      <span class="brand-wordmark">${b('とびらぼ','To be. Lab')}</span>
     </a>
     <nav class="mnav" id="mnav" aria-label="メインナビゲーション"><ul>${items}</ul></nav>
     <div class="header-tools">
@@ -66,7 +66,7 @@
 <footer class="site-footer" id="contact">
   <div class="container footer-inner footer-4">
     <div class="footer-brand">
-      <span class="brand-wordmark">To&nbsp;be.<span class="brand-lab"> Lab</span></span>
+      <span class="brand-wordmark">${b('とびらぼ','To be. Lab')}</span>
       <p class="footer-tagline">${b('海外で学ぶ派遣留学生が集う、あたたかな場所。ヨーロッパで、研究と文化をひらく。','A welcoming hub for Japanese students abroad, opening research and culture in Europe.')}</p>
     </div>
     <div class="footer-links">
@@ -123,6 +123,13 @@
     if (!document.getElementById('mnav')) document.currentScript.insertAdjacentHTML('beforebegin', headerHTML());
 
     const nav = document.getElementById('mnav');
+
+    // トップの最初の画面を「玄関」にするため、上の帯＋ヘッダーの高さを CSS に渡す
+    const setChromeH = () => {
+      const u = document.querySelector('.utility'), h = document.querySelector('.site-header');
+      document.documentElement.style.setProperty('--chrome-h', ((u ? u.offsetHeight : 0) + (h ? h.offsetHeight : 0)) + 'px');
+    };
+    setChromeH(); window.addEventListener('resize', setChromeH); window.addEventListener('load', setChromeH);
     const items = Array.from(nav.querySelectorAll('.mnav-item')).filter(i => i.querySelector('.mega'));
     const isDesktop = () => window.matchMedia('(min-width: 981px)').matches;
     let timer;
