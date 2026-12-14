@@ -37,11 +37,7 @@
     return `
 <div class="utility">
   <div class="utility-inner">
-    <a class="utility-call" href="index.html#get-involved"><span class="ribbon-dot" aria-hidden="true"></span>${b('フェス募集中 ・ 12/25まで','Festival sign-ups · by 25 Dec')}</a>
     <div class="utility-right">
-      <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a>
-      <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>
-      <a href="index.html#contact">${b('お問い合わせ','Contact')}</a>
       <button class="lang-toggle" id="langToggle" aria-label="Switch language / 言語切り替え">English</button>
     </div>
   </div>

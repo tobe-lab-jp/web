@@ -537,3 +537,5 @@ body[data-page="home"] main > .section > .container{width:100%}
 .board-body h4{font-size:var(--f-s);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .board-body .board-sum{font-size:var(--f-xs);-webkit-line-clamp:1;margin-bottom:var(--s1)}
 .board-body .ev-link{font-size:var(--f-xs)}
+
+.utility-right{margin-left:auto}
