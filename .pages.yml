@@ -519,6 +519,9 @@ content:
       - name: core
         label: コアメンバー
         type: boolean
+      - name: presenter
+        label: 発表者（オンにすると「発表者」欄に入ります。役職の欄に「シンポジウム」「アート」などを書けます）
+        type: boolean
       - name: alumni
         label: Alumni（卒業・引退したメンバー。オンにするとAlumni欄に移ります）
         type: boolean

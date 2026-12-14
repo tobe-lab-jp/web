@@ -111,7 +111,7 @@ function readData(){
   const members = load('members').map((m, i) => {
     const w = `メンバー ${i+1}件目（${str(m.name && m.name.ja)}）`; need(m.name, w + ' 氏名');
     const c = m.contact || {};
-    return { core: m.core !== false, alumni: m.alumni === true, name: bi(m.name), role: bi(m.role), field: bi(m.field), country: bi(m.country), inst: bi(m.inst),
+    return { core: m.core !== false, alumni: m.alumni === true, presenter: m.presenter === true, name: bi(m.name), role: bi(m.role), field: bi(m.field), country: bi(m.country), inst: bi(m.inst),
       photo: image(m.photo, w), contact: { instagram: url(c.instagram, w + ' Instagram'), facebook: url(c.facebook, w + ' Facebook'),
       linkedin: url(c.linkedin, w + ' LinkedIn'), email: str(c.email), web: url(c.web, w + ' Web') } };
   });

@@ -140,10 +140,14 @@
   const initialOf = m => (m.name.ja || '?').charAt(0);
   const avatarOf = (m, cls) => m.photo ? `<img class="avatar ${cls || ''}" src="${esc(m.photo)}" alt="">` : `<span class="avatar avatar-i ${cls || ''}" aria-hidden="true">${initialOf(m)}</span>`;
   const splitGroups = () => [
-    { key: 'core',  list: MB.filter(m => !m.alumni && m.core !== false) },
-    { key: 'other', list: MB.filter(m => !m.alumni && m.core === false) },
+    { key: 'core',  list: MB.filter(m => !m.alumni && !m.presenter && m.core !== false) },
+    { key: 'other', list: MB.filter(m => !m.alumni && !m.presenter && m.core === false) },
+    { key: 'presenter', list: MB.filter(m => !m.alumni && m.presenter) },
     { key: 'alumni', list: MB.filter(m => m.alumni) }
-  ].filter(g => g.list.length || g.key === 'other');   // 「メンバー」の枠は、空でも見せる
+  ].filter(g => g.list.length || g.key === 'other' || g.key === 'presenter');   // 「メンバー」「発表者」の枠は、空でも見せる
+  const emptyBody = g => g.key === 'presenter'
+    ? `<p class="prog-empty">${b('発表者は、決まり次第ここに掲載します。','Presenters will be listed here once confirmed.')}</p>`
+    : placeholders();
   // 空の枠（参加してくれた方が入る場所）
   const placeholders = () => `<div class="mstrips">${Array.from({ length: 3 }, () => `<div class="mstrip mstrip-ph">
       <span class="ph-plus" aria-hidden="true">＋</span>
@@ -173,7 +177,7 @@
         </tr></thead>
         <tbody>${g.list.map(memberRow).join('')}</tbody>
       </table></div></div>` : `<div class="mgroup mgroup-ph">
-      <h3 class="mgroup-h">${t(GROUPS[g.key])}</h3>${placeholders()}</div>`).join('');
+      <h3 class="mgroup-h">${t(GROUPS[g.key])}</h3>${emptyBody(g)}</div>`).join('');
   }
 
   const mf = $('#memberFilters');
@@ -192,7 +196,7 @@
       const parts = [has(m.country) ? t(m.country) : '', has(m.inst) ? t(m.inst) : ''].filter(Boolean);
       return parts.length ? parts.join('<span class="dot"> ・ </span>') : na;
     };
-    strip.innerHTML = splitGroups().map(g => `<div class="mgroup mg-${g.key}${g.list.length ? '' : ' mgroup-ph'}">
+    strip.innerHTML = splitGroups().filter(g => g.list.length || g.key !== 'presenter').map(g => `<div class="mgroup mg-${g.key}${g.list.length ? '' : ' mgroup-ph'}">
       <h3 class="mgroup-h">${t(GROUPS[g.key])}${g.list.length ? `<span class="mgroup-n">${g.list.length}</span>` : ''}</h3>
       ${g.list.length ? `<div class="mstrips">${g.list.map(m => `<div class="mstrip">
         <a class="mstrip-main" href="members.html">
