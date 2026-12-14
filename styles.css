@@ -635,12 +635,16 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 }
 
 
-/* 協力・協賛：1つずつ上下に並べる（ロゴが左、名前が右） */
-#sponsors .sponsor-grid{grid-template-columns:1fr;gap:var(--s3)}
-#sponsors .sponsor-item{flex-direction:row;align-items:center;gap:var(--s5)}
-#sponsors .sponsor-logo{flex:0 0 200px;height:88px;padding:var(--s3)}
-#sponsors .sponsor-name{margin:0;text-align:left;font-size:var(--f-s)}
+/* 協力・協賛：パソコンでは横に並べる（1段に収まるように）。スマホでは1つずつ上下に並べる */
+#sponsors .sponsor-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sponsors .sponsor-logo{height:104px}
 #sponsors .sponsor-tier + .sponsor-tier{margin-top:var(--s5)}
+@media (max-width:720px){
+  #sponsors .sponsor-grid{grid-template-columns:1fr;gap:var(--s3)}
+  #sponsors .sponsor-item{flex-direction:row;align-items:center;gap:var(--s5)}
+  #sponsors .sponsor-logo{flex:0 0 200px;height:88px;padding:var(--s3)}
+  #sponsors .sponsor-name{margin:0;text-align:left;font-size:var(--f-s)}
+}
 
 /* スマホ（幅720px以下）：1画面ずつの高さはやめ、内容の高さに合わせる。理念は縦に並べる */
 @media (max-width:720px){
