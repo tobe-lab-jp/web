@@ -111,7 +111,6 @@ em{font-style:normal}
 .header-tools{display:flex;align-items:center;gap:var(--s3)}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--white);cursor:pointer}
 .icon-btn:hover{border-color:var(--ink)}
-.header-cta{white-space:nowrap;min-height:44px}
 .nav-toggle{display:none;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:none;border:0;cursor:pointer}
 .nav-toggle span{width:24px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
 .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -359,7 +358,6 @@ body.search-open{overflow:hidden}
 /* ---------- 15. 画面幅ごと ---------- */
 @media(max-width:1180px){
   .mnav-link{padding:0 var(--s3)}
-  .header-cta{display:none}
 }
 @media(max-width:980px){
   :root{--section:var(--s8)}
@@ -555,3 +553,27 @@ body[data-page="home"] main > .section > .container{width:100%}
 .board-lines li{display:flex;gap:var(--s2);font-size:var(--f-xs);line-height:1.5;margin-bottom:2px}
 .board-lines .bl-d{flex:0 0 auto;color:var(--muted);white-space:nowrap}
 #about .about-split{margin-bottom:var(--s5);gap:var(--s6)}
+
+/* 理念：画像なし。文章を読みやすい幅で */
+#about .about-split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s7);align-items:start}
+#about .about-text{padding-top:var(--s2)}
+#about .about-text p{font-size:var(--f-s);line-height:1.9}
+.board-lines li{display:block;margin-bottom:var(--s2)}
+.board-lines .bl-d{display:block}
+.board-lines .bl-t{display:block}
+
+/* ホームのセクション：上下の余白を詰めて、1画面に収まりやすくする */
+body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(--s6)}
+#about .section-title{margin-bottom:var(--s3)}
+/* 運営：コアは1段、メンバーとAlumniは横に並べる */
+#memberStrip{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s5) var(--s7);align-items:start}
+#memberStrip .mgroup:first-child{grid-column:1/-1}
+#memberStrip .mgroup + .mgroup{margin-top:0}
+#memberStrip .mgroup:not(:first-child) .mstrips{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+#memberStrip .mgroup:not(:first-child) .avatar-lg{width:60px;height:60px}
+/* 運営：1画面に収めるため、さらに少し詰める */
+#members .section-title{margin-bottom:var(--s2)}
+#members .section-intro{margin-bottom:var(--s3)}
+#memberStrip .avatar-lg{width:64px;height:64px}
+#memberStrip .mstrips{gap:var(--s2) var(--s3)}
+#members .strip-cta{margin-top:var(--s3)}

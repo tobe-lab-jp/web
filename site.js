@@ -205,31 +205,6 @@
       </div>`).join('')}</div>` : placeholders()}</div>`).join('');
   }
 
-  // ---------- 構想中の企画 ----------
-  const IDEA = (typeof IDEAS !== 'undefined') ? IDEAS : [];
-  const IDEA_STATUS = { idea: { ja: '構想中', en: 'Idea' }, considering: { ja: '検討中', en: 'Under consideration' }, planning: { ja: '準備中', en: 'In preparation' } };
-  const statusChip = i => `<span class="type-chip st-${esc(i.status || 'idea')}">${t(IDEA_STATUS[i.status || 'idea'])}</span>`;
-  const helpBtn = `<a class="btn btn-primary btn-sm" href="members.html#join" data-ja="メンバー募集へ →" data-en="Join as a member →">メンバー募集へ →</a>`;
-  const ideasHome = $('#ideasHome');
-  if (ideasHome) ideasHome.innerHTML = IDEA.filter(i => !i.hidden).map(i => `<article class="idea-card">
-      <div class="idea-top">${statusChip(i)}<span class="idea-tag">${t(i.tag)}</span></div>
-      <h4 class="idea-title">${t(i.title)}</h4>
-      <p class="idea-sum">${t(i.summary)}</p>
-      <a class="ev-link" href="ideas.html#${esc(i.id)}">${b('くわしく見る →','Read more →')}</a>
-    </article>`).join('');
-  const ideasAll = $('#ideasAll');
-  if (ideasAll) ideasAll.innerHTML = IDEA.filter(i => !i.hidden).map((i, idx) => {
-    const rows = [['背景','Background',i.background],['目的','Purpose',i.purpose],['内容','Content',i.content],['進め方','How',i.method],['一緒に進めたいこと','Where you can join in',i.help]]
-      .filter(r => has(r[2])).map(r => `<tr><th scope="row" data-ja="${r[0]}" data-en="${r[1]}">${r[0]}</th><td>${t(r[2])}</td></tr>`).join('');
-    return `<article class="frame idea-frame" id="${esc(i.id)}">
-      <header class="frame-head"><span class="frame-no">${String(idx + 1).padStart(2, '0')}</span>
-        <div><p class="frame-status">${statusChip(i)}<span class="idea-tag">${t(i.tag)}</span></p><h2 class="frame-title">${t(i.title)}</h2>
-        <p class="frame-sub">${t(i.summary)}</p></div></header>
-      <table class="info">${'<tbody>' + rows + '</tbody>'}</table>
-      <div class="idea-help">${helpBtn}</div>
-    </article>`;
-  }).join('');
-
   // ---------- 活動記録ページ（開催ごとの枠） ----------
   const sortedEv = [...EV].sort((a, b2) => key(a).localeCompare(key(b2)));
   const arc = $('#archive');

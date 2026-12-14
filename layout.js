@@ -43,7 +43,6 @@
     <nav class="mnav" id="mnav" aria-label="メインナビゲーション"><ul>${items}</ul></nav>
     <div class="header-tools">
       <button class="lang-toggle" id="langToggle" aria-label="Switch language / 言語切り替え">English</button>
-      <a class="btn btn-ghost btn-sm header-cta" href="index.html#get-involved">${b('参加する','Get involved')}</a>
       <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -183,7 +182,6 @@
         { g:['ページ','Pages'], ja:'お問い合わせ', en:'Contact', url:'index.html#contact', k:'連絡 問い合わせ contact mail instagram facebook' }
       ];
       if (typeof EVENTS !== 'undefined') EVENTS.forEach(e => idx.push({ g:['イベント','Events'], ja:e.title.ja, en:e.title.en, url:'activities.html#' + e.id, k:[e.place.ja,e.place.en,e.desc.ja,e.desc.en].join(' ') }));
-      if (typeof IDEAS !== 'undefined') IDEAS.filter(i => !i.hidden).forEach(i => idx.push({ g:['構想中の企画','Ideas'], ja:i.title.ja, en:i.title.en, url:'ideas.html#' + i.id, k:[(i.summary||{}).ja,(i.summary||{}).en].join(' ') }));
       if (typeof DEADLINES !== 'undefined') DEADLINES.forEach(e => idx.push({ g:['締切','Deadlines'], ja:e.title.ja, en:e.title.en, url:'events.html#dates', k:[e.desc.ja,e.desc.en].join(' ') }));
       if (typeof NEWS !== 'undefined') NEWS.forEach(n => idx.push({ g:['お知らせ','News'], ja:n.title.ja, en:n.title.en, url:n.link || 'news.html', k:[(n.summary||{}).ja,(n.summary||{}).en].join(' ') }));
       if (typeof MEMBERS !== 'undefined') MEMBERS.forEach(m => idx.push({ g:['メンバー','Members'], ja:m.name.ja, en:m.name.en, url:'members.html', k:[m.field.ja,m.field.en,m.country.ja,m.country.en,m.inst.ja,m.inst.en,m.role.ja].join(' ') }));

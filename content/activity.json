@@ -138,30 +138,5 @@
       "ja": "Instagram で読む",
       "en": "Read on Instagram"
     }
-  },
-  {
-    "id": "act-team",
-    "group": "media",
-    "state": "ongoing",
-    "date": "2026-11-21",
-    "until": "",
-    "title": {
-      "ja": "とびらぼ運営メンバー",
-      "en": "To be. Lab team"
-    },
-    "short": {
-      "ja": "広報・技術・イベントなど",
-      "en": "PR, tech, events and more"
-    },
-    "summary": {
-      "ja": "",
-      "en": ""
-    },
-    "image": "assets/images/posts/recruit-1121.jpg",
-    "link": "https://www.instagram.com/tobe__lab/",
-    "linkLabel": {
-      "ja": "Instagram を見る",
-      "en": "See Instagram"
-    }
   }
 ]
