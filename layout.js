@@ -35,13 +35,6 @@
       </li>`).join('');
 
     return `
-<div class="utility">
-  <div class="utility-inner">
-    <div class="utility-right">
-      <button class="lang-toggle" id="langToggle" aria-label="Switch language / 言語切り替え">English</button>
-    </div>
-  </div>
-</div>
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="index.html">
@@ -49,6 +42,7 @@
     </a>
     <nav class="mnav" id="mnav" aria-label="メインナビゲーション"><ul>${items}</ul></nav>
     <div class="header-tools">
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language / 言語切り替え">English</button>
       <a class="btn btn-ghost btn-sm header-cta" href="index.html#get-involved">${b('参加する','Get involved')}</a>
       <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
