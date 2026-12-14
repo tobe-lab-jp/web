@@ -485,3 +485,10 @@ body.search-open{overflow:hidden}
 .page-head{padding-bottom:var(--s6)}
 #photos{padding-top:var(--s7)}
 @media(max-width:640px){.page-head{padding-bottom:var(--s5)}}
+
+/* 追加: 上部メニュー（横一列）・下層ページの行き来・Instagram 埋め込み */
+.mnav-link{white-space:nowrap}
+.subnav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:var(--s3) 0 var(--s4);font-size:var(--f-s)}
+.subnav a{text-decoration:underline;text-underline-offset:4px;color:var(--link)}
+.insta-grid li{min-width:0}
+.insta-grid .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}

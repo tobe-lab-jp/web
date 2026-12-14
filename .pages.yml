@@ -457,31 +457,13 @@ content:
     list:
       collapsible:
         collapsed: true
-        summary: '{fields.caption.ja}'
+        summary: '{fields.url}'
     fields:
-      - name: image
-        label: 画像（投稿の1枚目）
-        type: image
-        options:
-          path: assets/images/posts
-          categories:
-            - image
-        required: true
       - name: url
         label: 投稿のURL
         type: string
         required: true
-        description: 上から順に表示します。トップには先頭の3件が出ます
-      - name: caption
-        label: 説明（短く）
-        type: object
-        fields:
-          - name: ja
-            label: 日本語
-            type: string
-          - name: en
-            label: English
-            type: string
+        description: Instagram の投稿を開いて、アドレスバーのURL（instagram.com/p/…）を貼り付けます。上から順に表示し、トップには先頭の3件が出ます。画像の用意は要りません
   - name: sponsors
     label: 協力・協賛
     type: file

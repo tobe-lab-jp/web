@@ -60,8 +60,10 @@ function readData(){
   const s = load('site', false), forms = s.forms || {};
   const gallery = load('gallery').map((g, i) => ({ src: image(g.photo, `写真 ${i+1}件目`), ja: str(g.ja), en: str(g.en), home: !!g.home }));
   const posts = load('instagram').map((p, i) => {
-    const w = `インスタの投稿 ${i+1}件目`; need(p.url, w + ' 投稿のURL'); need(p.image, w + ' 画像');
-    return { url: url(p.url, w + ' URL'), image: image(p.image, w), caption: bi(p.caption) };
+    const w = `インスタの投稿 ${i+1}件目`; need(p.url, w + ' 投稿のURL');
+    const u = url(p.url, w + ' URL').replace(/instagram\.com\/[^/]+\/(p|reel|tv)\//, 'instagram.com/$1/');
+    if (!/instagram\.com\/(p|reel|tv)\/[\w-]+/.test(u)) throw new Error(w + ' は投稿のURL（instagram.com/p/…）にしてください');
+    return { url: u };
   });
   const site = {
     posts,

@@ -16,59 +16,11 @@
   /* ---------- メニュー定義 ----------
      link: [日本語, 英語, リンク先]   form: "presentation" のときは Google フォームへ */
   const NAV = [
-    { ja:'私たちについて', en:'About', href:'index.html#about', key:'about',
-      cols:[
-        { h:['理念','Philosophy'], links:[
-          ['とびらぼの理念','Our philosophy','index.html#about'],
-          ['4つの合言葉','Four keywords','index.html#values'] ]},
-        { h:['人','People'], links:[
-          ['運営メンバー','Organizing committee','members.html'],
-          ['お問い合わせ','Contact','index.html#contact'] ]}
-      ],
-      feat:{ tag:['はじめに','Start here'], title:['海外で学ぶ留学生が集う、あたたかな場所','A warm place for students abroad'], text:['とびらぼがめざすことを、まずこちらから。','Begin with what To be. Lab is about.'], href:'index.html#about', c:'y' } },
-    { ja:'活動', en:'Activities', href:'index.html#research', key:'activities',
-      cols:[
-        { h:['発表・体験','Formats'], links:[
-          ['研究紹介','Research talks','index.html#poster'],
-          ['アート展','Art exhibition','index.html#art'],
-          ['文化体験','Cultural experience','index.html#workshop'] ]},
-        { h:['記録','Archive'], links:[
-          ['活動記録（すべて）','All records','activities.html'],
-          ['スイス（第1回）','Switzerland (1st)','activities.html#switzerland-2026'],
-          ['ドイツ（第2回）','Germany (2nd)','activities.html#germany-2027'] ]}
-      ],
-      feat:{ tag:['活動記録','Archive'], title:['開催ごとの日程・会場・写真','Dates, venues and photos'], text:['スイス・ドイツでの開催記録をまとめています。','Records of the Switzerland and Germany editions.'], href:'activities.html', c:'p' } },
-    { ja:'イベント・お知らせ', en:'Events & News', href:'index.html#events', key:'events',
-      cols:[
-        { h:['イベント','Events'], links:[
-          ['とびらぼフェスティバル','To be. Lab Festival','index.html#festival'],
-          ['開催予定・締切カレンダー','Events & deadlines','events.html'],
-          ['構想中の企画','Ideas in the works','ideas.html'],
-          ['Important Dates','Important Dates','events.html#dates'] ]},
-        { h:['お知らせ','News'], links:[
-          ['最新のお知らせ','Latest news','index.html#news'],
-          ['お知らせ一覧','All news','news.html'] ]}
-      ],
-      feat:{ tag:['次回','Next'], title:['2027年2月27日 ・ スイス','27 February 2027 · Switzerland'], text:['参加費無料。会場はレザンの KLAS です。','Free admission, at KLAS in Leysin.'], href:'activities.html#switzerland-2026', c:'b' } },
-    { ja:'参加する', en:'Get Involved', href:'index.html#get-involved', key:'involved',
-      cols:[
-        { h:['応募','Apply'], links:[
-          ['参加登録する','Register to visit','', 'participant'],
-          ['発表に応募する','Apply to present','', 'presentation'],
-          ['スタッフに応募する','Apply as staff','', 'staff'] ]},
-        { h:['関わる','Join us'], links:[
-          ['協賛・パートナーになる','Become a sponsor / partner','index.html#sponsors'],
-          ['メンバーとして参加する','Join as a member','', 'member', 'members.html#join'],
-          ['構想中の企画の仲間になる','Join our ideas','', 'member', 'ideas.html'] ]}
-      ],
-      feat:{ tag:['近日開始','Opening soon'], title:['Call for Presentations','Call for Presentations'], text:['日本の文化・研究を、留学先から発信しませんか。','Share Japanese culture and research from where you study.'], href:'index.html#get-involved', c:'g' } },
-    { ja:'協賛', en:'Sponsors', href:'index.html#sponsors', key:'sponsors',
-      cols:[
-        { h:['協賛・パートナー','Sponsors & Partners'], links:[
-          ['協賛・パートナー','Sponsors & Partners','index.html#sponsors'],
-          ['協賛について問い合わせる','Ask about sponsorship', SPONSOR_MAIL] ]}
-      ],
-      feat:{ tag:['ご支援','Support us'], title:['志を共にする皆さまへ','For those who share our vision'], text:['企業・団体・個人のご協力を募集しています。','We welcome companies, organizations and individuals.'], href:'index.html#sponsors', c:'y' } }
+    { ja:'フェスティバル', en:'Festival', href:'index.html#festival', key:'home' },
+    { ja:'活動', en:'Activities', href:'activities.html', key:'activities' },
+    { ja:'お知らせ', en:'News', href:'news.html', key:'events' },
+    { ja:'メンバー', en:'Members', href:'members.html', key:'about' },
+    { ja:'協賛', en:'Sponsors', href:'index.html#sponsors', key:'sponsors' }
   ];
 
   function linkHTML(l){
@@ -79,21 +31,8 @@
 
   function headerHTML(){
     const items = NAV.map(n => `
-      <li class="mnav-item${page === n.key ? ' is-current' : ''}">
-        <a class="mnav-link" href="${n.href}" aria-haspopup="true" aria-expanded="false">${b(n.ja,n.en)}<i class="caret" aria-hidden="true"></i></a>
-        <div class="mega" role="region">
-          <div class="mega-inner">
-            <div class="mega-cols">${n.cols.map(c => `
-              <div class="mega-col"><p class="mega-h">${b(c.h[0],c.h[1])}</p>${c.links.map(linkHTML).join('')}</div>`).join('')}
-            </div>
-            <a class="mega-feat mf-${n.feat.c}" href="${n.feat.href}">
-              <span class="mf-tag">${b(n.feat.tag[0],n.feat.tag[1])}</span>
-              <span class="mf-title">${b(n.feat.title[0],n.feat.title[1])}</span>
-              <span class="mf-text">${b(n.feat.text[0],n.feat.text[1])}</span>
-              <span class="mf-go" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
+      <li class="mnav-item${page === n.key && n.key !== 'home' ? ' is-current' : ''}">
+        <a class="mnav-link" href="${n.href}">${b(n.ja,n.en)}</a>
       </li>`).join('');
 
     return `
@@ -115,7 +54,6 @@
     </a>
     <nav class="mnav" id="mnav" aria-label="メインナビゲーション"><ul>${items}</ul></nav>
     <div class="header-tools">
-      <button class="icon-btn" id="searchBtn" aria-label="Search / 検索"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <a class="btn btn-ghost btn-sm header-cta" href="index.html#get-involved">${b('参加する','Get involved')}</a>
       <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -192,7 +130,7 @@
     if (!document.getElementById('mnav')) document.currentScript.insertAdjacentHTML('beforebegin', headerHTML());
 
     const nav = document.getElementById('mnav');
-    const items = Array.from(nav.querySelectorAll('.mnav-item'));
+    const items = Array.from(nav.querySelectorAll('.mnav-item')).filter(i => i.querySelector('.mega'));
     const isDesktop = () => window.matchMedia('(min-width: 981px)').matches;
     let timer;
     function closeAll(except){
@@ -269,7 +207,7 @@
     }
     function openSearch(){ ov.hidden = false; document.body.classList.add('search-open'); setTimeout(() => input.focus(), 30); }
     function closeSearch(){ ov.hidden = true; document.body.classList.remove('search-open'); }
-    document.getElementById('searchBtn').addEventListener('click', openSearch);
+    const sb = document.getElementById('searchBtn'); if (sb) sb.addEventListener('click', openSearch);
     document.getElementById('searchClose').addEventListener('click', closeSearch);
     ov.addEventListener('click', e => { if (e.target === ov) closeSearch(); });
     document.addEventListener('keydown', e => {
