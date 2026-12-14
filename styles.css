@@ -641,3 +641,12 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #sponsors .sponsor-logo{flex:0 0 200px;height:88px;padding:var(--s3)}
 #sponsors .sponsor-name{margin:0;text-align:left;font-size:var(--f-s)}
 #sponsors .sponsor-tier + .sponsor-tier{margin-top:var(--s5)}
+
+/* スマホ（幅720px以下）：1画面ずつの高さはやめ、内容の高さに合わせる。理念は縦に並べる */
+@media (max-width:720px){
+  body[data-page="home"] main > .section{min-height:0;display:block}
+  #about .about-split{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  #about .lede{white-space:normal;font-size:1.35rem}
+  #memberStrip .mstrips{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sponsors .sponsor-logo{flex:0 0 42%}
+}
