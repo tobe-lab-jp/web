@@ -19,13 +19,13 @@
     { ja:'私たちについて', en:'About', href:'index.html#about', key:'about',
       cols:[
         { h:['理念','Philosophy'], links:[
-          ['To be. Lab の理念','Our philosophy','index.html#about'],
+          ['とびらぼの理念','Our philosophy','index.html#about'],
           ['4つの合言葉','Four keywords','index.html#values'] ]},
         { h:['人','People'], links:[
           ['運営メンバー','Organizing committee','members.html'],
           ['お問い合わせ','Contact','index.html#contact'] ]}
       ],
-      feat:{ tag:['はじめに','Start here'], title:['海外で学ぶ留学生が集う、あたたかな場所','A warm place for students abroad'], text:['To be. Lab がめざすことを、まずこちらから。','Begin with what To be. Lab is about.'], href:'index.html#about', c:'y' } },
+      feat:{ tag:['はじめに','Start here'], title:['海外で学ぶ留学生が集う、あたたかな場所','A warm place for students abroad'], text:['とびらぼがめざすことを、まずこちらから。','Begin with what To be. Lab is about.'], href:'index.html#about', c:'y' } },
     { ja:'活動', en:'Activities', href:'index.html#research', key:'activities',
       cols:[
         { h:['発表・体験','Formats'], links:[
@@ -41,7 +41,7 @@
     { ja:'イベント・お知らせ', en:'Events & News', href:'index.html#events', key:'events',
       cols:[
         { h:['イベント','Events'], links:[
-          ['To be. Lab Festival','To be. Lab Festival','index.html#festival'],
+          ['とびらぼフェスティバル','To be. Lab Festival','index.html#festival'],
           ['開催予定・締切カレンダー','Events & deadlines','events.html'],
           ['構想中の企画','Ideas in the works','ideas.html'],
           ['Important Dates','Important Dates','events.html#dates'] ]},
@@ -99,7 +99,7 @@
     return `
 <div class="utility">
   <div class="utility-inner">
-    <a class="utility-call" href="index.html#get-involved"><span class="ribbon-dot" aria-hidden="true"></span>${b('フェス募集中 ・ 12/11まで','Festival sign-ups · by 11 Dec')}</a>
+    <a class="utility-call" href="index.html#get-involved"><span class="ribbon-dot" aria-hidden="true"></span>${b('フェス募集中 ・ 12/25まで','Festival sign-ups · by 25 Dec')}</a>
     <div class="utility-right">
       <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a>
       <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>
@@ -154,7 +154,7 @@
       <p class="footer-h">${b('連絡先','Contact')}</p>
       <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
       <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram @tobe__lab</a>
-      <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook TobeLab.jp</a>
+      <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
   <div class="footer-base"><p>© <span id="year">2026</span> To be. Lab. All rights reserved.</p></div>

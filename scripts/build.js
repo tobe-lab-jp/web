@@ -172,9 +172,9 @@ const BASE = 'https://tobe-lab-jp.github.io/web/';
 function structuredData(){
   const read = n => JSON.parse(fs.readFileSync(path.join(ROOT, `content/${n}.json`), 'utf8'));
   const s = read('site');
-  const org = { '@type': 'Organization', '@id': BASE + '#org', name: 'To be. Lab', alternateName: ['とびらぼ', 'To be Lab'], url: BASE,
+  const org = { '@type': 'Organization', '@id': BASE + '#org', name: 'とびらぼ', alternateName: ['To be. Lab', 'To be Lab'], url: BASE,
     logo: BASE + 'assets/images/logo.png', email: s.email || undefined, sameAs: [s.instagram, s.facebook].filter(Boolean) };
-  const graph = [org, { '@type': 'WebSite', '@id': BASE + '#site', url: BASE, name: 'To be. Lab（とびらぼ）', inLanguage: 'ja', publisher: { '@id': org['@id'] } }];
+  const graph = [org, { '@type': 'WebSite', '@id': BASE + '#site', url: BASE, name: 'とびらぼ（To be. Lab）', inLanguage: 'ja', publisher: { '@id': org['@id'] } }];
   const today = new Date().toISOString().slice(0, 10);
   const offset = d => new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', timeZoneName: 'longOffset' })
     .formatToParts(new Date(d + 'T12:00:00Z')).find(p => p.type === 'timeZoneName').value.replace('GMT', '') || '+00:00';

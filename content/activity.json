@@ -3,7 +3,7 @@
     "id": "act-fes-recruit",
     "state": "open",
     "date": "2026-11-26",
-    "until": "2026-12-11",
+    "until": "2026-12-25",
     "title": {
       "ja": "フェスティバルの参加者・発表者・スタッフ",
       "en": "Festival: visitors, presenters and staff"
@@ -65,7 +65,7 @@
     "date": "2027-02-27",
     "until": "2027-02-27",
     "title": {
-      "ja": "第1回 To be. Lab Festival を準備中",
+      "ja": "第1回 とびらぼフェスティバルを準備中",
       "en": "Preparing the 1st To be. Lab Festival"
     },
     "summary": {
