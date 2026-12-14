@@ -37,8 +37,8 @@
       "en": "Satsuki Niwa"
     },
     "role": {
-      "ja": "財務&総務",
-      "en": "Finance & General Affairs"
+      "ja": "財務&渉外",
+      "en": "Finance & External Relations"
     },
     "field": {
       "ja": "情報学",
@@ -99,8 +99,8 @@
       "en": "Ririka Miura"
     },
     "role": {
-      "ja": "コンテンツ",
-      "en": "content"
+      "ja": "コンテンツ&クラファン",
+      "en": "Content & Crowdfunding"
     },
     "field": {
       "ja": "地域福祉、美容福祉",
@@ -161,8 +161,8 @@
       "en": "Yuta Tsutsumi"
     },
     "role": {
-      "ja": "広報&交流会",
-      "en": "Public Relations & Social Event"
+      "ja": "交流会&広報",
+      "en": "Social Event & Public Relations"
     },
     "field": {
       "ja": "コンピューターサイエンス",
@@ -223,8 +223,8 @@
       "en": "Natsumi Tsukiji"
     },
     "role": {
-      "ja": "サポート",
-      "en": "Support"
+      "ja": "広報&交流会",
+      "en": "Public Relations & Social Event"
     },
     "field": {
       "ja": "動物学",
@@ -285,8 +285,8 @@
       "en": "Minori Ishigaki"
     },
     "role": {
-      "ja": "コンテンツ",
-      "en": "Content"
+      "ja": "広報&コンテンツ",
+      "en": "Public Relations & Content"
     },
     "field": {
       "ja": "アート・デザイン",
@@ -316,8 +316,8 @@
       "en": "Aoi Nomura"
     },
     "role": {
-      "ja": "財務",
-      "en": "Finance"
+      "ja": "総務",
+      "en": "General Affairs"
     },
     "field": {
       "ja": "法律学",
@@ -347,8 +347,8 @@
       "en": "Komachi Matsuda"
     },
     "role": {
-      "ja": "EPFL イベント",
-      "en": "EPFL Event"
+      "ja": "財務&EPFL イベント",
+      "en": "Finance & EPFL Event"
     },
     "field": {
       "ja": "半導体デバイス",
@@ -378,8 +378,8 @@
       "en": "Hinata Yokogawa"
     },
     "role": {
-      "ja": "広報&渉外",
-      "en": "Public Relations & External Relations"
+      "ja": "渉外",
+      "en": "External Relations"
     },
     "field": {
       "ja": "植物生理学",
@@ -409,8 +409,8 @@
       "en": "Hitoya Tanaka"
     },
     "role": {
-      "ja": "渉外",
-      "en": "External Relations"
+      "ja": "渉外&交流会",
+      "en": "External Relations & Social Event"
     },
     "field": {
       "ja": "地域社会学",
