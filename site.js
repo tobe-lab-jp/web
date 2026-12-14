@@ -269,12 +269,13 @@
     if (f && f.program) tt.innerHTML = `<table class="prog"><tbody>${f.program.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  // ---------- Instagram の投稿（先頭の3件）：Instagram の埋め込み表示（iframe）を直接置く ----------
+  // ---------- Instagram：アカウントの埋め込み表示（最新の投稿が自動で並ぶ。入力は不要） ----------
   const ig = $('#instaGrid');
   if (ig){
-    const list = (typeof SITE !== 'undefined' && SITE.posts) ? SITE.posts.slice(0, 3) : [];
-    ig.innerHTML = list.map(p => `<li><iframe class="insta-frame" src="${esc(p.url)}embed/" title="Instagram" loading="lazy" scrolling="no" allowtransparency="true" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="txt-link insta-open" href="${esc(p.url)}" target="_blank" rel="noopener">${b('Instagram で見る ↗','Open on Instagram ↗')}</a></li>`).join('');
-    $('#instagram').hidden = !list.length;
+    const acct = (typeof SITE !== 'undefined' && SITE.instagram) ? String(SITE.instagram).split('?')[0].replace(/\/?$/, '/') : '';
+    ig.classList.add('insta-profile');
+    ig.innerHTML = acct ? `<li><iframe class="insta-frame" src="${esc(acct)}embed/" title="Instagram" loading="lazy" scrolling="no" allowtransparency="true" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="txt-link insta-open" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram で見る ↗','Open on Instagram ↗')}</a></li>` : '';
+    $('#instagram').hidden = !acct;
   }
 
   // ---------- 会場の地図（イベントの会場・住所から作る） ----------

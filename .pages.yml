@@ -449,21 +449,6 @@ content:
           - name: web
             label: Webサイト URL
             type: string
-  - name: instagram
-    label: インスタの投稿（トップに表示）
-    type: file
-    path: content/instagram.json
-    format: json
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.url}'
-    fields:
-      - name: url
-        label: 投稿のURL
-        type: string
-        required: true
-        description: Instagram の投稿を開いて、アドレスバーのURL（instagram.com/p/…）を貼り付けます。上から順に表示し、トップには先頭の3件が出ます。画像の用意は要りません
   - name: sponsors
     label: 協力・協賛
     type: file
