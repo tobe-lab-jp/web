@@ -635,10 +635,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 }
 
 
-/* 協力・協賛：パソコンでは横に並べる（1段に収まるように）。スマホでは1つずつ上下に並べる */
-#sponsors .sponsor-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-#sponsors .sponsor-logo{height:104px}
-#sponsors .sponsor-tier + .sponsor-tier{margin-top:var(--s5)}
+/* 協力・協賛：パソコンでは元のまま。スマホ（幅720px以下）だけ、1つずつ上下に並べる */
 @media (max-width:720px){
   #sponsors .sponsor-grid{grid-template-columns:1fr;gap:var(--s3)}
   #sponsors .sponsor-item{flex-direction:row;align-items:center;gap:var(--s5)}
