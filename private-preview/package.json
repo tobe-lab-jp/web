@@ -1,0 +1,8 @@
+{
+  "name": "tobelab-private-preview",
+  "private": true,
+  "description": "Builds a password-protected copy of the site (StatiCrypt) for the core team",
+  "dependencies": {
+    "staticrypt": "^3.5.4"
+  }
+}
