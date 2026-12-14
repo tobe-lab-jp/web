@@ -613,3 +613,18 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #scenes .insta-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4)}
 #scenes .insta-card span{padding:var(--s2) var(--s3);font-size:var(--f-xs)}
 @media (max-width:720px){#scenes .insta-grid{grid-template-columns:none;grid-auto-columns:46%}}
+
+#memberStrip{grid-template-columns:repeat(12,minmax(0,1fr))}
+#memberStrip .mg-other .mgroup-h{grid-column:1/9}
+#memberStrip .mg-alumni .mgroup-h{grid-column:10/13}
+#memberStrip .mg-other .mstrip:nth-child(1){grid-column:1}
+#memberStrip .mg-other .mstrip:nth-child(2){grid-column:2}
+#memberStrip .mg-other .mstrip:nth-child(3){grid-column:3}
+#memberStrip .mg-other .mstrip:nth-child(4){grid-column:4}
+#memberStrip .mg-other .mstrip:nth-child(5){grid-column:5}
+#memberStrip .mg-other .mstrip:nth-child(6){grid-column:6}
+#memberStrip .mg-other .mstrip:nth-child(7){grid-column:7}
+#memberStrip .mg-other .mstrip:nth-child(8){grid-column:8}
+#memberStrip .mg-alumni .mstrip:nth-child(1){grid-column:10}
+#memberStrip .mg-alumni .mstrip:nth-child(2){grid-column:11}
+#memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:12}
