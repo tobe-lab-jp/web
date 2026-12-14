@@ -609,3 +609,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 
 #about .about-split{margin-bottom:var(--s6)}
 #about .values{margin-top:0}
+
+#scenes .insta-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4)}
+#scenes .insta-card span{padding:var(--s2) var(--s3);font-size:var(--f-xs)}
+@media (max-width:720px){#scenes .insta-grid{grid-template-columns:none;grid-auto-columns:46%}}
