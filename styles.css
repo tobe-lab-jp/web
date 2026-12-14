@@ -565,15 +565,44 @@ body[data-page="home"] main > .section > .container{width:100%}
 /* ホームのセクション：上下の余白を詰めて、1画面に収まりやすくする */
 body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(--s6)}
 #about .section-title{margin-bottom:var(--s3)}
-/* 運営：コアは1段、メンバーとAlumniは横に並べる */
-#memberStrip{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s5) var(--s7);align-items:start}
-#memberStrip .mgroup:first-child{grid-column:1/-1}
-#memberStrip .mgroup + .mgroup{margin-top:0}
-#memberStrip .mgroup:not(:first-child) .mstrips{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
-#memberStrip .mgroup:not(:first-child) .avatar-lg{width:60px;height:60px}
 /* 運営：1画面に収めるため、さらに少し詰める */
 #members .section-title{margin-bottom:var(--s2)}
 #members .section-intro{margin-bottom:var(--s3)}
 #memberStrip .avatar-lg{width:64px;height:64px}
 #memberStrip .mstrips{gap:var(--s2) var(--s3)}
 #members .strip-cta{margin-top:var(--s3)}
+
+/* 運営：円の位置を、グループが変わっても同じ列にそろえる（10列。コアは1〜7、メンバーは1〜6、Alumniは8〜10） */
+#memberStrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:0;row-gap:var(--s2)}
+#memberStrip .mgroup,#memberStrip .mstrips{display:contents}
+#memberStrip .mgroup-h{margin:var(--s3) 0 var(--s1)}
+#memberStrip .mg-core .mgroup-h{grid-column:1/-1;grid-row:1}
+#memberStrip .mg-core .mstrip{grid-row:2}
+#memberStrip .mg-other .mgroup-h{grid-column:1/7;grid-row:3}
+#memberStrip .mg-alumni .mgroup-h{grid-column:8/11;grid-row:3}
+#memberStrip .mg-other .mstrip,#memberStrip .mg-alumni .mstrip{grid-row:4}
+#memberStrip .mg-other .mstrip:nth-child(1){grid-column:1}
+#memberStrip .mg-other .mstrip:nth-child(2){grid-column:2}
+#memberStrip .mg-other .mstrip:nth-child(3){grid-column:3}
+#memberStrip .mg-other .mstrip:nth-child(4){grid-column:4}
+#memberStrip .mg-other .mstrip:nth-child(5){grid-column:5}
+#memberStrip .mg-other .mstrip:nth-child(6){grid-column:6}
+#memberStrip .mg-alumni .mstrip:nth-child(1){grid-column:8}
+#memberStrip .mg-alumni .mstrip:nth-child(2){grid-column:9}
+#memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:10}
+#memberStrip .avatar-lg,#memberStrip .mg-other .avatar-lg,#memberStrip .mg-alumni .avatar-lg{width:64px;height:64px}
+#memberStrip .mstrip-main{align-items:center}
+/* 理念：標語は1行 */
+#about .lede{white-space:nowrap;font-size:clamp(1.1rem,2.1vw,1.7rem)}
+/* 第○回の下に出すテーマ */
+.ev-theme,.frame-theme{font-family:var(--serif);color:var(--muted);margin:2px 0 var(--s2)}
+.hero-title{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+/* 発表プログラム */
+.prog-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
+.prog-list{list-style:none;margin:0;padding:0}
+.prog-list li{display:grid;gap:2px;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.prog-who{font-size:var(--f-xs);color:var(--muted)}
+.prog-empty{grid-column:1/-1;color:var(--muted);padding:var(--s5) 0;border-top:1px solid var(--ink)}
+@media(max-width:980px){.prog-cols{grid-template-columns:minmax(0,1fr)}}
+
+.hero-title{font-size:clamp(2rem,3.9vw,3.2rem);line-height:1.25}

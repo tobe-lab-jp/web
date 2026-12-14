@@ -79,7 +79,7 @@ function readData(){
     const d = date(e.date, w);
     const o = {
       id: autoId(e.id, 'event-' + (d || i + 1), w), type: str(e.type) || 'symposium', sort: str(e.sort) || d, tbd: !d,
-      place: bi(e.place), venue: bi(e.venue), venueUrl: url(e.venueUrl, w + ' 地図URL'), address: str(e.address), title: bi(e.title), desc: bi(e.desc), capacity: bi(e.capacity),
+      place: bi(e.place), venue: bi(e.venue), venueUrl: url(e.venueUrl, w + ' 地図URL'), address: str(e.address), title: bi(e.title), theme: bi(e.theme), desc: bi(e.desc), capacity: bi(e.capacity),
       program: (e.program || []).map(p => ({ time: str(p.time), title: bi(p.title), speaker: bi(p.speaker) })),
       photos: (e.photos || []).map(p => ({ src: image(p.src, w + ' 写真'), caption: bi(p.caption) })).filter(p => p.src),
       link: url(e.link, w + ' 申込URL'), linkLabel: bi(e.linkLabel)
@@ -116,6 +116,11 @@ function readData(){
       linkedin: url(c.linkedin, w + ' LinkedIn'), email: str(c.email), web: url(c.web, w + ' Web') } };
   });
 
+  const presentations = load('presentations').map((x, i) => {
+    const w = `発表 ${i+1}件目`; need(x.title, w + ' タイトル');
+    return { id: autoId(x.id, 'pres-' + (i + 1), w), group: str(x.group) || 'A', kind: str(x.kind) || 'research', title: bi(x.title), presenter: bi(x.presenter), affiliation: bi(x.affiliation), summary: bi(x.summary) };
+  });
+
   const sponsors = load('sponsors').map((x, i) => {
     const w = `協賛 ${i+1}件目`; need(x.name, w + ' 名称'); need(x.image, w + ' ロゴ画像');
     return { id: autoId(x.id, 'sponsor-' + (i + 1), w), tier: str(x.tier) || 'support', name: bi(x.name), role: bi(x.role), url: url(x.url, w + ' URL'), image: image(x.image, w) };
@@ -138,6 +143,7 @@ function readData(){
     'news.js': js(['NEWS_TAGS', labels.newsTags], ['NEWS', news]),
     'members.js': js(['MEMBER_GROUPS', labels.memberGroups], ['MEMBERS', members]),
     'activity.js': js(['ACTIVITIES', activity]),
+    'presentations.js': js(['PRESENTATIONS', presentations]),
     'sponsors.js': js(['SPONSORS', sponsors]) + fs.readFileSync(path.join(ROOT, 'sponsors-render.js'), 'utf8')
   };
 }

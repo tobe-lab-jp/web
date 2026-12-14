@@ -53,7 +53,7 @@
       ${dateBlock(e)}
       <div class="ev-body">
         <div class="ev-meta">${typeChip(e)}<span class="ev-place">${e.place ? t(e.place) : ''}${e.tbd || e.date ? ' ・ ' + whenText(e) : ''}</span></div>
-        <h3 class="ev-title">${t(e.title)}</h3>
+        <h3 class="ev-title">${t(e.title)}</h3>${has(e.theme) ? `<p class="ev-theme">${t(e.theme)}</p>` : ''}
         <p class="ev-desc">${t(e.desc)}</p>
         <div class="ev-links">${more}${reg}</div>
       </div>
@@ -192,7 +192,7 @@
       const parts = [has(m.country) ? t(m.country) : '', has(m.inst) ? t(m.inst) : ''].filter(Boolean);
       return parts.length ? parts.join('<span class="dot"> ・ </span>') : na;
     };
-    strip.innerHTML = splitGroups().map(g => `<div class="mgroup${g.list.length ? '' : ' mgroup-ph'}">
+    strip.innerHTML = splitGroups().map(g => `<div class="mgroup mg-${g.key}${g.list.length ? '' : ' mgroup-ph'}">
       <h3 class="mgroup-h">${t(GROUPS[g.key])}${g.list.length ? `<span class="mgroup-n">${g.list.length}</span>` : ''}</h3>
       ${g.list.length ? `<div class="mstrips">${g.list.map(m => `<div class="mstrip">
         <a class="mstrip-main" href="members.html">
@@ -228,7 +228,7 @@
       const status = isPast(e) ? b('終了','Ended') : (e.tbd ? b('開催予定・日程調整中','Planned · date TBA') : b('開催予定','Upcoming'));
       return `<article class="frame" id="${esc(e.id)}">
         <header class="frame-head"><span class="frame-no">${String(idx + 1).padStart(2, '0')}</span>
-          <div><p class="frame-status"><span>${status}</span></p><h2 class="frame-title">${t(e.title)}</h2>
+          <div><p class="frame-status"><span>${status}</span></p><h2 class="frame-title">${t(e.title)}</h2>${has(e.theme) ? `<p class="frame-theme">${t(e.theme)}</p>` : ''}
           <p class="frame-sub">${t(e.place)}${e.season || e.date ? ' ・ ' + whenText(e) : ''}</p></div></header>
         <div class="frame-grid">
           <div class="frame-info"><p class="frame-h" data-ja="開催概要" data-en="Overview">開催概要</p><table class="info"><tbody>${rows}</tbody></table>
@@ -332,6 +332,17 @@
     });
     if (scope.dataset.search){ const bx = $(scope.dataset.search); if (bx) bx.addEventListener('input', () => applyFilter(scope)); }
   });
+
+  // ---------- 発表プログラム ----------
+  const progBox = $('#programList');
+  if (progBox){
+    const P = (typeof PRESENTATIONS !== 'undefined') ? PRESENTATIONS : [];
+    const KIND = { research: { ja: '研究紹介', en: 'Research' }, art: { ja: 'アート展示', en: 'Art' } };
+    progBox.innerHTML = P.length ? ['A', 'B'].map(g => {
+      const list = P.filter(p => p.group === g);
+      return `<div class="prog-col"><h3 class="board-h">${b(g + 'グループ', 'Group ' + g)}</h3><ul class="prog-list">${list.map(p => `<li><span class="type-chip">${t(KIND[p.kind] || KIND.research)}</span><strong>${t(p.title)}</strong><span class="prog-who">${[has(p.presenter) ? t(p.presenter) : '', has(p.affiliation) ? t(p.affiliation) : ''].filter(Boolean).join(' ・ ')}</span></li>`).join('')}</ul></div>`;
+    }).join('') : `<p class="prog-empty">${b('発表の一覧は、応募の締切（12/25）のあと、決まり次第ここに掲載します。','The list of presentations will be posted here once the call closes (25 Dec).')}</p>`;
+  }
 
   // ---------- 今のとびらぼ（フェスティバル／オンライン交流会／発信と運営） ----------
   const board = $('#activityBoard');

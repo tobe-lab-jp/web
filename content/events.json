@@ -133,7 +133,11 @@
       "ja": "参加登録（Googleフォーム）",
       "en": "Register (Google Form)"
     },
-    "address": "Vermont 6, 1854 Leysin, Switzerland"
+    "address": "Vermont 6, 1854 Leysin, Switzerland",
+    "theme": {
+      "ja": "〜Open a Door, Discover a World.〜",
+      "en": "~Open a Door, Discover a World.~"
+    }
   },
   {
     "id": "germany-2027",
@@ -166,6 +170,10 @@
     "linkLabel": {
       "ja": "詳細はお問い合わせを",
       "en": "Contact us for details"
+    },
+    "theme": {
+      "ja": "〜守破離〜",
+      "en": "~Shu-Ha-Ri~"
     }
   }
 ]

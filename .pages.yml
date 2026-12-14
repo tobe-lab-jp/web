@@ -134,6 +134,75 @@ content:
       - name: id
         label: ID（空欄でよい）
         type: string
+  - name: presentations
+    label: 発表プログラム（研究紹介・アート展示）
+    type: file
+    path: content/presentations.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title.ja}'
+    fields:
+      - name: title
+        label: 発表タイトル
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+            required: true
+          - name: en
+            label: English
+            type: string
+      - name: presenter
+        label: 発表者
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: affiliation
+        label: 所属・留学先
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: kind
+        label: 種類
+        type: select
+        options:
+          values:
+            - name: research
+              label: 研究紹介
+            - name: art
+              label: アート展示
+      - name: group
+        label: グループ（当日の時間帯）
+        type: select
+        options:
+          values:
+            - name: A
+              label: Aグループ
+            - name: B
+              label: Bグループ
+      - name: summary
+        label: ひとこと説明（任意）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
   - name: news
     label: お知らせ
     type: file
@@ -209,6 +278,16 @@ content:
             label: 日本語
             type: string
             required: true
+          - name: en
+            label: English
+            type: string
+      - name: theme
+        label: テーマ（サブタイトル）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
           - name: en
             label: English
             type: string
