@@ -1,0 +1,35 @@
+name: Instagramの投稿を取り込む
+on:
+  schedule:
+    - cron: "37 2 * * *"   # 毎日1回（サイトの毎日の作り直しの前）
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fetch-instagram.js
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: 変わったときだけ、保存して、サイトを作り直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/instagram.json assets/images/posts
+          if git diff --cached --quiet; then
+            echo "変わりなし"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Instagramの投稿を更新（自動）"
+            git push
+            gh workflow run deploy.yml
+          fi
