@@ -492,3 +492,5 @@ body.search-open{overflow:hidden}
 .subnav a{text-decoration:underline;text-underline-offset:4px;color:var(--link)}
 .insta-grid li{min-width:0}
 .insta-grid .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+.insta-frame{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.insta-open{display:inline-block;margin-top:var(--s2);font-size:var(--f-s)}

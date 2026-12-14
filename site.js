@@ -269,20 +269,12 @@
     if (f && f.program) tt.innerHTML = `<table class="prog"><tbody>${f.program.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  // ---------- Instagram の投稿（先頭の3件）：Instagram の公式の埋め込みで表示 ----------
+  // ---------- Instagram の投稿（先頭の3件）：Instagram の埋め込み表示（iframe）を直接置く ----------
   const ig = $('#instaGrid');
   if (ig){
     const list = (typeof SITE !== 'undefined' && SITE.posts) ? SITE.posts.slice(0, 3) : [];
-    ig.innerHTML = list.map(p => `<li><blockquote class="instagram-media" data-instgrm-permalink="${esc(p.url)}" data-instgrm-version="14"><a href="${esc(p.url)}" target="_blank" rel="noopener">${b('Instagram で投稿を見る','View the post on Instagram')}</a></blockquote></li>`).join('');
+    ig.innerHTML = list.map(p => `<li><iframe class="insta-frame" src="${esc(p.url)}embed/" title="Instagram" loading="lazy" scrolling="no" allowtransparency="true" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="txt-link insta-open" href="${esc(p.url)}" target="_blank" rel="noopener">${b('Instagram で見る ↗','Open on Instagram ↗')}</a></li>`).join('');
     $('#instagram').hidden = !list.length;
-    if (list.length){
-      // 埋め込みの部品を1回だけ読み込み、投稿を差し替えたあとに必ず処理させる
-      const SRC = 'https://www.instagram.com/embed.js';
-      const run = () => { if (window.instgrm) window.instgrm.Embeds.process(); };
-      let sc = document.querySelector('script[src="' + SRC + '"]');
-      if (sc){ if (window.instgrm) run(); else sc.addEventListener('load', run); }
-      else { sc = document.createElement('script'); sc.async = true; sc.src = SRC; sc.addEventListener('load', run); document.body.appendChild(sc); }
-    }
   }
 
   // ---------- 会場の地図（イベントの会場・住所から作る） ----------

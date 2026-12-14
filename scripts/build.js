@@ -63,7 +63,7 @@ function readData(){
     const w = `インスタの投稿 ${i+1}件目`; need(p.url, w + ' 投稿のURL');
     const u = url(p.url, w + ' URL').replace(/instagram\.com\/[^/]+\/(p|reel|tv)\//, 'instagram.com/$1/');
     if (!/instagram\.com\/(p|reel|tv)\/[\w-]+/.test(u)) throw new Error(w + ' は投稿のURL（instagram.com/p/…）にしてください');
-    return { url: u };
+    return { url: u.split('?')[0].replace(/\/?$/, '/') };
   });
   const site = {
     posts,
