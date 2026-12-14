@@ -573,6 +573,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #members .strip-cta{margin-top:var(--s3)}
 
 /* 運営：円の位置を、グループが変わっても同じ列にそろえる（10列。コアは1〜7、メンバーは1〜6、Alumniは8〜10） */
+@media (min-width:1100px){
 #memberStrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:0;row-gap:var(--s2)}
 #memberStrip .mgroup,#memberStrip .mstrips{display:contents}
 #memberStrip .mgroup-h{margin:var(--s3) 0 var(--s1)}
@@ -592,6 +593,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:10}
 #memberStrip .avatar-lg,#memberStrip .mg-other .avatar-lg,#memberStrip .mg-alumni .avatar-lg{width:64px;height:64px}
 #memberStrip .mstrip-main{align-items:center}
+}
 /* 理念：標語は1行 */
 #about .lede{white-space:nowrap;font-size:clamp(1.1rem,2.1vw,1.7rem)}
 /* 第○回の下に出すテーマ */
@@ -614,6 +616,7 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #scenes .insta-card span{padding:var(--s2) var(--s3);font-size:var(--f-xs)}
 @media (max-width:720px){#scenes .insta-grid{grid-template-columns:none;grid-auto-columns:46%}}
 
+@media (min-width:1100px){
 #memberStrip{grid-template-columns:repeat(12,minmax(0,1fr))}
 #memberStrip .mg-other .mgroup-h{grid-column:1/9}
 #memberStrip .mg-alumni .mgroup-h{grid-column:10/13}
@@ -628,3 +631,13 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #memberStrip .mg-alumni .mstrip:nth-child(1){grid-column:10}
 #memberStrip .mg-alumni .mstrip:nth-child(2){grid-column:11}
 #memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:12}
+#memberStrip .mstrip-n{white-space:nowrap;font-size:.85rem}
+}
+
+
+/* 協力・協賛：1つずつ上下に並べる（ロゴが左、名前が右） */
+#sponsors .sponsor-grid{grid-template-columns:1fr;gap:var(--s3)}
+#sponsors .sponsor-item{flex-direction:row;align-items:center;gap:var(--s5)}
+#sponsors .sponsor-logo{flex:0 0 200px;height:88px;padding:var(--s3)}
+#sponsors .sponsor-name{margin:0;text-align:left;font-size:var(--f-s)}
+#sponsors .sponsor-tier + .sponsor-tier{margin-top:var(--s5)}
