@@ -496,3 +496,6 @@ body.search-open{overflow:hidden}
 .insta-open{display:inline-block;margin-top:var(--s2);font-size:var(--f-s)}
 .insta-profile{display:block;max-width:680px}
 .insta-profile .insta-frame{height:780px}
+.insta-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.insta-note p{margin:0}
+.insta-profile{max-width:none}

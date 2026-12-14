@@ -269,12 +269,12 @@
     if (f && f.program) tt.innerHTML = `<table class="prog"><tbody>${f.program.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  // ---------- Instagram：アカウントの埋め込み表示（最新の投稿が自動で並ぶ。入力は不要） ----------
+  // ---------- Instagram：埋め込みが安定して動かないため、当面は公式アカウントへの案内カード ----------
   const ig = $('#instaGrid');
   if (ig){
-    const acct = (typeof SITE !== 'undefined' && SITE.instagram) ? String(SITE.instagram).split('?')[0].replace(/\/?$/, '/') : '';
+    const acct = (typeof SITE !== 'undefined' && SITE.instagram) ? String(SITE.instagram) : '';
     ig.classList.add('insta-profile');
-    ig.innerHTML = acct ? `<li><iframe class="insta-frame" src="${esc(acct)}embed/" title="Instagram" loading="lazy" scrolling="no" allowtransparency="true" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="txt-link insta-open" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram で見る ↗','Open on Instagram ↗')}</a></li>` : '';
+    ig.innerHTML = acct ? `<li class="insta-note"><p>${b('最新の投稿・活動の様子は、Instagram でご覧いただけます。','Our latest posts and updates are on Instagram.')}</p><a class="btn btn-primary btn-sm" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram @tobe__lab を開く ↗','Open Instagram @tobe__lab ↗')}</a></li>` : '';
     $('#instagram').hidden = !acct;
   }
 
