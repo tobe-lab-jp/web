@@ -460,11 +460,13 @@ body.search-open{overflow:hidden}
 #newsHome .news-sum{display:none}
 #newsHome .news-feature-body,#newsHome .news-row{display:grid;grid-template-columns:12em minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:var(--s4) 0}
 #newsHome .news-meta,#newsHome h3,#newsHome h4{margin:0}
-#memberStrip .mstrips{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--s5) var(--s3)}
+#memberStrip .mstrips{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s3)}
 #memberStrip .mstrip{border:0;background:none;padding:0}
 #memberStrip .mstrip-main{padding:0}
 #memberStrip .mstrip-role,#memberStrip .mstrip-inst,#memberStrip .ci-row{display:none}
-#memberStrip .avatar-lg{width:96px;height:96px}
+#memberStrip .avatar-lg{width:72px;height:72px;margin-bottom:var(--s2)}
+#memberStrip .mgroup + .mgroup{margin-top:var(--s5)}
+#memberStrip .mgroup-h{margin-bottom:var(--s3)}
 #memberStrip .mstrip-n{font-weight:500;font-size:var(--f-s)}
 /* 最初の一回だけ、扉の絵がふわっと現れる */
 @keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -506,9 +508,6 @@ body.search-open{overflow:hidden}
 /* ホーム：1画面に1つの情報 */
 body[data-page="home"] main > .section{min-height:calc(100vh - var(--header-h,72px));min-height:calc(100svh - var(--header-h,72px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 body[data-page="home"] main > .section > .container{width:100%}
-html:has(body[data-page="home"]){scroll-snap-type:y proximity}
-body[data-page="home"] main > .section{scroll-snap-align:start}
-@media(prefers-reduced-motion:reduce){html:has(body[data-page="home"]){scroll-snap-type:none}}
 /* ホームの最初の画面：薄いヘッダー（メニューを隠す） */
 .site-header{transition:border-color .25s}
 .mnav{transition:opacity .25s}
@@ -529,3 +528,12 @@ body[data-page="home"] main > .section{scroll-snap-align:start}
 .board-body{min-width:0;flex:1}
 .board-body h4{margin-bottom:var(--s1)}
 .board-body .board-sum{-webkit-line-clamp:2;margin-bottom:var(--s2)}
+
+/* 1画面に収める：今のとびらぼ */
+.board-item{padding:var(--s3) 0}
+.board-thumb{flex:0 0 72px;height:90px}
+.board-thumb.is-default{background:#fff;border:1px solid var(--line)}
+.board-thumb.is-default img{padding:6px}
+.board-body h4{font-size:var(--f-s);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.board-body .board-sum{font-size:var(--f-xs);-webkit-line-clamp:1;margin-bottom:var(--s1)}
+.board-body .ev-link{font-size:var(--f-xs)}

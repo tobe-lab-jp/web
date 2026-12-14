@@ -217,99 +217,6 @@
     }
   },
   {
-    "core": true,
-    "name": {
-      "ja": "杉元 優介",
-      "en": "Yusuke Sugimoto"
-    },
-    "role": {
-      "ja": "渉外&技術",
-      "en": "External Relations & Technical"
-    },
-    "field": {
-      "ja": "建設ロボット",
-      "en": "Construction Robotics"
-    },
-    "country": {
-      "ja": "ドイツ",
-      "en": "Germany"
-    },
-    "inst": {
-      "ja": "シュトゥットガルト大学 ISYS",
-      "en": "University of Stuttgart, ISYS"
-    },
-    "photo": "assets/images/members/sugimoto.jpg",
-    "contact": {
-      "instagram": "https://www.instagram.com/yusuke.70/",
-      "facebook": "https://www.facebook.com/yusuke.70",
-      "linkedin": "https://www.linkedin.com/in/yusuke70",
-      "email": "japankksy99@gmail.com",
-      "web": ""
-    }
-  },
-  {
-    "core": true,
-    "name": {
-      "ja": "尾崎 倫斗",
-      "en": "Rinto Ozaki"
-    },
-    "role": {
-      "ja": "",
-      "en": ""
-    },
-    "field": {
-      "ja": "",
-      "en": ""
-    },
-    "country": {
-      "ja": "イタリア",
-      "en": "Italy"
-    },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
-    "photo": "",
-    "contact": {
-      "instagram": "",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
-    }
-  },
-  {
-    "core": true,
-    "name": {
-      "ja": "河瀬 なつみ",
-      "en": "Natsumi Kawase"
-    },
-    "role": {
-      "ja": "",
-      "en": ""
-    },
-    "field": {
-      "ja": "",
-      "en": ""
-    },
-    "country": {
-      "ja": "イタリア",
-      "en": "Italy"
-    },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
-    "photo": "",
-    "contact": {
-      "instagram": "https://www.instagram.com/14harinezumi/",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
-    }
-  },
-  {
     "core": false,
     "name": {
       "ja": "築地 夏海",
@@ -494,5 +401,101 @@
       "email": "g2420422@edu.cc.ocha.ac.jp",
       "web": ""
     }
+  },
+  {
+    "core": true,
+    "name": {
+      "ja": "杉元 優介",
+      "en": "Yusuke Sugimoto"
+    },
+    "role": {
+      "ja": "渉外&技術",
+      "en": "External Relations & Technical"
+    },
+    "field": {
+      "ja": "建設ロボット",
+      "en": "Construction Robotics"
+    },
+    "country": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "inst": {
+      "ja": "シュトゥットガルト大学 ISYS",
+      "en": "University of Stuttgart, ISYS"
+    },
+    "photo": "assets/images/members/sugimoto.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/yusuke.70/",
+      "facebook": "https://www.facebook.com/yusuke.70",
+      "linkedin": "https://www.linkedin.com/in/yusuke70",
+      "email": "japankksy99@gmail.com",
+      "web": ""
+    },
+    "alumni": true
+  },
+  {
+    "core": true,
+    "name": {
+      "ja": "尾崎 倫斗",
+      "en": "Rinto Ozaki"
+    },
+    "role": {
+      "ja": "",
+      "en": ""
+    },
+    "field": {
+      "ja": "",
+      "en": ""
+    },
+    "country": {
+      "ja": "イタリア",
+      "en": "Italy"
+    },
+    "inst": {
+      "ja": "",
+      "en": ""
+    },
+    "photo": "",
+    "contact": {
+      "instagram": "",
+      "facebook": "",
+      "linkedin": "",
+      "email": "",
+      "web": ""
+    },
+    "alumni": true
+  },
+  {
+    "core": true,
+    "name": {
+      "ja": "河瀬 なつみ",
+      "en": "Natsumi Kawase"
+    },
+    "role": {
+      "ja": "",
+      "en": ""
+    },
+    "field": {
+      "ja": "",
+      "en": ""
+    },
+    "country": {
+      "ja": "イタリア",
+      "en": "Italy"
+    },
+    "inst": {
+      "ja": "",
+      "en": ""
+    },
+    "photo": "",
+    "contact": {
+      "instagram": "https://www.instagram.com/14harinezumi/",
+      "facebook": "",
+      "linkedin": "",
+      "email": "",
+      "web": ""
+    },
+    "alumni": true
   }
 ]

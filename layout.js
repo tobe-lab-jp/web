@@ -16,10 +16,10 @@
   /* ---------- メニュー定義 ----------
      link: [日本語, 英語, リンク先]   form: "presentation" のときは Google フォームへ */
   const NAV = [
-    { ja:'とびらぼとは・運営', en:'About & Team', href:'index.html#about', key:'about' },
-    { ja:'とびフェス', en:'Festival', href:'index.html#research', key:'home' },
-    { ja:'活動', en:'Activities', href:'index.html#now', key:'activities' },
-    { ja:'協賛', en:'Sponsors', href:'index.html#sponsors', key:'sponsors' }
+    { ja:'About', en:'About', href:'index.html#about', key:'about' },
+    { ja:'Festival', en:'Festival', href:'index.html#research', key:'home' },
+    { ja:'Activities', en:'Activities', href:'index.html#now', key:'activities' },
+    { ja:'Support', en:'Support', href:'index.html#sponsors', key:'sponsors' }
   ];
 
   function linkHTML(l){
@@ -182,7 +182,7 @@
       const idx = [
         { g:['ページ','Pages'], ja:'今のとびらぼ（募集中・企画中）', en:'What’s on', url:'index.html#now', k:'募集中 企画中 過去 交流会 運営メンバー research file instagram open recruit' },
         { g:['ページ','Pages'], ja:'理念', en:'Philosophy', url:'index.html#about', k:'理念 philosophy to be lab 合言葉 keywords turn the key open the door' },
-        { g:['ページ','Pages'], ja:'活動', en:'Activities', url:'index.html#research', k:'活動 研究紹介 アート 文化体験 ワークショップ フェスティバル activities research art workshop festival' },
+        { g:['ページ','Pages'], ja:'Activities', en:'Activities', url:'index.html#research', k:'活動 研究紹介 アート 文化体験 ワークショップ フェスティバル activities research art workshop festival' },
         { g:['ページ','Pages'], ja:'活動記録', en:'Archive', url:'activities.html', k:'活動記録 写真 archive photos' },
         { g:['ページ','Pages'], ja:'イベント・締切カレンダー', en:'Events & deadlines', url:'events.html', k:'イベント 締切 カレンダー events deadlines calendar important dates' },
         { g:['ページ','Pages'], ja:'お知らせ', en:'News', url:'news.html', k:'お知らせ ニュース news' },

@@ -404,6 +404,9 @@ content:
       - name: core
         label: コアメンバー
         type: boolean
+      - name: alumni
+        label: Alumni（卒業・引退したメンバー。オンにするとAlumni欄に移ります）
+        type: boolean
       - name: role
         label: 役職
         type: object

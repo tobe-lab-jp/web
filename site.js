@@ -140,8 +140,9 @@
   const initialOf = m => (m.name.ja || '?').charAt(0);
   const avatarOf = (m, cls) => m.photo ? `<img class="avatar ${cls || ''}" src="${esc(m.photo)}" alt="">` : `<span class="avatar avatar-i ${cls || ''}" aria-hidden="true">${initialOf(m)}</span>`;
   const splitGroups = () => [
-    { key: 'core',  list: MB.filter(m => m.core !== false) },
-    { key: 'other', list: MB.filter(m => m.core === false) }
+    { key: 'core',  list: MB.filter(m => !m.alumni && m.core !== false) },
+    { key: 'other', list: MB.filter(m => !m.alumni && m.core === false) },
+    { key: 'alumni', list: MB.filter(m => m.alumni) }
   ].filter(g => g.list.length || g.key === 'other');   // 「メンバー」の枠は、空でも見せる
   // 空の枠（参加してくれた方が入る場所）
   const placeholders = () => `<div class="mstrips">${Array.from({ length: 3 }, () => `<div class="mstrip mstrip-ph">
@@ -378,7 +379,8 @@
       ['ongoing','企画中・継続中','In progress','準備中の企画はありません。','Nothing in progress.'],
       ['done','これまで','So far','まだありません。','Nothing yet.']].map(([s, ja, en, nja, nen]) => {
         let list = ACTIVITIES.filter(a => stateOf(a) === s);
-        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 3);
+        if (s === 'done') list = list.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+        list = list.slice(0, 3);   // 1画面に収めるため、各列3件まで
         return `<div class="board-col board-${s}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(a => card(a, s)).join('')}</ul>` : `<p class="board-empty">${b(nja, nen)}</p>`}</div>`;
       }).join('');
   }
