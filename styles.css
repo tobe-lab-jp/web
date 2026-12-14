@@ -676,3 +676,5 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 }
 #memberStrip .mg-presenter .mgroup-h{border:0;padding-bottom:0;margin-bottom:0}
 #memberStrip .mg-presenter .prog-empty{padding:0;border:0}
+/* 理念の標語：英語は長いので折り返す（日本語は1行のまま） */
+body[data-lang="en"] #about .lede{white-space:normal;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5}
