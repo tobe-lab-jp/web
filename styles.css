@@ -669,3 +669,10 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
   #memberStrip .mg-presenter .mstrip:nth-child(11){grid-column:11}
   #memberStrip .mg-presenter .mstrip:nth-child(12){grid-column:12}
 }
+
+/* 発表者が空のときの一文（トップの運営） */
+@media (min-width:1100px){
+  #memberStrip .mg-presenter .prog-empty{grid-column:1/9;grid-row:6;margin:0;font-size:var(--f-s)}
+}
+#memberStrip .mg-presenter .mgroup-h{border:0;padding-bottom:0;margin-bottom:0}
+#memberStrip .mg-presenter .prog-empty{padding:0;border:0}

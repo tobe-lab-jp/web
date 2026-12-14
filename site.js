@@ -196,7 +196,7 @@
       const parts = [has(m.country) ? t(m.country) : '', has(m.inst) ? t(m.inst) : ''].filter(Boolean);
       return parts.length ? parts.join('<span class="dot"> ・ </span>') : na;
     };
-    strip.innerHTML = splitGroups().filter(g => g.list.length || g.key !== 'presenter').map(g => `<div class="mgroup mg-${g.key}${g.list.length ? '' : ' mgroup-ph'}">
+    strip.innerHTML = splitGroups().map(g => `<div class="mgroup mg-${g.key}${g.list.length ? '' : ' mgroup-ph'}">
       <h3 class="mgroup-h">${t(GROUPS[g.key])}${g.list.length ? `<span class="mgroup-n">${g.list.length}</span>` : ''}</h3>
       ${g.list.length ? `<div class="mstrips">${g.list.map(m => `<div class="mstrip">
         <a class="mstrip-main" href="members.html">
@@ -206,7 +206,7 @@
           <span class="mstrip-inst">${line(m)}</span>
         </a>
         ${showHomeIcons ? contactIcons(m.contact) : ''}
-      </div>`).join('')}</div>` : placeholders()}</div>`).join('');
+      </div>`).join('')}</div>` : emptyBody(g)}</div>`).join('');
   }
 
   // ---------- 活動記録ページ（開催ごとの枠） ----------
