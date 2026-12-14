@@ -17,7 +17,11 @@
       "ja": "募集内容を見る",
       "en": "See how to take part"
     },
-    "image": ""
+    "image": "assets/images/posts/ig-DgdrNkvAgHH.jpg",
+    "short": {
+      "ja": "参加は当日の飛び入りもOK",
+      "en": "Walk-ins welcome"
+    }
   },
   {
     "id": "act-team",
@@ -37,7 +41,11 @@
       "ja": "Instagram を見る",
       "en": "See Instagram"
     },
-    "image": ""
+    "image": "assets/images/posts/recruit-1121.jpg",
+    "short": {
+      "ja": "広報・技術・イベントなど",
+      "en": "PR, tech, events and more"
+    }
   },
   {
     "id": "act-rf-join",
@@ -57,7 +65,11 @@
       "ja": "Instagram の投稿を見る",
       "en": "See the Instagram post"
     },
-    "image": ""
+    "image": "assets/images/posts/ig-DgiCsdxAjtX.jpg",
+    "short": {
+      "ja": "留学先での「今」を紹介",
+      "en": "Share your life abroad"
+    }
   },
   {
     "id": "act-fes",
@@ -77,7 +89,11 @@
       "ja": "開催概要を見る",
       "en": "About the festival"
     },
-    "image": ""
+    "image": "assets/images/festival/flyer.jpg",
+    "short": {
+      "ja": "スイス・レザン ／ 参加無料",
+      "en": "Leysin, Switzerland · Free"
+    }
   },
   {
     "id": "act-fes2",
@@ -101,7 +117,11 @@
       "ja": "開催概要を見る",
       "en": "About the festival"
     },
-    "image": ""
+    "image": "",
+    "short": {
+      "ja": "ドイツ・ベルリン",
+      "en": "Berlin, Germany"
+    }
   },
   {
     "id": "act-rf",
@@ -121,7 +141,11 @@
       "ja": "Instagram で読む",
       "en": "Read on Instagram"
     },
-    "image": ""
+    "image": "assets/images/posts/ig-Dg0sGB8nCAP.jpg",
+    "short": {
+      "ja": "Vol.12 まで公開中",
+      "en": "12 volumes so far"
+    }
   },
   {
     "id": "act-online-1123",
@@ -141,7 +165,11 @@
       "ja": "Instagram を見る",
       "en": "See Instagram"
     },
-    "image": ""
+    "image": "assets/images/posts/online-1123.jpg",
+    "short": {
+      "ja": "Zoom ／ お題はルーレットで",
+      "en": "Zoom · topics by roulette"
+    }
   },
   {
     "id": "act-online-1122",
@@ -161,7 +189,11 @@
       "ja": "Instagram を見る",
       "en": "See Instagram"
     },
-    "image": ""
+    "image": "assets/images/posts/online-1122.jpg",
+    "short": {
+      "ja": "Zoom ／ 近況を持ち寄る",
+      "en": "Zoom · share your news"
+    }
   },
   {
     "id": "act-online-1109",
@@ -181,6 +213,10 @@
       "ja": "Instagram を見る",
       "en": "See Instagram"
     },
-    "image": ""
+    "image": "",
+    "short": {
+      "ja": "Zoom ／ まったり雑談",
+      "en": "Zoom · a relaxed chat"
+    }
   }
 ]

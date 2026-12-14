@@ -43,6 +43,16 @@ content:
         label: 締切日・開催日
         type: date
         description: この日を過ぎると自動で「これまで」に移ります
+      - name: short
+        label: ひとこと（トップに表示・20文字くらい）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
       - name: when
         label: 日付の表示（任意）
         type: object
@@ -65,7 +75,7 @@ content:
             label: English
             type: text
       - name: image
-        label: 告知画像（任意）
+        label: サムネイル画像（任意・無いときはドアの絵）
         type: image
         options:
           path: assets/images/posts

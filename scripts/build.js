@@ -131,7 +131,7 @@ function readData(){
   const activity = uniqueIds(load('activity').map((x, i) => {
     const w = `募集・企画 ${i+1}件目`; need(x.title, w + ' タイトル');
     const o = { id: autoId(x.id, 'act-' + (i + 1), w), state: str(x.state) || 'ongoing', date: date(x.date, w), until: date(x.until, w),
-      title: bi(x.title), summary: bi(x.summary), when: bi(x.when), image: image(x.image, w), link: str(x.link), linkLabel: bi(x.linkLabel) };
+      title: bi(x.title), summary: bi(x.summary), short: bi(x.short), when: bi(x.when), image: image(x.image, w), link: str(x.link), linkLabel: bi(x.linkLabel) };
     if (o.link && /^\s*(javascript|data):/i.test(o.link)) errors.push(`${w}: リンクが不正です`);
     if (o.link && !filled(o.linkLabel)) o.linkLabel = { ja: 'くわしく見る', en: 'Read more' };
     return o;

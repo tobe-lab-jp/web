@@ -370,7 +370,9 @@
         : s === 'open' ? (a.until ? b('締切 ' + md(a.until), 'Reply by ' + md(a.until)) : '')
         : (has(a.when) ? t(a.when) : (a.until ? b('開催 ' + md(a.until), 'On ' + md(a.until)) : ''));
       const ext = /^https?:/.test(a.link);
-      return `<li class="board-item">${when ? `<p class="board-when">${when}</p>` : ''}${a.image ? `<a class="board-img" href="${esc(a.image)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${esc(a.title.ja)}の告知画像" loading="lazy"></a>` : ''}<h4>${t(a.title)}</h4>${a.summary && a.summary.ja ? `<p class="board-sum">${t(a.summary)}</p>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</li>`;
+      const sub = has(a.short) ? a.short : a.summary;
+      const thumb = a.image || 'assets/images/festival/door.png';
+      return `<li class="board-item"><span class="board-thumb${a.image ? '' : ' is-default'}"><img src="${esc(thumb)}" alt="" loading="lazy"></span><div class="board-body">${when ? `<p class="board-when">${when}</p>` : ''}<h4>${t(a.title)}</h4>${sub && sub.ja ? `<p class="board-sum">${t(sub)}</p>` : ''}${a.link ? `<a class="ev-link" href="${esc(a.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t(a.linkLabel)} →</a>` : ''}</div></li>`;
     };
     board.innerHTML = [['open','募集中','Open now','いまは募集していません。','Nothing is open right now.'],
       ['ongoing','企画中・継続中','In progress','準備中の企画はありません。','Nothing in progress.'],

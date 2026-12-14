@@ -16,9 +16,9 @@
   /* ---------- メニュー定義 ----------
      link: [日本語, 英語, リンク先]   form: "presentation" のときは Google フォームへ */
   const NAV = [
-    { ja:'フェスティバル', en:'Festival', href:'index.html#festival', key:'home' },
+    { ja:'とびらぼとは・運営', en:'About & Team', href:'index.html#about', key:'about' },
+    { ja:'とびフェス', en:'Festival', href:'index.html#research', key:'home' },
     { ja:'活動', en:'Activities', href:'index.html#now', key:'activities' },
-    { ja:'メンバー', en:'Members', href:'index.html#members', key:'about' },
     { ja:'協賛', en:'Sponsors', href:'index.html#sponsors', key:'sponsors' }
   ];
 
@@ -66,7 +66,7 @@
   <div class="container footer-inner footer-4">
     <div class="footer-brand">
       <span class="brand-wordmark">To&nbsp;be.<span class="brand-lab"> Lab</span></span>
-      <p class="footer-tagline">${b('海外で学ぶ派遣留学生が集う、あたたかな場所。ヨーロッパで、研究と文化をひらく。','A welcoming hub for Japanese students abroad, opening research and culture in Europe.')}</p>
+      <p class="footer-tagline">${b('海外で学ぶ派遣留学生が集う、あたたかな場所。<br>ヨーロッパで、研究と文化をひらく。','A welcoming hub for Japanese students abroad, opening research and culture in Europe.')}</p>
     </div>
     <div class="footer-links">
       <p class="footer-h">${b('ページ','Pages')}</p>
@@ -106,7 +106,7 @@
       <div><p class="footer-h">${b('よく見られているページ','Most viewed')}</p>
         <a href="index.html#about">${b('理念','Philosophy')}</a>
         <a href="events.html">${b('イベント・締切','Events & deadlines')}</a>
-        <a href="members.html">${b('運営メンバー','Committee')}</a></div>
+        <a href="members.html">${b('運営','Team')}</a></div>
       <div><p class="footer-h">${b('注目','Featured')}</p>
         <a href="activities.html#switzerland-2026">${b('スイス開催（第1回）','Switzerland (1st)')}</a>
         <a href="news.html">${b('お知らせ一覧','All news')}</a>
@@ -180,13 +180,13 @@
     // 検索の対象（ページ・イベント・お知らせ・メンバー）
     function buildIndex(){
       const idx = [
-        { g:['ページ','Pages'], ja:'いまのとびらぼ（募集中・企画中）', en:'What’s on', url:'index.html#now', k:'募集中 企画中 過去 交流会 運営メンバー research file instagram open recruit' },
+        { g:['ページ','Pages'], ja:'今のとびらぼ（募集中・企画中）', en:'What’s on', url:'index.html#now', k:'募集中 企画中 過去 交流会 運営メンバー research file instagram open recruit' },
         { g:['ページ','Pages'], ja:'理念', en:'Philosophy', url:'index.html#about', k:'理念 philosophy to be lab 合言葉 keywords turn the key open the door' },
         { g:['ページ','Pages'], ja:'活動', en:'Activities', url:'index.html#research', k:'活動 研究紹介 アート 文化体験 ワークショップ フェスティバル activities research art workshop festival' },
         { g:['ページ','Pages'], ja:'活動記録', en:'Archive', url:'activities.html', k:'活動記録 写真 archive photos' },
         { g:['ページ','Pages'], ja:'イベント・締切カレンダー', en:'Events & deadlines', url:'events.html', k:'イベント 締切 カレンダー events deadlines calendar important dates' },
         { g:['ページ','Pages'], ja:'お知らせ', en:'News', url:'news.html', k:'お知らせ ニュース news' },
-        { g:['ページ','Pages'], ja:'運営メンバー', en:'Organizing committee', url:'members.html', k:'メンバー 運営 committee members' },
+        { g:['ページ','Pages'], ja:'運営', en:'Organizing team', url:'members.html', k:'メンバー 運営 committee members' },
         { g:['ページ','Pages'], ja:'協賛・パートナー', en:'Sponsors & Partners', url:'index.html#sponsors', k:'協賛 スポンサー パートナー sponsor partner' },
         { g:['ページ','Pages'], ja:'発表に応募する', en:'Apply to present', url:'index.html#get-involved', k:'応募 発表 フォーム call for presentations apply' },
         { g:['ページ','Pages'], ja:'参加登録・スタッフ応募', en:'Register or apply as staff', url:'index.html#get-involved', k:'応募 参加 登録 スタッフ register visitor staff apply' },

@@ -95,37 +95,6 @@
   {
     "core": true,
     "name": {
-      "ja": "杉元 優介",
-      "en": "Yusuke Sugimoto"
-    },
-    "role": {
-      "ja": "渉外&技術",
-      "en": "External Relations & Technical"
-    },
-    "field": {
-      "ja": "建設ロボット",
-      "en": "Construction Robotics"
-    },
-    "country": {
-      "ja": "ドイツ",
-      "en": "Germany"
-    },
-    "inst": {
-      "ja": "シュトゥットガルト大学 ISYS",
-      "en": "University of Stuttgart, ISYS"
-    },
-    "photo": "assets/images/members/sugimoto.jpg",
-    "contact": {
-      "instagram": "https://www.instagram.com/yusuke.70/",
-      "facebook": "https://www.facebook.com/yusuke.70",
-      "linkedin": "https://www.linkedin.com/in/yusuke70",
-      "email": "japankksy99@gmail.com",
-      "web": ""
-    }
-  },
-  {
-    "core": true,
-    "name": {
       "ja": "三浦 凜々香",
       "en": "Ririka Miura"
     },
@@ -219,6 +188,68 @@
   {
     "core": true,
     "name": {
+      "ja": "中平 広美",
+      "en": "Hiromi Nakadaira"
+    },
+    "role": {
+      "ja": "総務",
+      "en": "General Affairs"
+    },
+    "field": {
+      "ja": "心理学",
+      "en": "Psychology"
+    },
+    "country": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "inst": {
+      "ja": "ライプツィヒ大学",
+      "en": "Leipzig University"
+    },
+    "photo": "assets/images/members/Nakadaira.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/hirominakadaira_0928?srtk=MTQwMDQyYmdyM2NkOA==",
+      "facebook": "https://www.facebook.com/share/198Ad8H8fo/",
+      "linkedin": "https://www.linkedin.com/in/hiromi-n-857935392?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "email": "hiromunomonnta2@gmail.com",
+      "web": ""
+    }
+  },
+  {
+    "core": true,
+    "name": {
+      "ja": "杉元 優介",
+      "en": "Yusuke Sugimoto"
+    },
+    "role": {
+      "ja": "渉外&技術",
+      "en": "External Relations & Technical"
+    },
+    "field": {
+      "ja": "建設ロボット",
+      "en": "Construction Robotics"
+    },
+    "country": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "inst": {
+      "ja": "シュトゥットガルト大学 ISYS",
+      "en": "University of Stuttgart, ISYS"
+    },
+    "photo": "assets/images/members/sugimoto.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/yusuke.70/",
+      "facebook": "https://www.facebook.com/yusuke.70",
+      "linkedin": "https://www.linkedin.com/in/yusuke70",
+      "email": "japankksy99@gmail.com",
+      "web": ""
+    }
+  },
+  {
+    "core": true,
+    "name": {
       "ja": "尾崎 倫斗",
       "en": "Rinto Ozaki"
     },
@@ -275,37 +306,6 @@
       "facebook": "",
       "linkedin": "",
       "email": "",
-      "web": ""
-    }
-  },
-  {
-    "core": false,
-    "name": {
-      "ja": "中平 広美",
-      "en": "Hiromi Nakadaira"
-    },
-    "role": {
-      "ja": "総務",
-      "en": "General Affairs"
-    },
-    "field": {
-      "ja": "心理学",
-      "en": "Psychology"
-    },
-    "country": {
-      "ja": "ドイツ",
-      "en": "Germany"
-    },
-    "inst": {
-      "ja": "ライプツィヒ大学",
-      "en": "Leipzig University"
-    },
-    "photo": "assets/images/members/Nakadaira.jpg",
-    "contact": {
-      "instagram": "https://www.instagram.com/hirominakadaira_0928?srtk=MTQwMDQyYmdyM2NkOA==",
-      "facebook": "https://www.facebook.com/share/198Ad8H8fo/",
-      "linkedin": "https://www.linkedin.com/in/hiromi-n-857935392?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      "email": "hiromunomonnta2@gmail.com",
       "web": ""
     }
   },
