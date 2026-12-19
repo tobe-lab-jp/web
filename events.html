@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>イベント予定と締切｜とびらぼ（To be. Lab）</title>
-<meta name="description" content="とびらぼ（To be. Lab）の開催予定と締切。2027年2月27日のスイスでのフェスティバルの参加・発表・スタッフ申込はこちら。">
+<!-- description と og:description は、公開時にトップのイベントの日付・場所から自動で書き換わります -->
+<meta name="description" content="とびらぼ（To be. Lab）の開催予定と締切の一覧です。">
 <link rel="canonical" href="https://tobe-lab-jp.github.io/web/events.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="とびらぼ（To be. Lab）">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="イベント予定と締切｜とびらぼ（To be. Lab）">
-<meta property="og:description" content="とびらぼ（To be. Lab）の開催予定と締切。2027年2月27日のスイスでのフェスティバルの参加・発表・スタッフ申込はこちら。">
+<meta property="og:description" content="とびらぼ（To be. Lab）の開催予定と締切の一覧です。">
 <meta property="og:url" content="https://tobe-lab-jp.github.io/web/events.html">
 <meta property="og:image" content="https://tobe-lab-jp.github.io/web/assets/images/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -64,17 +65,19 @@
       <table class="info info-dates" id="datesTable"></table>
     </div>
 
+    <!-- 回答期限は content/deadlines.json から自動で入ります（過ぎたら消えます） -->
+    <p class="roles-due" id="rolesDue"></p>
     <div class="cta-grid cta-grid-after">
       <article class="cta-card cta-y">
-        <h3 data-ja="参加者（回答期限 12/25・当日参加も歓迎）" data-en="Visitors (reply by 25 Dec; walk-ins welcome)">参加者（回答期限 12/25・当日参加も歓迎）</h3>
+        <h3 data-ja="参加者（当日参加も歓迎）" data-en="Visitors (walk-ins welcome)">参加者（当日参加も歓迎）</h3>
         <a class="btn btn-primary btn-sm" data-form="participant" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="参加登録する（Googleフォーム）" data-en="Register (Google Form)">参加登録する（Googleフォーム）</a>
       </article>
       <article class="cta-card cta-p">
-        <h3 data-ja="発表者（回答期限 12/25）" data-en="Presenters (reply by 25 Dec)">発表者（回答期限 12/25）</h3>
+        <h3 data-ja="発表者" data-en="Presenters">発表者</h3>
         <a class="btn btn-primary btn-sm" data-form="presentation" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="発表に応募する（Googleフォーム）" data-en="Apply to present (Google Form)">発表に応募する（Googleフォーム）</a>
       </article>
       <article class="cta-card cta-g">
-        <h3 data-ja="当日スタッフ・事前運営（回答期限 12/25）" data-en="Staff and planning (reply by 25 Dec)">当日スタッフ・事前運営（回答期限 12/25）</h3>
+        <h3 data-ja="当日スタッフ・事前運営" data-en="Staff and planning">当日スタッフ・事前運営</h3>
         <a class="btn btn-primary btn-sm" data-form="staff" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="スタッフに応募する（Googleフォーム）" data-en="Apply as staff (Google Form)">スタッフに応募する（Googleフォーム）</a>
       </article>
     </div>

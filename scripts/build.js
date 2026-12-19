@@ -68,6 +68,7 @@ function readData(){
   const site = {
     posts,
     email: str(s.email), instagram: url(s.instagram, 'サイト設定 Instagram'), facebook: url(s.facebook, 'サイト設定 Facebook'),
+    featured: str(s.featured),
     showEmptyContactIcons: !!s.showEmptyContactIcons, showContactOnHome: s.showContactOnHome !== false,
     gallery: gallery.filter(g => g.home).map(({ src, ja, en }) => ({ src, ja, en })),
     galleryAll: gallery.filter(g => g.src).map(({ src, ja, en }) => ({ src, ja, en })),
@@ -82,13 +83,21 @@ function readData(){
       place: bi(e.place), venue: bi(e.venue), venueUrl: url(e.venueUrl, w + ' 地図URL'), address: str(e.address), title: bi(e.title), theme: bi(e.theme), desc: bi(e.desc), capacity: bi(e.capacity),
       program: (e.program || []).map(p => ({ time: str(p.time), title: bi(p.title), speaker: bi(p.speaker) })),
       photos: (e.photos || []).map(p => ({ src: image(p.src, w + ' 写真'), caption: bi(p.caption) })).filter(p => p.src),
-      link: url(e.link, w + ' 申込URL'), linkLabel: bi(e.linkLabel)
+      link: url(e.link, w + ' 申込URL'), linkLabel: bi(e.linkLabel),
+      // トップに出すときに使う項目（冒頭・開催概要・前後の予定）
+      heroTitle: bi(e.heroTitle), lead: bi(e.lead), venueShort: bi(e.venueShort), fee: bi(e.fee), note: bi(e.note),
+      flyer: image(e.flyer, w + ' フライヤー'),
+      stats: (e.stats || []).map(x => ({ big: str(x.big), unit: str(x.unit), label: bi(x.label) })).filter(x => x.big),
+      around: (e.around || []).map(x => ({ when: str(x.when), text: bi(x.text) })).filter(x => x.when || filled(x.text)),
+      aroundNote: bi(e.aroundNote)
     };
     if (d){ o.date = d; o.time = str(e.time); }
     if (filled(bi(e.season))) o.season = bi(e.season);
     if (o.link && !filled(o.linkLabel)) o.linkLabel = { ja: '詳細・申込', en: 'Details' };
     return o;
   }), 'イベント');
+  if (site.featured && !events.some(e => e.id === site.featured))
+    errors.push(`サイト設定 トップに出すイベントのID「${site.featured}」のイベントがありません（空欄なら自動で選びます）`);
 
   const deadlines = load('deadlines').map((e, i) => {
     const w = `締切 ${i+1}件目`; need(e.title, w + ' タイトル');
@@ -135,6 +144,26 @@ function readData(){
     return o;
   }), '募集・企画');
 
+  // トップページの文章（3つの扉・参加する・理念・検索結果に出る説明）
+  const h = load('home', false);
+  const COLORS = ['y', 'p', 'b'];
+  const color = (v, where) => { const c = str(v) || 'y'; if (!COLORS.includes(c)) errors.push(`${where}: 色は y / p / b のどれかです（入力値: ${c}）`); return c; };
+  const home = {
+    seo: { title: str(h.seo && h.seo.title), description: str(h.seo && h.seo.description) },
+    doors: (h.doors || []).map((d, i) => {
+      const w = `トップ 3つの扉 ${i+1}件目`; need(d.title, w + ' 見出し');
+      return { id: d.id ? autoId(d.id, '', w) : '', color: color(d.color, w), image: image(d.image, w + ' 画像'), title: bi(d.title), text: bi(d.text) };
+    }),
+    doorsNote: bi(h.doorsNote),
+    roles: (h.roles || []).map((r, i) => {
+      const w = `トップ 参加する ${i+1}件目`; need(r.title, w + ' 見出し');
+      const form = str(r.form);
+      if (form && !(form in site.forms)) errors.push(`${w}: フォームの種類「${form}」はありません（participant / presentation / staff / member）`);
+      return { color: color(r.color, w), form, title: bi(r.title), short: bi(r.short), button: bi(r.button), more: bi(r.more) };
+    }),
+    about: { lede: bi(h.about && h.about.lede), sub: bi(h.about && h.about.sub), body: ((h.about && h.about.body) || []).map(bi).filter(filled) }
+  };
+
   const js = (...pairs) => '/* 自動生成。編集は content/ の JSON か Pages CMS で */\n' +
     pairs.map(([n, v]) => `const ${n} = ${JSON.stringify(v, null, 2)};`).join('\n') + '\n';
   return {
@@ -144,6 +173,7 @@ function readData(){
     'members.js': js(['MEMBER_GROUPS', labels.memberGroups], ['MEMBERS', members]),
     'activity.js': js(['ACTIVITIES', activity]),
     'presentations.js': js(['PRESENTATIONS', presentations]),
+    'home.js': js(['HOME', home]),
     'sponsors.js': js(['SPONSORS', sponsors]) + fs.readFileSync(path.join(ROOT, 'sponsors-render.js'), 'utf8')
   };
 }
@@ -215,6 +245,13 @@ async function prerender(file){
   if (file === 'index.html'){
     const ld = doc.createElement('script'); ld.type = 'application/ld+json'; ld.textContent = structuredData();
     doc.head.appendChild(ld);
+    // 検索結果・SNS に出るタイトルと説明（content/home.json の seo。空なら HTML のまま）
+    // const で作った HOME は window のプロパティにならないので、同じ実行環境の中で読む
+    const seo = new vm.Script('typeof HOME !== "undefined" && HOME.seo || {}').runInContext(ctx);
+    const setMeta = (sel, v) => { const m = doc.querySelector(sel); if (m && v) m.setAttribute('content', v); };
+    if (seo.title){ doc.title = seo.title; setMeta('meta[property="og:title"]', seo.title); }
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:description"]', seo.description);
   }
   fs.writeFileSync(path.join(OUT, file), dom.serialize() + '\n');
   window.close();

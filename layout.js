@@ -11,7 +11,9 @@
   const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
   const b = (ja, en) => `<span data-ja="${esc(ja)}" data-en="${esc(en)}">${ja}</span>`;
 
-  const SPONSOR_MAIL = 'mailto:tobe.lab.jp@gmail.com?subject=%E5%8D%94%E8%B3%9B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%20%2F%20About%20sponsorship';
+  // メールアドレスと Instagram のアカウント名は、content/site.json（サイト設定）から
+  const SPONSOR_MAIL = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('協賛について / About sponsorship');
+  const IG_HANDLE = (String(S.instagram || '').match(/instagram\.com\/([^/?#]+)/) || [])[1] || '';
 
   /* ---------- メニュー定義 ----------
      link: [日本語, 英語, リンク先]   form: "presentation" のときは Google フォームへ */
@@ -72,7 +74,7 @@
     <div class="footer-links">
       <p class="footer-h">${b('連絡先','Contact')}</p>
       <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>
-      <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram @tobe__lab</a>
+      <a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram${IG_HANDLE ? ' @' + esc(IG_HANDLE) : ''}</a>
       <a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
@@ -97,7 +99,7 @@
         <a href="events.html">${b('イベント・締切','Events & deadlines')}</a>
         <a href="members.html">${b('運営','Team')}</a></div>
       <div><p class="footer-h">${b('注目','Featured')}</p>
-        <a href="activities.html#switzerland-2026">${b('スイス開催（第1回）','Switzerland (1st)')}</a>
+        <a href="index.html#festival">${b('フェスティバル','Festival')}</a>
         <a href="news.html">${b('お知らせ一覧','All news')}</a>
         <a href="index.html#sponsors">${b('協賛・パートナー','Sponsors & Partners')}</a></div>
     </div>

@@ -428,6 +428,113 @@ content:
               - name: en
                 label: English
                 type: string
+      # ----- ここから下は、トップページに出すイベントのときに使う項目 -----
+      - name: heroTitle
+        label: 【トップ冒頭】題字（改行できます。空ならタイトル）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: lead
+        label: 【トップ冒頭】ひとこと説明
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: venueShort
+        label: 【トップ冒頭】会場の短い表記（空なら「会場」）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: fee
+        label: 【トップ冒頭】参加費（例 参加費無料）
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: stats
+        label: 【開催概要】大きな数字（日付の欄は自動で先頭に入ります）
+        type: object
+        list: true
+        fields:
+          - name: big
+            label: 大きく出す文字（例 80、Leysin）
+            type: string
+          - name: unit
+            label: 小さく添える単位（例 CHF。任意）
+            type: string
+          - name: label
+            label: 下の説明
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+      - name: note
+        label: 【開催概要】補足の一文
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: flyer
+        label: 【開催概要】フライヤー画像（任意）
+        type: image
+        options:
+          path: assets/images/festival
+          categories:
+            - image
+      - name: around
+        label: 【当日の流れ】前後の予定
+        type: object
+        list: true
+        fields:
+          - name: when
+            label: 日付（例 2.26 FRI）
+            type: string
+          - name: text
+            label: 内容
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: text
+              - name: en
+                label: English
+                type: text
+      - name: aroundNote
+        label: 【当日の流れ】前後の予定の注記
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
       - name: id
         label: ID（空欄でよい）
         type: string
@@ -491,6 +598,7 @@ content:
       - name: related
         label: 関連イベントのID
         type: string
+        description: トップに出しているイベントのID（例 switzerland-2026）を入れると、「参加する」の上に「回答期限：…」として出ます。日付を過ぎると自動で消えます
       - name: id
         label: ID（空欄でよい）
         type: string
@@ -673,6 +781,185 @@ content:
       - name: home
         label: トップページにも出す
         type: boolean
+  - name: home
+    label: トップページの文章（3つの扉・参加する・理念）
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: seo
+        label: 検索結果・SNSに出るタイトルと説明
+        type: object
+        fields:
+          - name: title
+            label: タイトル
+            type: string
+          - name: description
+            label: 説明（120字くらいまで）
+            type: text
+      - name: doors
+        label: 3つの扉
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 見出し
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+                required: true
+              - name: en
+                label: English
+                type: string
+          - name: text
+            label: 説明
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: text
+              - name: en
+                label: English
+                type: text
+          - name: image
+            label: イラスト
+            type: image
+            options:
+              path: assets/images
+              categories:
+                - image
+          - name: color
+            label: 下線の色
+            type: select
+            options:
+              values:
+                - name: y
+                  label: 黄
+                - name: p
+                  label: ピンク
+                - name: b
+                  label: 青
+          - name: id
+            label: ID（空欄でよい）
+            type: string
+            description: ページ内リンク用。既存の値（poster / art / workshop）は変えないでください
+      - name: doorsNote
+        label: 3つの扉の下の注記
+        type: object
+        fields:
+          - name: ja
+            label: 日本語
+            type: string
+          - name: en
+            label: English
+            type: string
+      - name: roles
+        label: 参加する（来る・出す・支える）
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 見出し
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+                required: true
+              - name: en
+                label: English
+                type: string
+          - name: short
+            label: ひとこと
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: form
+            label: ボタンで開くフォーム（URLは「サイト設定」）
+            type: select
+            options:
+              values:
+                - name: participant
+                  label: 参加登録
+                - name: presentation
+                  label: 発表応募
+                - name: staff
+                  label: スタッフ応募
+                - name: member
+                  label: メンバー参加
+          - name: button
+            label: ボタンの文字
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: more
+            label: 「くわしく」を開いたときの説明
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: text
+              - name: en
+                label: English
+                type: text
+          - name: color
+            label: 色
+            type: select
+            options:
+              values:
+                - name: b
+                  label: 青
+                - name: p
+                  label: ピンク
+                - name: y
+                  label: 黄
+      - name: about
+        label: 理念
+        type: object
+        fields:
+          - name: lede
+            label: 大きな一文（改行できます）
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: text
+              - name: en
+                label: English
+                type: text
+          - name: sub
+            label: その下の一文
+            type: object
+            fields:
+              - name: ja
+                label: 日本語
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: body
+            label: 本文（段落ごと。改行できます）
+            type: object
+            list: true
+            fields:
+              - name: ja
+                label: 日本語
+                type: text
+              - name: en
+                label: English
+                type: text
   - name: site
     label: サイト設定（リンク・フォーム）
     type: file
@@ -688,6 +975,10 @@ content:
       - name: facebook
         label: Facebook URL
         type: string
+      - name: featured
+        label: トップに出すイベントのID（ふだんは空欄）
+        type: string
+        description: 空欄なら自動（日付が決まっていて、まだ終わっていない一番近いフェスティバル。無ければ最後に終わったものを「終了しました」として出す）。固定したいときだけ ID（例 switzerland-2026）を入れます
       - name: forms
         label: Googleフォーム
         type: object

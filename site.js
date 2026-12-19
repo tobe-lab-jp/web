@@ -1,6 +1,8 @@
 /* ============================================================
    To be. Lab — 共通スクリプト（言語切り替え・データの描画・動き）
-   ふだんは編集不要です。文章は各HTML、データは events.js / members.js / news.js / config.js へ。
+   ふだんは編集不要です。内容は content/*.json（Pages CMS）で編集します。
+   トップの題字・日付・会場・回答期限は content/events.json と deadlines.json、
+   3つの扉・参加する・理念の文章は content/home.json から作ります。
    ============================================================ */
 (function(){
   'use strict';
@@ -10,6 +12,7 @@
   const t = o => o ? `<span data-ja="${esc(o.ja)}" data-en="${esc(o.en != null && o.en !== '' ? o.en : o.ja)}">${o.ja || ''}</span>` : '';
   const b = (ja, en) => `<span data-ja="${esc(ja)}" data-en="${esc(en)}">${ja}</span>`;
   const has = o => o && (o.ja || o.en);
+  const igHandle = u => { const m = String(u || '').match(/instagram\.com\/([^/?#]+)/); return m ? '@' + m[1] : ''; };   // URL → @アカウント名
   const na = '<span class="na">—</span>';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -33,6 +36,35 @@
   const isPast = e => !e.tbd && e.date && new Date(e.date) < today;
   const upcoming = cal.filter(e => !isPast(e));
   const pastEv = cal.filter(isPast).reverse();
+
+  // ---------- 日付の書き方（2027-02-27 → 2027年2月27日（土） / Saturday, 27 February 2027） ----------
+  const WD_JA = '日月火水木金土';
+  const WD_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dparts = d => { const [y, m, dd] = String(d).split('-').map(Number); return { y, m, d: dd, w: new Date(Date.UTC(y, m - 1, dd)).getUTCDay() }; };
+  const timeJa = s => String(s || '').replace(/\s*[-–〜~]\s*/, '〜');
+  const timeEn = s => String(s || '').replace(/\s*[-–〜~]\s*/, '–');
+  const longDate = (d, time) => { const p = dparts(d); return {
+    ja: `${p.y}年${p.m}月${p.d}日（${WD_JA[p.w]}）` + (time ? timeJa(time) : ''),
+    en: `${WD_EN[p.w]}, ${p.d} ${MON_EN[p.m - 1]} ${p.y}` + (time ? ', ' + timeEn(time) : '') }; };
+  const nl = o => o ? { ja: String(o.ja || '').replace(/\n/g, '<br>'), en: String(o.en || '').replace(/\n/g, '<br>') } : o;   // 入力の改行 → <br>
+
+  // ---------- トップに出すイベント ----------
+  // 1) サイト設定の「トップに出すイベントのID」があればそれ
+  // 2) 空なら、日付が決まっていて、まだ終わっていない一番近い開催
+  // 3) それも無ければ（次回が日程未定のあいだ）、最後に終わった開催を「終了しました」として出し続ける
+  const FEST = (() => {
+    const list = EV.filter(e => (e.type || 'symposium') === 'symposium').sort((a, b2) => key(a).localeCompare(key(b2)));
+    const want = (typeof SITE !== 'undefined' && SITE.featured) || '';
+    const dated = list.filter(e => e.date);
+    return (want && list.find(e => e.id === want))
+      || dated.find(e => !isPast(e))
+      || dated.filter(isPast).pop()
+      || list[0] || null;
+  })();
+  const FEST_ENDED = !!(FEST && isPast(FEST));
+  // 回答期限：トップのイベントに関連づけた締切のうち、まだ過ぎていない一番近いもの（過ぎたら自動で消える）
+  const DUE = (FEST && DL.filter(x => x.related === FEST.id && x.date && !isPast(x)).sort((a, b2) => a.date.localeCompare(b2.date))[0]) || null;
 
   function dateBlock(e){
     if (e.tbd || !e.date)
@@ -209,6 +241,103 @@
       </div>`).join('')}</div>` : emptyBody(g)}</div>`).join('');
   }
 
+  // ---------- トップページ：冒頭・開催概要・前後の予定・回答期限（トップに出すイベントから作る） ----------
+  const HM = (typeof HOME !== 'undefined') ? HOME : {};
+  const setHTML = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
+  const hide = (sel, on) => { const el = $(sel); if (el) el.hidden = !!on; };
+  const F = FEST || {};
+
+  if ($('#heroTitle')){
+    const venue = has(F.venueShort) ? F.venueShort : F.venue;
+    const meta = [
+      FEST_ENDED ? `<strong>${b('終了しました', 'This event has ended')}</strong>` : '',
+      F.date ? t(longDate(F.date, F.time)) : (has(F.season) ? t(F.season) : ''),
+      has(venue) ? t({ ja: '会場：' + (venue.ja || venue.en), en: venue.en || venue.ja }) : '',
+      has(F.fee) ? t(F.fee) : ''
+    ].filter(Boolean);
+    setHTML('#heroTitle', t(nl(has(F.heroTitle) ? F.heroTitle : F.title)));
+    setHTML('#heroTagline', has(F.theme) ? t(F.theme) : '');
+    setHTML('#heroLead', has(F.lead) ? t(nl(F.lead)) : '');
+    setHTML('#heroMeta', meta.join(''));
+  }
+
+  const statsEl = $('#festStats');
+  if (statsEl){
+    const items = [];
+    if (F.date){
+      const p = dparts(F.date);
+      items.push({ big: `${p.m}.${p.d}`, label: {
+        ja: `${p.y}年（${WD_JA[p.w]}）` + (F.time ? timeJa(F.time) : ''),
+        en: `${WD_EN[p.w]} ${p.y}` + (F.time ? ', ' + timeEn(F.time) : '') } });
+    }
+    (F.stats || []).filter(s => s.big).forEach(s => items.push(s));
+    statsEl.innerHTML = items.map(s => `<li><span class="stat-big">${esc(s.big)}${s.unit ? `<small>${esc(s.unit)}</small>` : ''}</span>${t(s.label)}</li>`).join('');
+    statsEl.hidden = !items.length;
+    const notes = [
+      has(F.note) ? t(F.note) : '',
+      F.flyer ? `<a class="txt-link" href="${esc(F.flyer)}" target="_blank" rel="noopener">${b('フライヤーを見る ↗', 'View the flyer ↗')}</a>` : ''
+    ].filter(Boolean);
+    setHTML('#festNote', notes.join(''));
+    hide('#festNote', !notes.length);
+  }
+
+  const aroundEl = $('#festAround');
+  if (aroundEl){
+    const list = FEST_ENDED ? [] : (F.around || []).filter(a => a.when || has(a.text));   // 終わったら「前後の予定（調整中）」は出さない
+    aroundEl.innerHTML = list.map(a => `<div><dt>${esc(a.when)}</dt><dd>${t(nl(a.text))}</dd></div>`).join('');
+    setHTML('#festAroundNote', has(F.aroundNote) ? t(F.aroundNote) : '');
+    hide('#festAroundBox', !list.length);
+  }
+
+  // 回答期限（トップの「参加する」と、予定・締切ページの申込欄）
+  // 終わったあとは、申込のカードを隠して「終了しました」の案内に替える
+  const dueEl = $('#rolesDue');
+  if (dueEl){
+    if (FEST_ENDED) dueEl.innerHTML = b('このフェスティバルは終了しました。ご参加ありがとうございました。次回の募集は、決まり次第お知らせします。',
+      'This festival has ended. Thank you for joining us. The next call will be announced once it is decided.');
+    else if (DUE){ const p = dparts(DUE.date); dueEl.innerHTML = b(`回答期限：${p.y}年${p.m}月${p.d}日（${WD_JA[p.w]}）`, `Please reply by ${WD_EN[p.w]} ${p.d} ${MON_EN[p.m - 1]} ${p.y}`); }
+    else dueEl.innerHTML = '';
+    dueEl.hidden = !FEST_ENDED && !DUE;
+  }
+  $$('#homeRoles, .cta-grid-after').forEach(el => { el.hidden = FEST_ENDED; });
+
+  // ---------- 予定・締切ページの、検索結果・SNS に出る説明（トップに出すイベントから作る） ----------
+  if ($('#datesTable')){
+    const desc = FEST && F.date && !FEST_ENDED
+      ? (p => `とびらぼ（To be. Lab）の開催予定と締切。${p.y}年${p.m}月${p.d}日の${(F.place && F.place.ja) || ''}でのフェスティバルの参加・発表・スタッフ申込はこちら。`)(dparts(F.date))
+      : 'とびらぼ（To be. Lab）の開催予定と締切の一覧です。';
+    $$('meta[name="description"], meta[property="og:description"]').forEach(m => m.setAttribute('content', desc));
+  }
+
+  // ---------- トップページ：3つの扉・参加する・理念（content/home.json から作る） ----------
+  const doorsEl = $('#homeDoors');
+  if (doorsEl){
+    doorsEl.innerHTML = (HM.doors || []).map(d => `<article class="door door-${esc(d.color || 'y')}"${d.id ? ` id="${esc(d.id)}"` : ''}>
+        ${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}
+        <h3>${t(d.title)}</h3>
+        ${has(d.text) ? `<p>${t(nl(d.text))}</p>` : ''}
+      </article>`).join('');
+    setHTML('#doorsNote', has(HM.doorsNote) ? t(HM.doorsNote) : '');
+  }
+
+  const rolesEl = $('#homeRoles');
+  if (rolesEl) rolesEl.innerHTML = (HM.roles || []).map(r => {
+    const bt = has(r.button) ? r.button : { ja: '応募する（Googleフォーム）', en: 'Apply (Google Form)' };
+    return `<article class="role role-${esc(r.color || 'b')}">
+        <h3>${t(r.title)}</h3>
+        ${has(r.short) ? `<p class="role-short">${t(r.short)}</p>` : ''}
+        ${r.form ? `<a class="btn btn-primary btn-sm" data-form="${esc(r.form)}" data-pending-ja="応募フォームは近日公開" data-pending-en="Form coming soon" data-ja="${esc(bt.ja)}" data-en="${esc(bt.en || bt.ja)}">${bt.ja}</a>` : ''}
+        ${has(r.more) ? `<details class="more"><summary data-ja="くわしく" data-en="Details">くわしく</summary><p>${t(nl(r.more))}</p></details>` : ''}
+      </article>`;
+  }).join('');
+
+  if ($('#aboutLede')){
+    const a = HM.about || {};
+    setHTML('#aboutLede', has(a.lede) ? t(nl(a.lede)) : '');
+    setHTML('#aboutSub', has(a.sub) ? t(nl(a.sub)) : '');
+    setHTML('#aboutBody', (a.body || []).filter(has).map(p => `<p>${t(nl(p))}</p>`).join(''));
+  }
+
   // ---------- 活動記録ページ（開催ごとの枠） ----------
   const sortedEv = [...EV].sort((a, b2) => key(a).localeCompare(key(b2)));
   const arc = $('#archive');
@@ -245,8 +374,12 @@
   // ---------- ホームのタイムテーブル（イベントの「プログラム」から作る） ----------
   const tt = $('#festTimetable');
   if (tt){
-    const f = EV.find(e => e.id === 'switzerland-2026');
-    if (f && f.program) tt.innerHTML = `<table class="prog"><tbody>${f.program.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>`;
+    const prog = (F.program || []).filter(p => p.time || has(p.title));
+    tt.innerHTML = prog.length ? `<table class="prog"><tbody>${prog.map(p => `<tr><td class="prog-time">${esc(p.time)}</td><td>${t(p.title)}</td></tr>`).join('')}</tbody></table>` : '';
+    tt.parentNode.hidden = !prog.length;
+    // タイムテーブルも前後の予定も無いときは「当日の流れ」ごと隠す
+    const ab = $('#festAroundBox');
+    hide('#schedule', !prog.length && (!ab || ab.hidden));
   }
 
   // ---------- Instagram：埋め込みが安定して動かないため、当面は公式アカウントへの案内カード ----------
@@ -259,7 +392,7 @@
       ig.innerHTML = list.map(p => `<li><a class="insta-card" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.image)}" alt="${esc(p.ja)}" loading="lazy"><span>${b(p.ja, p.en || p.ja)}</span></a></li>`).join('');
     } else {
       ig.classList.add('insta-profile');
-      ig.innerHTML = acct ? `<li class="insta-note"><p>${b('最新の投稿・活動の様子は、Instagram でご覧いただけます。','Our latest posts and updates are on Instagram.')}</p><a class="btn btn-primary btn-sm" href="${esc(acct)}" target="_blank" rel="noopener">${b('Instagram @tobe__lab を開く ↗','Open Instagram @tobe__lab ↗')}</a></li>` : '';
+      ig.innerHTML = acct ? `<li class="insta-note"><p>${b('最新の投稿・活動の様子は、Instagram でご覧いただけます。','Our latest posts and updates are on Instagram.')}</p><a class="btn btn-primary btn-sm" href="${esc(acct)}" target="_blank" rel="noopener">${b(`Instagram ${igHandle(acct)} を開く ↗`, `Open Instagram ${igHandle(acct)} ↗`)}</a></li>` : '';
     }
     $('#instagram').hidden = !acct;
   }
@@ -267,7 +400,8 @@
   // ---------- 会場の地図（イベントの会場・住所から作る） ----------
   const vm = $('#venueMap');
   if (vm){
-    const f = EV.find(e => e.id === 'switzerland-2026');
+    const f = FEST;
+    hide('#venue', !(f && f.address));
     if (f && f.address){
       const q = encodeURIComponent(((f.venue && f.venue.en) || '') + ', ' + f.address);
       vm.innerHTML = `<h3 class="sub-h">${b('会場へのアクセス','Getting to the venue')}</h3>
@@ -345,7 +479,10 @@
     progBox.innerHTML = P.length ? ['A', 'B'].map(g => {
       const list = P.filter(p => p.group === g);
       return `<div class="prog-col"><h3 class="board-h">${b(g + 'グループ', 'Group ' + g)}</h3><ul class="prog-list">${list.map(p => `<li><span class="type-chip">${t(KIND[p.kind] || KIND.research)}</span><strong>${t(p.title)}</strong><span class="prog-who">${[has(p.presenter) ? t(p.presenter) : '', has(p.affiliation) ? t(p.affiliation) : ''].filter(Boolean).join(' ・ ')}</span></li>`).join('')}</ul></div>`;
-    }).join('') : `<p class="prog-empty">${b('発表の一覧は、応募の締切（12/25）のあと、決まり次第ここに掲載します。','The list of presentations will be posted here once the call closes (25 Dec).')}</p>`;
+    }).join('') : `<p class="prog-empty">${DUE
+      ? (p => b(`発表の一覧は、応募の締切（${p.m}/${p.d}）のあと、決まり次第ここに掲載します。`, `The list of presentations will be posted here once the call closes (${p.d} ${MON_EN[p.m - 1].slice(0, 3)}).`))(dparts(DUE.date))
+      : b('発表の一覧は、決まり次第ここに掲載します。', 'The list of presentations will be posted here once confirmed.')}</p>`;
+    hide('#program', FEST_ENDED && !P.length);   // 終わったのに一覧が空なら、欄ごと隠す
   }
 
   // ---------- 今のとびらぼ（フェスティバル／オンライン交流会／発信と運営） ----------
@@ -364,6 +501,18 @@
       return `<div class="board-col board-${g}"><h3 class="board-h">${b(ja, en)}</h3>${list.length ? `<ul>${list.map(card).join('')}</ul>` : ''}</div>`;
     }).join('');
   }
+
+  // ---------- メール・SNS のリンク（content/site.json の値を入れる） ----------
+  // <a data-site-href="email|instagram|facebook">、<span data-site-text="email|instagramHandle">
+  // data-mail-subject があれば、メールの件名に入れる。値が空なら、そのリンクは隠す
+  const SV = { email: S0.email, instagram: S0.instagram, facebook: S0.facebook, instagramHandle: igHandle(S0.instagram) };
+  $$('[data-site-href]').forEach(a => {
+    const k = a.dataset.siteHref, v = SV[k];
+    a.hidden = !v;
+    if (!v) return;
+    a.href = k === 'email' ? 'mailto:' + v + (a.dataset.mailSubject ? '?subject=' + encodeURIComponent(a.dataset.mailSubject) : '') : v;
+  });
+  $$('[data-site-text]').forEach(el => { el.textContent = SV[el.dataset.siteText] || ''; });
 
   // ---------- Google フォーム／リンク ----------
   const S = (typeof SITE !== 'undefined') ? SITE : { forms: {} };
