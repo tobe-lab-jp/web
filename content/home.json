@@ -1,0 +1,64 @@
+{
+  "seo": {
+    "title": "とびらぼ（To be. Lab）｜日本人留学生がつくる交流の場・スイスのフェスティバル2027",
+    "description": "とびらぼ（To be. Lab）は、日本人留学生がつくる交流の場です。2027年2月27日、スイス・レザンで研究・アート・文化の「とびらぼフェスティバル」を開催（参加費無料）。参加者・発表者・スタッフ募集中。"
+  },
+  "doors": [
+    {
+      "id": "poster",
+      "color": "y",
+      "image": "assets/images/activities/poster.jpg",
+      "title": { "ja": "研究紹介", "en": "Symposium" },
+      "text": { "ja": "最先端の研究を知り、問いの先を一緒に考える。", "en": "Share cutting-edge research and think beyond the questions." }
+    },
+    {
+      "id": "art",
+      "color": "p",
+      "image": "assets/images/art.jpg",
+      "title": { "ja": "アート展", "en": "Art" },
+      "text": { "ja": "学生の作品から、それぞれの世界に出会う。", "en": "Meet different worlds through student works." }
+    },
+    {
+      "id": "workshop",
+      "color": "b",
+      "image": "assets/images/workshop.jpg",
+      "title": { "ja": "ワークショップ", "en": "Workshop" },
+      "text": { "ja": "食や文化をきっかけに、違いを楽しむ。", "en": "Enjoy differences through food and culture." }
+    }
+  ],
+  "doorsNote": { "ja": "※ イラストはイメージです。", "en": "Illustrations are for reference only." },
+  "roles": [
+    {
+      "color": "b",
+      "form": "participant",
+      "title": { "ja": "来る：参加者", "en": "Come: visitors" },
+      "short": { "ja": "聴く・体験する。当日の飛び入りも歓迎。", "en": "Listen and try things. Walk-ins welcome." },
+      "button": { "ja": "参加登録する（Googleフォーム）", "en": "Register (Google Form)" },
+      "more": { "ja": "研究・アート・日本文化に関心のある高校生・大学生のみなさま、どなたでもお越しください。参加費無料です。事前登録は運営の助けになりますが、当日の飛び入りも歓迎です。", "en": "All high school and university students interested in research, art or Japanese culture are welcome. Admission is free. Registering helps us plan, and walk-ins are welcome too." }
+    },
+    {
+      "color": "p",
+      "form": "presentation",
+      "title": { "ja": "出す：発表者", "en": "Present" },
+      "short": { "ja": "研究紹介か、アート展示で参加する。", "en": "Present research or exhibit art." },
+      "button": { "ja": "発表に応募する（Googleフォーム）", "en": "Apply to present (Google Form)" },
+      "more": { "ja": "研究紹介、またはアート展示をしてくださる方。2月27日に会場へお越しいただける方が対象です。", "en": "Present your research or exhibit your art. You need to be at the venue on 27 February." }
+    },
+    {
+      "color": "y",
+      "form": "staff",
+      "title": { "ja": "支える：当日スタッフ・事前運営", "en": "Support: staff and planning" },
+      "short": { "ja": "当日の運営や、事前の準備を手伝う。", "en": "Help on the day or with planning." },
+      "button": { "ja": "スタッフに応募する（Googleフォーム）", "en": "Apply as staff (Google Form)" },
+      "more": { "ja": "当日スタッフ（受付、会場設営、進行サポートなど）と、事前運営（広報・渉外・総務・財務・コンテンツ・クラファンなど）。関われる範囲と頻度で大丈夫です。活動は主にオンライン（週次のZoom、Discord、Notion）で、ヨーロッパ以外にお住まいの方も歓迎します。", "en": "Help on the day (reception, set-up, running the program) or with planning (PR, outreach, admin, finance, content, crowdfunding), as much as you can. We mostly work online (weekly Zoom, Discord, Notion), so people outside Europe are welcome." }
+    }
+  ],
+  "about": {
+    "lede": { "ja": "日本と世界で、出会いの場を開く。", "en": "In Japan and around the world,\nwe open a place of encounter." },
+    "sub": { "ja": "海外で学ぶ日本の留学生が集う、あたたかな場所。", "en": "A welcoming hub for Japanese students abroad." },
+    "body": [
+      { "ja": "とびらぼは、海外で学ぶ派遣留学生が中心となり、それぞれの専門性と経験を活かして、日本の研究・アート・文化の発信を手段として交流を促進するコミュニティです。", "en": "To be. Lab is a community led by Japanese exchange students abroad. Drawing on our expertise and experience, we promote exchange by sharing Japanese research, art and culture." },
+      { "ja": "専門・立場・国境の境界を越えて、人と知が出会う場をつくること。\nそれぞれの挑戦の背中をそっと押すこと。\nそれがわたしたちの願いです。", "en": "To create a place where people and knowledge meet across fields, positions and borders.\nTo gently support each person's challenge.\nThat is our wish." }
+    ]
+  }
+}
