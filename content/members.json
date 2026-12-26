@@ -1,10 +1,12 @@
 [
   {
-    "core": true,
     "name": {
       "ja": "三河 優",
       "en": "Yu Mikawa"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "代表",
       "en": "Representative"
@@ -26,16 +28,17 @@
       "instagram": "https://www.instagram.com/yu.mikawa/",
       "facebook": "https://www.facebook.com/profile.php?id=61591803997784",
       "linkedin": "https://www.linkedin.com/in/yu-mikawa/",
-      "email": "yu-mikawa@g.ecc.u-tokyo.ac.jp",
-      "web": ""
+      "email": "yu-mikawa@g.ecc.u-tokyo.ac.jp"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "丹羽 彩月",
       "en": "Satsuki Niwa"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "財務&渉外",
       "en": "Finance & External Relations"
@@ -48,25 +51,20 @@
       "ja": "ドイツ",
       "en": "Germany"
     },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
     "photo": "assets/images/members/niwa.jpg",
     "contact": {
       "instagram": "https://www.instagram.com/satsu_ki_bow/",
-      "facebook": "",
-      "linkedin": "",
-      "email": "niwa.satsuki@icloud.com",
-      "web": ""
+      "email": "niwa.satsuki@icloud.com"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "岩橋 治子",
       "en": "Haruko Iwahashi"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "広報",
       "en": "Public Relations"
@@ -85,19 +83,17 @@
     },
     "photo": "assets/images/members/iwahashi.jpg",
     "contact": {
-      "instagram": "https://www.instagram.com/haruko.iw/",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
+      "instagram": "https://www.instagram.com/haruko.iw/"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "三浦 凜々香",
       "en": "Ririka Miura"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "コンテンツ&クラファン",
       "en": "Content & Crowdfunding"
@@ -116,19 +112,17 @@
     },
     "photo": "assets/images/members/miura.jpg",
     "contact": {
-      "instagram": "https://www.instagram.com/nail.ganbaru/",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
+      "instagram": "https://www.instagram.com/nail.ganbaru/"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "新井 隆永",
       "en": "Takahisa Arai"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "渉外&技術",
       "en": "External Relations & Technical"
@@ -137,29 +131,21 @@
       "ja": "電気電子工学",
       "en": "Electrical & Electronic Engineering"
     },
-    "country": {
-      "ja": "",
-      "en": ""
-    },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
     "photo": "assets/images/members/arai.jpg",
     "contact": {
       "instagram": "https://www.instagram.com/arai_4263",
-      "facebook": "",
-      "linkedin": "",
       "email": "r06e02@ed.cc.suzuka-ct.ac.jp",
       "web": "https://arai4263.github.io/"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "堤 優太",
       "en": "Yuta Tsutsumi"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "交流会&広報",
       "en": "Social Event & Public Relations"
@@ -181,16 +167,17 @@
       "instagram": "https://www.instagram.com/briconwy",
       "facebook": "https://www.facebook.com/share/1AzdcLxpKt/?mibextid=wwXIfr",
       "linkedin": "http://www.linkedin.com/in/yuta-tsutsumi",
-      "email": "AlriBr0920@gmail.com",
-      "web": ""
+      "email": "AlriBr0920@gmail.com"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "中平 広美",
       "en": "Hiromi Nakadaira"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "総務",
       "en": "General Affairs"
@@ -212,16 +199,17 @@
       "instagram": "https://www.instagram.com/hirominakadaira_0928?srtk=MTQwMDQyYmdyM2NkOA==",
       "facebook": "https://www.facebook.com/share/198Ad8H8fo/",
       "linkedin": "https://www.linkedin.com/in/hiromi-n-857935392?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      "email": "hiromunomonnta2@gmail.com",
-      "web": ""
+      "email": "hiromunomonnta2@gmail.com"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "築地 夏海",
       "en": "Natsumi Tsukiji"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "広報&交流会",
       "en": "Public Relations & Social Event"
@@ -234,25 +222,19 @@
       "ja": "タイ",
       "en": "Thailand"
     },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
     "photo": "assets/images/members/Tsukiji.JPG",
     "contact": {
-      "instagram": "",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
       "web": "https://researchmap.jp/tsukijinatsumi"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "佐藤 愛美",
       "en": "Ami Sato"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "交流会",
       "en": "Social event"
@@ -269,21 +251,18 @@
       "ja": "ブルノ工科大学",
       "en": "Brno University of Technology"
     },
-    "photo": "",
     "contact": {
-      "instagram": "https://www.instagram.com/amiinbrno?psln=a2J1bTIzODU2dGZv&utm_source=qr",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
+      "instagram": "https://www.instagram.com/amiinbrno?psln=a2J1bTIzODU2dGZv&utm_source=qr"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "石垣 実莉",
       "en": "Minori Ishigaki"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "広報&コンテンツ",
       "en": "Public Relations & Content"
@@ -296,25 +275,20 @@
       "ja": "デンマーク",
       "en": "Denmark"
     },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
     "photo": "assets/images/members/Ishigaki.jpeg",
     "contact": {
       "instagram": "https://www.instagram.com/lmin.o0?vrfl=MTVsb2pqOG90a3N5cg%3D%3D&utm_source=qr",
-      "facebook": "",
-      "linkedin": "",
-      "email": "min.l7o.ri@gmail.com",
-      "web": ""
+      "email": "min.l7o.ri@gmail.com"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "野村 蒼生",
       "en": "Aoi Nomura"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "総務（クラファン）",
       "en": "General Affairs (Crowdfunding)"
@@ -336,16 +310,17 @@
       "instagram": "https://www.instagram.com/n_aoi1122?dlrf=YTNnZzhkMDhhcDQ1",
       "facebook": "https://www.facebook.com/share/1E2XrA6UbH/",
       "linkedin": "https://www.linkedin.com/in/aoi-nonura-ba54443b3?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      "email": "nomura.aoi.291@s.kyushu-u.ac.jp",
-      "web": ""
+      "email": "nomura.aoi.291@s.kyushu-u.ac.jp"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "松田 小町",
       "en": "Komachi Matsuda"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "財務&EPFL イベント",
       "en": "Finance & EPFL Event"
@@ -364,19 +339,17 @@
     },
     "photo": "assets/images/members/Matsuda.jpg",
     "contact": {
-      "instagram": "https://www.instagram.com/tobi_koma?obrf=Y3l6Z3VrbmhkYWd4&utm_source=qr",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
+      "instagram": "https://www.instagram.com/tobi_koma?obrf=Y3l6Z3VrbmhkYWd4&utm_source=qr"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "横川 暖",
       "en": "Hinata Yokogawa"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "渉外",
       "en": "External Relations"
@@ -396,18 +369,18 @@
     "photo": "assets/images/members/Yokogawa.jpg",
     "contact": {
       "instagram": "https://www.instagram.com/hina20050517/",
-      "facebook": "",
       "linkedin": "https://www.linkedin.com/in/hinata-yokokawa/",
-      "email": "g2420422@edu.cc.ocha.ac.jp",
-      "web": ""
+      "email": "g2420422@edu.cc.ocha.ac.jp"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "田中 大也",
       "en": "Hitoya Tanaka"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "渉外&交流会",
       "en": "External Relations & Social Event"
@@ -427,18 +400,17 @@
     "photo": "assets/images/members/Tanaka.jpeg",
     "contact": {
       "instagram": "https://www.instagram.com/hiroya.111?knvt=MWYzNW5lcnVncjk0bQ%3D%3D&utm_source=qr",
-      "facebook": "",
-      "linkedin": "",
-      "email": "u240232@mail.ryukoku.ac.jp",
-      "web": ""
+      "email": "u240232@mail.ryukoku.ac.jp"
     }
   },
   {
-    "core": false,
     "name": {
       "ja": "眞下 怜奈",
       "en": "Rena Mashimo"
     },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
     "role": {
       "ja": "広報",
       "en": "Public Relations"
@@ -459,17 +431,17 @@
     "contact": {
       "instagram": "https://www.instagram.com/rena_mash_?hvrq=MXZiMHRkMHU4NG1rbg%3D%3D&utm_source=qr",
       "facebook": "https://www.facebook.com/share/19f1VZtNPU/?mibextid=wwXIfr",
-      "linkedin": "",
-      "email": "mrena.flower@gmail.com",
-      "web": ""
+      "email": "mrena.flower@gmail.com"
     }
   },
   {
-    "core": true,
     "name": {
       "ja": "杉元 優介",
       "en": "Yusuke Sugimoto"
     },
+    "core": true,
+    "presenter": false,
+    "alumni": true,
     "role": {
       "ja": "渉外&技術",
       "en": "External Relations & Technical"
@@ -491,73 +463,177 @@
       "instagram": "https://www.instagram.com/yusuke.70/",
       "facebook": "https://www.facebook.com/yusuke.70",
       "linkedin": "https://www.linkedin.com/in/yusuke70",
-      "email": "japankksy99@gmail.com",
-      "web": ""
-    },
-    "alumni": true
+      "email": "japankksy99@gmail.com"
+    }
   },
   {
-    "core": true,
     "name": {
       "ja": "尾崎 倫斗",
       "en": "Rinto Ozaki"
     },
-    "role": {
-      "ja": "",
-      "en": ""
-    },
-    "field": {
-      "ja": "",
-      "en": ""
-    },
+    "core": true,
+    "presenter": false,
+    "alumni": true,
     "country": {
       "ja": "イタリア",
       "en": "Italy"
-    },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
-    "photo": "",
-    "contact": {
-      "instagram": "",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
-    },
-    "alumni": true
+    }
   },
   {
-    "core": true,
     "name": {
       "ja": "河瀬 なつみ",
       "en": "Natsumi Kawase"
     },
-    "role": {
-      "ja": "",
-      "en": ""
-    },
-    "field": {
-      "ja": "",
-      "en": ""
-    },
+    "core": true,
+    "presenter": false,
+    "alumni": true,
     "country": {
       "ja": "イタリア",
       "en": "Italy"
     },
-    "inst": {
-      "ja": "",
-      "en": ""
-    },
-    "photo": "",
     "contact": {
-      "instagram": "https://www.instagram.com/14harinezumi/",
-      "facebook": "",
-      "linkedin": "",
-      "email": "",
-      "web": ""
+      "instagram": "https://www.instagram.com/14harinezumi/"
+    }
+  },
+  {
+    "name": {
+      "ja": "林田 心",
+      "en": "Kokoro Hayashida"
     },
-    "alumni": true
+    "core": false,
+    "presenter": false,
+    "alumni": false,
+    "field": {
+      "ja": "第二言語学",
+      "en": "Second Language Acquisition"
+    },
+    "country": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "inst": {
+      "ja": "ケルン大学",
+      "en": "University of Cologne"
+    },
+    "photo": "assets/images/members/hayashida.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/kokoro_studyinkoln/",
+      "linkedin": "https://www.linkedin.com/in/kokoro-hayashida-803a80400"
+    }
+  },
+  {
+    "name": {
+      "ja": "ウォンカム 真生路",
+      "en": "Michael Wong Kam"
+    },
+    "core": false,
+    "presenter": true,
+    "alumni": false,
+    "role": {
+      "ja": "出展者",
+      "en": "Exhibitor"
+    },
+    "field": {
+      "ja": "クリエイティブロボティクス・ヒューマンロボットインタラクション",
+      "en": "Creative Robotics & Human-Robot Interaction"
+    },
+    "country": {
+      "ja": "イギリス",
+      "en": "United Kingdom"
+    },
+    "inst": {
+      "ja": "ロンドン芸術大学・クリエイティブコンピューティング",
+      "en": "University of the Arts London, Creative Computing Institute"
+    },
+    "photo": "assets/images/members/wongkam.jpg",
+    "contact": {
+      "email": "michaelwongkam2@gmail.com",
+      "web": "https://michaelwongkam.com"
+    }
+  },
+  {
+    "name": {
+      "ja": "長谷川 香菜子",
+      "en": "Kanako Hasegawa"
+    },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
+    "role": {
+      "ja": "広報&アート",
+      "en": "Public Relations & Art"
+    },
+    "field": {
+      "ja": "日本文化",
+      "en": "Japanese Culture"
+    },
+    "country": {
+      "ja": "ニュージーランド, イギリス",
+      "en": "New Zealand, United Kingdom"
+    },
+    "photo": "assets/images/members/hasegawa.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/_kanako37/",
+      "facebook": "https://www.facebook.com/share/152VE8tQQFe/?mibextid=wwXIfr",
+      "email": "kanako.hasegawa37@gmail.com"
+    }
+  },
+  {
+    "name": {
+      "ja": "庄司 美玲",
+      "en": "Mirei Shoji"
+    },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
+    "role": {
+      "ja": "総務",
+      "en": "General Affairs"
+    },
+    "field": {
+      "ja": "経済学",
+      "en": "Economics"
+    },
+    "country": {
+      "ja": "セルビア",
+      "en": "Serbia"
+    },
+    "inst": {
+      "ja": "ベオグラード大学",
+      "en": "University of Belgrade"
+    },
+    "photo": "assets/images/members/shoji.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/hvala_moja_porodico/"
+    }
+  },
+  {
+    "name": {
+      "ja": "池田 結和",
+      "en": "Yuwa Ikeda"
+    },
+    "core": false,
+    "presenter": false,
+    "alumni": false,
+    "role": {
+      "ja": "渉外&交流会",
+      "en": "External Relations & Social Event"
+    },
+    "field": {
+      "ja": "福祉経済学",
+      "en": "Welfare Economics"
+    },
+    "country": {
+      "ja": "フランス",
+      "en": "France"
+    },
+    "inst": {
+      "ja": "レンヌ第2大学",
+      "en": "Rennes 2 University"
+    },
+    "photo": "assets/images/members/ikeda.jpg",
+    "contact": {
+      "instagram": "https://www.instagram.com/ikeyu_2005/"
+    }
   }
 ]
