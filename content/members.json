@@ -605,35 +605,5 @@
     "contact": {
       "instagram": "https://www.instagram.com/ikeyu_2005/"
     }
-  },
-  {
-    "name": {
-      "ja": "ウォンカム 真生路",
-      "en": "Michael Wong Kam"
-    },
-    "core": false,
-    "presenter": true,
-    "alumni": false,
-    "role": {
-      "ja": "出展者",
-      "en": "Exhibitor"
-    },
-    "field": {
-      "ja": "クリエイティブロボティクス・ヒューマンロボットインタラクション",
-      "en": "Creative Robotics & Human-Robot Interaction"
-    },
-    "country": {
-      "ja": "イギリス",
-      "en": "United Kingdom"
-    },
-    "inst": {
-      "ja": "ロンドン芸術大学・クリエイティブコンピューティング",
-      "en": "University of the Arts London, Creative Computing Institute"
-    },
-    "photo": "assets/images/members/wongkam.jpg",
-    "contact": {
-      "email": "michaelwongkam2@gmail.com",
-      "web": "https://michaelwongkam.com"
-    }
   }
 ]
