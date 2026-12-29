@@ -682,3 +682,7 @@ body[data-lang="en"] #about .lede{white-space:normal;font-size:clamp(1.2rem,2vw,
 body[data-lang="en"] #memberStrip .mstrip-n{white-space:normal;font-size:.8rem;line-height:1.35;text-align:center}
 body[data-lang="en"] #memberStrip .mstrip{min-width:0;padding-left:0;padding-right:0}
 body[data-lang="en"] #memberStrip .mstrip-main{min-width:0}
+/* スマホ幅でトップ見出しの日本語が1文字だけ不自然に改行されないよう調整 */
+@media (max-width:640px){
+  .hero-title{font-size:clamp(1.65rem,7.2vw,2rem);word-break:normal;text-wrap:wrap}
+}
