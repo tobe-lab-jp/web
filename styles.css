@@ -572,27 +572,16 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #memberStrip .mstrips{gap:var(--s2) var(--s3)}
 #members .strip-cta{margin-top:var(--s3)}
 
-/* 運営：円の位置を、グループが変わっても同じ列にそろえる（10列。コアは1〜7、メンバーは1〜6、Alumniは8〜10） */
+/* 運営：各グループを独立させ、12列グリッドで円の横位置をそろえる（人数が増えても自動で折り返し、他グループと混ざらない） */
 @media (min-width:1100px){
-#memberStrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:0;row-gap:var(--s2)}
-#memberStrip .mgroup,#memberStrip .mstrips{display:contents}
-#memberStrip .mgroup-h{margin:var(--s3) 0 var(--s1)}
-#memberStrip .mg-core .mgroup-h{grid-column:1/-1;grid-row:1}
-#memberStrip .mg-core .mstrip{grid-row:2}
-#memberStrip .mg-other .mgroup-h{grid-column:1/7;grid-row:3}
-#memberStrip .mg-alumni .mgroup-h{grid-column:8/11;grid-row:3}
-#memberStrip .mg-other .mstrip,#memberStrip .mg-alumni .mstrip{grid-row:4}
-#memberStrip .mg-other .mstrip:nth-child(1){grid-column:1}
-#memberStrip .mg-other .mstrip:nth-child(2){grid-column:2}
-#memberStrip .mg-other .mstrip:nth-child(3){grid-column:3}
-#memberStrip .mg-other .mstrip:nth-child(4){grid-column:4}
-#memberStrip .mg-other .mstrip:nth-child(5){grid-column:5}
-#memberStrip .mg-other .mstrip:nth-child(6){grid-column:6}
-#memberStrip .mg-alumni .mstrip:nth-child(1){grid-column:8}
-#memberStrip .mg-alumni .mstrip:nth-child(2){grid-column:9}
-#memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:10}
-#memberStrip .avatar-lg,#memberStrip .mg-other .avatar-lg,#memberStrip .mg-alumni .avatar-lg{width:64px;height:64px}
-#memberStrip .mstrip-main{align-items:center}
+#memberStrip .mgroup + .mgroup{margin-top:var(--s4)}
+#memberStrip .mgroup-h{margin:0 0 var(--s2)}
+#memberStrip .mstrips{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:0;row-gap:var(--s3)}
+#memberStrip .mstrip{min-width:0}
+#memberStrip .mstrip-main{align-items:center;min-width:0}
+#memberStrip .avatar-lg{width:64px;height:64px}
+#memberStrip .mstrip-n{white-space:nowrap;font-size:.85rem}
+#memberStrip .mg-presenter .prog-empty{margin:var(--s1) 0 0;font-size:var(--f-s)}
 }
 /* 理念：標語は1行 */
 #about .lede{white-space:nowrap;font-size:clamp(1.1rem,2.1vw,1.7rem)}
@@ -616,24 +605,6 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
 #scenes .insta-card span{padding:var(--s2) var(--s3);font-size:var(--f-xs)}
 @media (max-width:720px){#scenes .insta-grid{grid-template-columns:none;grid-auto-columns:46%}}
 
-@media (min-width:1100px){
-#memberStrip{grid-template-columns:repeat(12,minmax(0,1fr))}
-#memberStrip .mg-other .mgroup-h{grid-column:1/9}
-#memberStrip .mg-alumni .mgroup-h{grid-column:10/13}
-#memberStrip .mg-other .mstrip:nth-child(1){grid-column:1}
-#memberStrip .mg-other .mstrip:nth-child(2){grid-column:2}
-#memberStrip .mg-other .mstrip:nth-child(3){grid-column:3}
-#memberStrip .mg-other .mstrip:nth-child(4){grid-column:4}
-#memberStrip .mg-other .mstrip:nth-child(5){grid-column:5}
-#memberStrip .mg-other .mstrip:nth-child(6){grid-column:6}
-#memberStrip .mg-other .mstrip:nth-child(7){grid-column:7}
-#memberStrip .mg-other .mstrip:nth-child(8){grid-column:8}
-#memberStrip .mg-alumni .mstrip:nth-child(1){grid-column:10}
-#memberStrip .mg-alumni .mstrip:nth-child(2){grid-column:11}
-#memberStrip .mg-alumni .mstrip:nth-child(3){grid-column:12}
-#memberStrip .mstrip-n{white-space:nowrap;font-size:.85rem}
-}
-
 
 /* 協力・協賛：パソコンでは元のまま。スマホ（幅720px以下）だけ、1つずつ上下に並べる */
 @media (max-width:720px){
@@ -652,29 +623,8 @@ body[data-page="home"] main > .section{padding-top:var(--s6);padding-bottom:var(
   #sponsors .sponsor-logo{flex:0 0 42%}
 }
 
-/* 発表者の欄（トップの運営）：入ったときだけ、コア・メンバーの下に出す */
-@media (min-width:1100px){
-  #memberStrip .mg-presenter .mgroup-h{grid-column:1/-1;grid-row:5}
-  #memberStrip .mg-presenter .mstrip{grid-row:6}
-  #memberStrip .mg-presenter .mstrip:nth-child(1){grid-column:1}
-  #memberStrip .mg-presenter .mstrip:nth-child(2){grid-column:2}
-  #memberStrip .mg-presenter .mstrip:nth-child(3){grid-column:3}
-  #memberStrip .mg-presenter .mstrip:nth-child(4){grid-column:4}
-  #memberStrip .mg-presenter .mstrip:nth-child(5){grid-column:5}
-  #memberStrip .mg-presenter .mstrip:nth-child(6){grid-column:6}
-  #memberStrip .mg-presenter .mstrip:nth-child(7){grid-column:7}
-  #memberStrip .mg-presenter .mstrip:nth-child(8){grid-column:8}
-  #memberStrip .mg-presenter .mstrip:nth-child(9){grid-column:9}
-  #memberStrip .mg-presenter .mstrip:nth-child(10){grid-column:10}
-  #memberStrip .mg-presenter .mstrip:nth-child(11){grid-column:11}
-  #memberStrip .mg-presenter .mstrip:nth-child(12){grid-column:12}
-}
-
-/* 発表者が空のときの一文（トップの運営） */
-@media (min-width:1100px){
-  #memberStrip .mg-presenter .prog-empty{grid-column:1/9;grid-row:6;margin:0;font-size:var(--f-s)}
-}
-#memberStrip .mg-presenter .mgroup-h{border:0;padding-bottom:0;margin-bottom:0}
+#memberStrip .mg-presenter .mgroup-h{border:0;padding-bottom:0;margin-bottom:var(--s2)}
+#memberStrip .mg-presenter.mgroup-ph .mgroup-h{margin-bottom:0}
 #memberStrip .mg-presenter .prog-empty{padding:0;border:0}
 /* 理念の標語：英語は長いので折り返す（日本語は1行のまま） */
 body[data-lang="en"] #about .lede{white-space:normal;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5}
