@@ -1,58 +1,71 @@
 [
   {
-    "id": "klas",
-    "tier": "support",
     "name": {
       "ja": "スイス公文学園高等部",
       "en": "Kumon Leysin Academy of Switzerland"
     },
+    "tier": "support",
     "role": {
       "ja": "会場提供・協力",
       "en": "Venue & Support"
     },
     "url": "https://www.klas-ac.jp/",
-    "image": "assets/images/sponsors/Switzerland.png"
+    "image": "assets/images/sponsors/Switzerland.png",
+    "id": "klas"
   },
   {
-    "id": "tobitate",
-    "tier": "support",
     "name": {
       "ja": "トビタテ！留学JAPAN",
       "en": "Tobitate! Study Abroad Japan"
     },
+    "tier": "support",
     "role": {
       "ja": "協力",
       "en": "Support"
     },
     "url": "https://tobitate-mext.jasso.go.jp",
-    "image": "assets/images/sponsors/Tobitate.png"
+    "image": "assets/images/sponsors/Tobitate.png",
+    "id": "tobitate"
   },
   {
-    "id": "zurich-japan",
-    "tier": "support",
     "name": {
       "ja": "Zurich Japan Society",
       "en": "Zurich Japan Society"
     },
+    "tier": "support",
     "role": {
       "ja": "協力（現地外部団体）",
       "en": "Local partner"
     },
     "url": "https://www.instagram.com/zurich_japan_society/",
-    "image": "assets/images/sponsors/Zurich-Japan.png"
+    "image": "assets/images/sponsors/Zurich-Japan.png",
+    "id": "zurich-japan"
   },
   {
-    "id": "ana",
-    "tier": "sponsorship",
     "name": {
       "ja": "ANA",
       "en": "ANA"
     },
+    "tier": "sponsorship",
     "role": {
       "ja": "物品協賛",
       "en": "In-kind Sponsorship"
     },
     "url": "https://www.ana.co.jp/ja/jp/",
-    "image": "assets/images/sponsors/ana.jpg"
+    "image": "assets/images/sponsors/ana.jpg",
+    "id": "ana"
+  },
+  {
+    "name": {
+      "ja": "GREEN FLAG",
+      "en": "green flag"
+    },
+    "tier": "sponsorship",
+    "role": {
+      "ja": "物品協賛",
+      "en": "In-kind Sponsorship"
+    },
+    "url": "https://greenflag-corp.co.jp/",
+    "image": "assets/images/sponsors/greenflagロゴ.png"
   }
 ]
