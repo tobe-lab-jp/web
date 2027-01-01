@@ -204,31 +204,6 @@
   },
   {
     "name": {
-      "ja": "築地 夏海",
-      "en": "Natsumi Tsukiji"
-    },
-    "core": false,
-    "presenter": false,
-    "alumni": false,
-    "role": {
-      "ja": "広報&交流会",
-      "en": "Public Relations & Social Event"
-    },
-    "field": {
-      "ja": "動物学",
-      "en": "Zoology"
-    },
-    "country": {
-      "ja": "タイ",
-      "en": "Thailand"
-    },
-    "photo": "assets/images/members/Tsukiji.JPG",
-    "contact": {
-      "web": "https://researchmap.jp/tsukijinatsumi"
-    }
-  },
-  {
-    "name": {
       "ja": "佐藤 愛美",
       "en": "Ami Sato"
     },
